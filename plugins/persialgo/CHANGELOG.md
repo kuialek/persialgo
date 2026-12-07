@@ -2,6 +2,15 @@
 
 Every engine change gets an entry here and its own git commit.
 
+## 0.2.1 — 2026-12-07
+- Fix: the "Turn on" button now starts setup. It ran `/persialgo:init` through `$.prompt.submit`, which refuses a plugin's text that begins with "/", so the press hid the band and nothing else happened (#1). It now runs the command with `$.command.run`, inside `guard()`. If setup can't start, the band comes back with a hint to type `/persialgo:init`. Two new tests press the button.
+- `hooks/lib.ts` passes the type check: regex groups and split results are narrowed instead of assumed (8 warnings from `claude plugin validate`). No change in behaviour.
+- PROTOCOL.md splits the work with Claude Code's auto memory: project notes go in `persi/`, facts about the user go in auto memory, never the same note in both. Both are loaded every conversation, so a note kept twice cost tokens twice.
+- PersiAlgo follows `/clear` and `/resume` through the `session.load` event, which replaces its `/clear` command hook. A clear or a resume loads `persi/` again with the next message. The reset count is kept per conversation, so a resumed one picks up its own count instead of restarting at 0 (the known difference in 0.2.0). A branch or a rewind keeps its rows and count.
+- Reset hints also go by size: once the conversation is 50% full (the share Claude Code's own status line shows), then at every 10 points more, Claude is reminded to suggest a reset. The status line adds the fill: "PersiAlgo on · 3 since reset · 18% full".
+- README rewritten for everyday users: a 5-minute trial, everyday use, making your own copy, and developer notes. Install and uninstall steps use the app's own labels (**Install for me**, **Remove plugin?**).
+- README, sharing a fork: people who already have PersiAlgo remove the **persialgo** marketplace first, then add the fork, and do the same to go back. Claude Code won't add a second marketplace named `persialgo` from another git address; only a local folder can take a name over, which is what the first test used. In a terminal, a fork installs in one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+
 ## 0.2.0 — 2026-12-07
 - Runs as a Claude Code mod (`hooks/register.tsx`) instead of Node.js command hooks: no Node needed, same behaviour in the terminal and the desktop app. The old `scripts/*.mjs` are removed.
 - Session start loading now rides on the first user message of each conversation (new or resumed session, `/clear`, compaction), as context the user doesn't see.

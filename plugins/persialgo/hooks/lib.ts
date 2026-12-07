@@ -38,6 +38,55 @@ export function resetHint(count: number): string {
   )
 }
 
+// The counter in persi/.runtime/session.json, for the conversation now bound. `past` keeps
+// the counts of recent conversations, so a resumed one picks up where it was.
+export type Counter = {
+  count?: number
+  started?: string
+  session?: string
+  past?: Record<string, number>
+  sizeHintAt?: number
+}
+export const PAST_MAX = 20
+
+// The counter for a newly bound conversation: one seen before keeps its count, anything
+// else starts at 0, and so does every restart (/clear, setup).
+export function nextCounter(old: Counter, id: string, started: string, restart: boolean): Counter {
+  const past: Record<string, number> = { ...(old.past ?? {}) }
+  if (old.session && typeof old.count === 'number') {
+    delete past[old.session] // re-added last: the most recent
+    past[old.session] = old.count
+  }
+  const keys = Object.keys(past)
+  for (const k of keys.slice(0, Math.max(0, keys.length - PAST_MAX))) delete past[k]
+  const count = !restart && id ? (past[id] ?? 0) : 0
+  return id ? { count, started, session: id, past } : { count, started, past }
+}
+
+// What a session.load does, read from its input: { messages: [] } (or nothing) clears,
+// { id } resumes, { messages } branches, and both together rewind.
+export type LoadKind = 'clear' | 'resume' | 'branch' | 'rewind'
+export function loadKind(e: { id?: string; messages?: readonly unknown[] }): LoadKind {
+  if (e.id === undefined) return e.messages?.length ? 'branch' : 'clear'
+  return e.messages === undefined ? 'resume' : 'rewind'
+}
+
+// Size hints: once the conversation is this full (the share Claude Code's own status line
+// shows), then again at every further step.
+export const SIZE_HINT_AT = 50
+export const SIZE_HINT_STEP = 10
+
+export function shouldSizeHint(percent: number, lastAt: number | undefined): boolean {
+  return percent >= SIZE_HINT_AT && (lastAt === undefined || percent >= lastAt + SIZE_HINT_STEP)
+}
+
+export function sizeHint(percent: number): string {
+  return (
+    `PersiAlgo: this conversation is ${percent}% full. If this topic or task is done, ` +
+    `update state.md and suggest a reset to the user.`
+  )
+}
+
 export function parseJson<T>(text: string, fallback: T): T {
   try {
     return text ? (JSON.parse(text) as T) : fallback
@@ -154,32 +203,33 @@ export function parseGates(mapMd: string): Gate[] {
   for (const line of mapMd.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
     const h = line.match(/^#{2,6}\s+(.*)$/)
     if (h) {
-      section = h[1].trim()
+      section = (h[1] ?? '').trim()
       continue
     }
     if (!/^\s*[-*]\s+/.test(line)) continue
     const links = [...line.matchAll(LINK)]
-    if (!links.length) continue
+    const first = links[0]
+    if (!first) continue
     const condition = line
-      .slice(0, links[0].index)
+      .slice(0, first.index)
       .replace(/^\s*[-*]\s+/, '')
       .replace(/(→|->|=>|:)\s*$/u, '')
       .trim()
-    for (const l of links) gates.push({ section, condition: condition || section || 'link', label: l[1], href: l[2] })
+    for (const l of links) gates.push({ section, condition: condition || section || 'link', label: l[1] ?? '', href: l[2] ?? '' })
   }
   return gates
 }
 
 export function vaultRootFor(flagText: string, persi: string, project: string): string {
   const m = flagText.match(/^\s*vault-root:\s*(persi|project)\s*$/im)
-  return m && m[1].toLowerCase() === 'persi' ? persi : project
+  return m?.[1]?.toLowerCase() === 'persi' ? persi : project
 }
 
 // Where each gate points: an absolute path, for the caller to look up.
 export function gateTargets(gates: readonly Gate[], persi: string): (string | null)[] {
   return gates.map(g => {
     if (/^[a-z]+:\/\//i.test(g.href)) return null // web link
-    let href = g.href.split('#')[0]
+    let href = g.href.split('#')[0] ?? ''
     try {
       href = decodeURI(href)
     } catch {}
@@ -320,7 +370,7 @@ export function githubRepo(repository: unknown): string | null {
   const m = raw
     .trim()
     .match(/^(?:(?:git\+)?https?:\/\/github\.com\/|git@github\.com:|github:)?([A-Za-z0-9-]+\/[A-Za-z0-9._-]+?)(?:\.git)?\/?$/)
-  return m ? m[1] : null
+  return m?.[1] ?? null
 }
 
 export function shareFooter(version: string): string {

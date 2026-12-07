@@ -9,6 +9,8 @@ Each turn:
 
 Resets: when a task is finished, the topic changes, or the thread has run long, make sure state.md is current, then tell the user in one line: "↻ Good reset point: type /clear." Never reset in the middle of a task.
 
+Other memory: notes about this project (state, decisions, friction) go in persi/. If Claude Code's auto memory is on, keep only facts about the user there (role, preferences, how they like to work). Never save the same note in both.
+
 Friction: when something went wrong (the user re-explained, a wrong file was opened, work was redone, tokens were wasted), append one line to persi/friction-log.md.
 
 Improvements: if a change to PersiAlgo itself would help, end the reply with one line: "PersiAlgo proposal: <change>. Approve?" Apply it only after an explicit yes, through /persialgo:improve. Never change anything SAFETY.md protects. Never store passwords, API keys or tokens in persi/ files.

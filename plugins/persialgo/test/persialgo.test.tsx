@@ -3,7 +3,20 @@
 import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-import { findSensitive, githubRepo, normalize, parseGates, privateWords, relative, shouldHint, withPointer } from '../hooks/lib'
+import {
+  PAST_MAX,
+  findSensitive,
+  githubRepo,
+  loadKind,
+  nextCounter,
+  normalize,
+  parseGates,
+  privateWords,
+  relative,
+  shouldHint,
+  shouldSizeHint,
+  withPointer,
+} from '../hooks/lib'
 
 const ROOT = '/Users/sam/Documents/acme-billing'
 const MANIFEST = JSON.stringify({ name: 'persialgo', version: '0.2.0', repository: 'https://github.com/example/persialgo' })
@@ -77,14 +90,28 @@ function memoryFs(on: On, files: Map<string, string>) {
   })
 }
 
+// What a test can set or read beneath the mod: the session id, the context fill, the status line.
+type Live = { id?: string; percent?: number; status?: string }
+
 // Everything beneath the mod: the engine's own answers.
-function engine(on: On, files: Map<string, string>) {
+function engine(on: On, files: Map<string, string>, live: Live = {}) {
   memoryFs(on, files)
+  on('session.id', () => {
+    if (live.id === undefined) throw new Error('no session id')
+    return { value: live.id }
+  })
+  on('session.usage', () => {
+    if (live.percent === undefined) throw new Error('no usage')
+    return { value: { context: { window: 200_000, tokens: live.percent * 2_000, percent: live.percent } } as never }
+  })
   on('session.root', () => ({ value: ROOT }))
   on('clock.now', () => ({ value: NOW }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', (_, e) => {
+    live.status = e.text
+    return { value: undefined }
+  })
   on('tool.register', (_, e) => ({ value: { name: `mcp__persialgo__${e.name}` } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('prompt.submit', (_, e) => ({ text: e.text, context: e.context }))
@@ -158,6 +185,31 @@ describe('lib', () => {
   test('reset hints come at 12, then every 3', () => {
     expect([11, 12, 13, 15, 18].map(shouldHint)).toEqual([false, true, false, true, true])
   })
+
+  test('a session.load is read as clear, resume, branch or rewind', () => {
+    expect(loadKind({ messages: [] })).toBe('clear')
+    expect(loadKind({})).toBe('clear')
+    expect(loadKind({ id: 'a' })).toBe('resume')
+    expect(loadKind({ messages: [{}] })).toBe('branch')
+    expect(loadKind({ id: 'a', messages: [{}] })).toBe('rewind')
+  })
+
+  test('size hints come at 50% full, then every 10 points more', () => {
+    expect(shouldSizeHint(49, undefined)).toBe(false)
+    expect(shouldSizeHint(50, undefined)).toBe(true)
+    expect(shouldSizeHint(58, 50)).toBe(false)
+    expect(shouldSizeHint(60, 50)).toBe(true)
+  })
+
+  test('a resumed conversation keeps its count; a restart and a new one start at 0', () => {
+    const before = { count: 7, session: 'a', past: { b: 4 } }
+    expect(nextCounter(before, 'b', 't', false)).toEqual({ count: 4, started: 't', session: 'b', past: { b: 4, a: 7 } })
+    expect(nextCounter(before, 'b', 't', true).count).toBe(0)
+    expect(nextCounter(before, 'new', 't', false).count).toBe(0)
+    expect(nextCounter(before, '', 't', false)).toEqual({ count: 0, started: 't', past: { b: 4, a: 7 } })
+    const many = Object.fromEntries(Array.from({ length: PAST_MAX + 5 }, (_, i) => [`s${i}`, i]))
+    expect(Object.keys(nextCounter({ past: many }, 'x', 't', false).past ?? {}).length).toBe(PAST_MAX)
+  })
 })
 
 describe('mod', () => {
@@ -177,6 +229,43 @@ describe('mod', () => {
       await ui.unmount()
     }
     expect(files.size).toBe(0)
+  })
+
+  test('Turn on runs /persialgo:init as a command and hides the band', async ($, on) => {
+    const files = new Map<string, string>()
+    engine(on, files)
+    const ran: string[] = []
+    on('command.run', (_, e) => {
+      ran.push(e.command)
+      return { text: '' }
+    })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    await ui.press({ key: 'turn-on' })
+    expect(ran).toEqual(['persialgo:init'])
+    expect(await ui.find({ type: 'Button', key: 'turn-on' })).toBeUndefined()
+    await ui.unmount()
+  })
+
+  test('if setup cannot start, the band comes back with a hint', async ($, on) => {
+    const files = new Map<string, string>()
+    engine(on, files)
+    const toasts: string[] = []
+    on('command.run', () => {
+      throw new Error('refused')
+    })
+    on('ui.toast', (_, e) => {
+      toasts.push(e.text)
+      return { value: undefined }
+    })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    await ui.press({ key: 'turn-on' })
+    expect((await ui.find({ type: 'Button', key: 'turn-on' }))?.text).toBe('Turn on')
+    expect(toasts.join('\n')).toContain('/persialgo:init')
+    await ui.unmount()
   })
 
   test('an enabled project loads persi/ on the first message and records the exchange', async ($, on) => {
@@ -259,6 +348,38 @@ describe('mod', () => {
     await $.turn.complete({ answer: 'A background notice was handled.', durationMs: 5, isAborted: false, turnId: 't4', reason: 'answer' })
     expect(files.get(`${ROOT}/persi/thread.md`)).toBe('(no exchanges recorded yet)\n')
     expect([...files.keys()].some(k => k.includes('/persi/log/'))).toBe(false)
+  })
+
+  test('a resumed session picks up its own count; a new one starts at 0', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 3, session: 'new-1', past: { old: 9 } }))
+    const live: Live = { id: 'old' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const counter = JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}')
+    expect(counter.count).toBe(9)
+    expect(counter.past).toEqual({ old: 9, 'new-1': 3 })
+    expect(live.status).toBe('PersiAlgo on · 9 since reset')
+    const sent = await $.prompt.submit({ text: 'where were we?' })
+    expect('context' in sent ? (sent.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
+  })
+
+  test('a conversation half full gets one size hint, and the status line shows the fill', async ($, on) => {
+    const files = enabledProject()
+    const live: Live = { id: 's1', percent: 62 }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const first = await $.prompt.submit({ text: 'one' })
+    expect('context' in first ? (first.context ?? []).join('\n') : '').toContain('62% full')
+    await $.turn.complete({ answer: 'ok', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+    expect(live.status).toBe('PersiAlgo on · 1 since reset · 62% full')
+
+    const second = await $.prompt.submit({ text: 'two' })
+    expect('context' in second ? (second.context ?? []).join('\n') : '').not.toContain('% full')
+    live.percent = 72
+    await $.turn.complete({ answer: 'ok', durationMs: 5, isAborted: false, turnId: 't2', reason: 'answer' })
+    const third = await $.prompt.submit({ text: 'three' })
+    expect('context' in third ? (third.context ?? []).join('\n') : '').toContain('72% full')
   })
 
   test('the share check refuses in a private project', async ($, on) => {

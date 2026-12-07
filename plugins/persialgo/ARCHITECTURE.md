@@ -7,10 +7,10 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 - **Project memory** (`persi/` in each project): the files the engine loads and maintains.
 
 ## The loop
-1. **Conversation start** (new or resumed session, `/clear`, compaction): the first user message carries PROTOCOL.md, `state.md`, `CONTEXT-MAP.md` and `thread.md` as context the user doesn't see (capped under 10k characters). In a project without `persi/` it carries one line instead, and a "Turn on" band sits above the prompt box.
-2. **User message** (`prompt.submit`): the mod keeps the prompt (one typed while a reply runs joins that exchange); after 12 exchanges since a reset it attaches a one-line reset nudge.
+1. **Conversation start** (new or resumed session, `/clear`, `/resume`, compaction): the first user message carries PROTOCOL.md, `state.md`, `CONTEXT-MAP.md` and `thread.md` as context the user doesn't see (capped under 10k characters). In a project without `persi/` it carries one line instead, and a "Turn on" band sits above the prompt box.
+2. **User message** (`prompt.submit`): the mod keeps the prompt (one typed while a reply runs joins that exchange); after 12 exchanges since a reset, or once the conversation is 50% full, it attaches a one-line reset nudge.
 3. **Claude answers**, opening only files whose gate in `CONTEXT-MAP.md` matches, then updates `state.md`/`decisions.md` if something durable changed.
-4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to `log/`, rewrites `thread.md` (last 3 exchanges) and bumps the counter. Zero model tokens.
+4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to `log/`, rewrites `thread.md` (last 3 exchanges) and bumps the counter, which is kept per conversation so a resumed one picks up its count. The status line shows the count and how full the conversation is. Zero model tokens.
 5. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the mod reloads state after it too.
 
 ## Project memory files
