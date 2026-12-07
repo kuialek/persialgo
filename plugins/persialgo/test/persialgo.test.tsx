@@ -225,7 +225,8 @@ describe('mod', () => {
     engine(on, files)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
 
-    await $.tool.call({ tool: 'mcp__persialgo__setup', obsidian: false })
+    const made = await $.tool.call({ tool: 'mcp__persialgo__setup', obsidian: false })
+    expect(typeof (made as { result?: unknown }).result).toBe('string')
     expect(files.get(`${ROOT}/persi/state.md`)).toBe('MINE')
     expect(files.get(`${ROOT}/persi/CONTEXT-MAP.md`)).toContain('Context map')
     expect(files.has(`${ROOT}/persi/log/.gitkeep`)).toBe(true)
@@ -279,6 +280,7 @@ describe('mod', () => {
       title: 'Proposal: x',
       body: 'In acme-billing, Claude re-read /Users/sam/Documents/acme-billing/README.md every session.',
     })
+    expect(typeof (res as { result?: unknown }).result).toBe('string')
     const text = JSON.stringify(res)
     expect(text).toContain('Not clear to share')
     expect(text).toContain('project or user name')
@@ -294,6 +296,7 @@ describe('mod', () => {
       title: 'Proposal: shorter state.md budget',
       body: '**Change:** lower the state budget.\n**Why:** Claude re-read a large state file every session.',
     })
+    expect(typeof (res as { result?: unknown }).result).toBe('string')
     const text = JSON.stringify(res)
     expect(text).toContain('Clear to share')
     expect(text).toContain('https://github.com/example/persialgo/issues/new?labels=proposal&title=Proposal%3A%20shorter')

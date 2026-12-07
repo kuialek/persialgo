@@ -11,25 +11,34 @@ Every reply starts from a small, curated memory instead of the whole conversatio
 | `appbuildalgo` (add-on) | A Critic → Builder → Verifier → Documenter pipeline for building code: `/appbuildalgo:build <task>` |
 
 ## Requirements
-- Claude Code, signed in
+- Claude Code, signed in: the desktop app or the terminal. Nothing else to install.
 
-## Try it (no install needed)
-```bash
-# 1. Put this folder somewhere permanent, e.g. ~/persialgo, and keep it a git repo.
-# 2. Open a terminal in a throwaway test project, then:
-claude --plugin-dir ~/persialgo/plugins/persialgo --plugin-dir ~/persialgo/plugins/appbuildalgo
-# 3. Inside Claude Code:
-/persialgo:init
-```
-Chat normally. When Claude says "↻ Good reset point", type `/clear`. The next reply starts fresh from `persi/` and should still know where you left off.
+## Install
+**In the Claude desktop app** (no terminal needed):
+1. Click **+** next to the prompt box, then **Plugins**.
+2. Choose **Add marketplace** and enter `kuialek/persialgo`.
+3. Add the **persialgo** plugin (and **appbuildalgo** if you want the build pipeline).
 
-## Install for everyday use
+**In a terminal session:**
 ```
-/plugin marketplace add ~/persialgo
+/plugin marketplace add kuialek/persialgo
 /plugin install persialgo@persialgo
 /plugin install appbuildalgo@persialgo
 ```
-While you're still improving the engine, `--plugin-dir` (or the `CLAUDE_CODE_PLUGIN_DIRS` environment variable) is better, because edits to your clone take effect right away.
+
+## Use it
+1. Open a project. A bar above the prompt box says PersiAlgo isn't on yet: press **Turn on** (or type `/persialgo:init`). Claude asks Lite or Obsidian and, for a new project, up to three short questions, then creates `persi/` in the project.
+2. Chat normally. Each new conversation starts from `persi/`, not from the old chat.
+3. When Claude says "↻ Good reset point", start a fresh conversation (`/clear` in a terminal). It should still know where you left off.
+
+Not every project needs it: press **Not in this project** and the bar won't come back there. PersiAlgo starts empty in every project, and everything it remembers is in that project's `persi/` folder, which belongs to you.
+
+## Developing PersiAlgo
+Clone this repository and run Claude Code with the plugin folders, so edits take effect right away:
+```bash
+claude --plugin-dir <clone>/plugins/persialgo --plugin-dir <clone>/plugins/appbuildalgo
+```
+Run the tests with `claude plugin test plugins/persialgo`. In a clone, `/persialgo:improve` turns approved proposals into commits.
 
 ## Lite vs Obsidian
 - **Lite** (default): plain markdown with standard links. Works anywhere, and GitHub renders it.

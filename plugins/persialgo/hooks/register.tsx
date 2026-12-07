@@ -225,28 +225,28 @@ async function shareCheck($: Engine, title: string, body: string, keep: readonly
   if (findings.length) {
     const list = findings.map(f => `- ${f.kind}: ${f.text}`).join('\n')
     return {
-      result: { isClear: false, findings },
-      content: [
-        {
-          type: 'text' as const,
-          text:
-            `Not clear to share. Rewrite the draft without these, then check again:\n${list}\n` +
-            'Keep an item (pass it in keep) only if the user said that exact item may be public. Keys can never be kept.',
-        },
-      ],
+      result:
+        `Not clear to share. Rewrite the draft without these, then check again:\n${list}\n` +
+        'Keep an item (pass it in keep) only if the user said that exact item may be public. Keys can never be kept.',
     }
   }
   const finalBody = body + shareFooter(typeof manifest.version === 'string' ? manifest.version : '')
   const link = repo ? issueUrl(repo, title, finalBody) : null
   const tooLong = link !== null && link.length > ISSUE_URL_MAX
-  const text = !repo
-    ? 'Clear to share, but this copy of PersiAlgo names no GitHub repository (repository in plugin.json), so there is nowhere to send it.'
-    : tooLong
-      ? 'Clear to share, but too long for a link: shorten the body and check again, or send it with gh issue create.'
-      : `Clear to share. Show the user exactly this title and body, and send only after their yes.\nRepository: ${repo}\nLink (opens GitHub's new-issue page, filled in; nothing is sent until the user presses Submit there):\n${link}`
+  if (!repo) {
+    return {
+      result:
+        'Clear to share, but this copy of PersiAlgo names no GitHub repository (repository in plugin.json), so there is nowhere to send it.',
+    }
+  }
+  const draft = `Title: ${title}\n\nBody:\n${finalBody}`
+  const how = tooLong
+    ? 'Too long for a link: shorten the body and check again, or send exactly this text with gh issue create after the yes.'
+    : `Link (opens GitHub's new-issue page, filled in; nothing is sent until the user presses Submit there):\n${link}`
   return {
-    result: { isClear: true, repo, title, body: finalBody, issueUrl: tooLong ? null : link },
-    content: [{ type: 'text' as const, text }],
+    result:
+      `Clear to share. Show the user exactly this title and body, and send only after their yes.\n` +
+      `Repository: ${repo}\n\n${draft}\n\n${how}`,
   }
 }
 
@@ -403,7 +403,7 @@ export const register: Register = on => {
     const summary =
       `PersiAlgo is on in ${root}. Created: ${done.created.join(', ') || 'nothing'}.` +
       (done.kept.length ? ` Kept existing: ${done.kept.join(', ')}.` : '')
-    return { result: { project: root, persi, ...done }, content: [{ type: 'text', text: summary }] }
+    return { result: summary }
   })
 
   on('tool.run', { tool: SHARE_CHECK_TOOL }, async ($, e) => {

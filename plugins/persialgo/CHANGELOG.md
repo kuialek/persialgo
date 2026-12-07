@@ -12,6 +12,8 @@ Every engine change gets an entry here and its own git commit.
 - Turns the user didn't start (background notices) are no longer recorded as exchanges; a prompt typed while a reply runs joins that exchange.
 - Licensed GPL-3.0-or-later; CONTRIBUTING.md and a proposal issue template added.
 - Context-map template examples and appBuildAlgo's data checks reworded to be project-neutral; plugins list their author as kuialek.
+- `repository`/`homepage` set to kuialek/persialgo (the share check's destination). README: app-first install and use steps.
+- Fix: the setup and share-check tools answer in plain text; the live engine refuses object results for a plugin's tool (the test kit didn't).
 - Known difference: a resumed session restarts the reset-hint counter.
 
 ## 0.1.0 — 2026-12-07
