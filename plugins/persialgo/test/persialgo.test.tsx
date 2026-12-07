@@ -14,6 +14,7 @@ import {
   privateWords,
   relative,
   shouldHint,
+  shouldSizeHint,
   withPointer,
 } from '../hooks/lib'
 
@@ -89,8 +90,8 @@ function memoryFs(on: On, files: Map<string, string>) {
   })
 }
 
-// What a test can set or read beneath the mod: the session id and the status line.
-type Live = { id?: string; status?: string }
+// What a test can set or read beneath the mod: the session id, the context fill, the status line.
+type Live = { id?: string; percent?: number; status?: string }
 
 // Everything beneath the mod: the engine's own answers.
 function engine(on: On, files: Map<string, string>, live: Live = {}) {
@@ -98,6 +99,10 @@ function engine(on: On, files: Map<string, string>, live: Live = {}) {
   on('session.id', () => {
     if (live.id === undefined) throw new Error('no session id')
     return { value: live.id }
+  })
+  on('session.usage', () => {
+    if (live.percent === undefined) throw new Error('no usage')
+    return { value: { context: { window: 200_000, tokens: live.percent * 2_000, percent: live.percent } } as never }
   })
   on('session.root', () => ({ value: ROOT }))
   on('clock.now', () => ({ value: NOW }))
@@ -187,6 +192,13 @@ describe('lib', () => {
     expect(loadKind({ id: 'a' })).toBe('resume')
     expect(loadKind({ messages: [{}] })).toBe('branch')
     expect(loadKind({ id: 'a', messages: [{}] })).toBe('rewind')
+  })
+
+  test('size hints come at 50% full, then every 10 points more', () => {
+    expect(shouldSizeHint(49, undefined)).toBe(false)
+    expect(shouldSizeHint(50, undefined)).toBe(true)
+    expect(shouldSizeHint(58, 50)).toBe(false)
+    expect(shouldSizeHint(60, 50)).toBe(true)
   })
 
   test('a resumed conversation keeps its count; a restart and a new one start at 0', () => {
@@ -350,6 +362,24 @@ describe('mod', () => {
     expect(live.status).toBe('PersiAlgo on · 9 since reset')
     const sent = await $.prompt.submit({ text: 'where were we?' })
     expect('context' in sent ? (sent.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
+  })
+
+  test('a conversation half full gets one size hint, and the status line shows the fill', async ($, on) => {
+    const files = enabledProject()
+    const live: Live = { id: 's1', percent: 62 }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const first = await $.prompt.submit({ text: 'one' })
+    expect('context' in first ? (first.context ?? []).join('\n') : '').toContain('62% full')
+    await $.turn.complete({ answer: 'ok', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+    expect(live.status).toBe('PersiAlgo on · 1 since reset · 62% full')
+
+    const second = await $.prompt.submit({ text: 'two' })
+    expect('context' in second ? (second.context ?? []).join('\n') : '').not.toContain('% full')
+    live.percent = 72
+    await $.turn.complete({ answer: 'ok', durationMs: 5, isAborted: false, turnId: 't2', reason: 'answer' })
+    const third = await $.prompt.submit({ text: 'three' })
+    expect('context' in third ? (third.context ?? []).join('\n') : '').toContain('72% full')
   })
 
   test('the share check refuses in a private project', async ($, on) => {

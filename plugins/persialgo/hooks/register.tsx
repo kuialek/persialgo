@@ -39,6 +39,8 @@ import {
   resetHint,
   loadKind,
   nextCounter,
+  shouldSizeHint,
+  sizeHint,
   shareFooter,
   shouldHint,
   threadMarkdown,
@@ -97,8 +99,22 @@ async function readText($: Engine, path: string): Promise<string> {
   }
 }
 
-function status($: Engine, count: number | null): void {
-  $.ui.status(count === null ? undefined : `PersiAlgo on · ${count} since reset`)
+function status($: Engine, count: number | null, percent: number | null = null): void {
+  $.ui.status(
+    count === null
+      ? undefined
+      : `PersiAlgo on · ${count} since reset` + (percent === null ? '' : ` · ${percent}% full`),
+  )
+}
+
+// How full the conversation is, as Claude Code's own status line counts it; null when unknown.
+async function contextPercent($: Engine): Promise<number | null> {
+  try {
+    const p = (await $.session.usage()).context.percent
+    return typeof p === 'number' ? Math.round(p) : null
+  } catch {
+    return null
+  }
 }
 
 async function sessionId($: Engine): Promise<string> {
@@ -375,8 +391,13 @@ export const register: Register = on => {
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
-      const count = (await readCounter($, persi)).count ?? 0
-      if (shouldHint(count)) extra.push(resetHint(count))
+      const counter = await readCounter($, persi)
+      const count = counter.count ?? 0
+      const percent = await contextPercent($)
+      if (percent !== null && shouldSizeHint(percent, counter.sizeHintAt)) {
+        extra.push(sizeHint(percent))
+        await $.fs.write(counterFile(persi), JSON.stringify({ ...counter, sizeHintAt: percent }))
+      } else if (shouldHint(count)) extra.push(resetHint(count))
     })
     return next(extra.length ? { ...e, context: [...(e.context ?? []), ...extra] } : e)
   })
@@ -392,7 +413,7 @@ export const register: Register = on => {
       const persi = await persiDir($)
       if (!persi) return
       const count = await record($, persi, you, e.answer)
-      if (count !== null) status($, count)
+      if (count !== null) status($, count, await contextPercent($))
       if (await $.fs.exists(join(persi, 'OBSIDIAN.md'))) await writeCanvas($, persi)
     })
     return result

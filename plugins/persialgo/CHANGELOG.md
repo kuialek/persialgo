@@ -7,6 +7,7 @@ Every engine change gets an entry here and its own git commit.
 - `hooks/lib.ts` passes the type check: regex groups and split results are narrowed instead of assumed (8 warnings from `claude plugin validate`). No change in behaviour.
 - PROTOCOL.md splits the work with Claude Code's auto memory: project notes go in `persi/`, facts about the user go in auto memory, never the same note in both. Both are loaded every conversation, so a note kept twice cost tokens twice.
 - PersiAlgo follows `/clear` and `/resume` through the `session.load` event, which replaces its `/clear` command hook. A clear or a resume loads `persi/` again with the next message. The reset count is kept per conversation, so a resumed one picks up its own count instead of restarting at 0 (the known difference in 0.2.0). A branch or a rewind keeps its rows and count.
+- Reset hints also go by size: once the conversation is 50% full (the share Claude Code's own status line shows), then at every 10 points more, Claude is reminded to suggest a reset. The status line adds the fill: "PersiAlgo on · 3 since reset · 18% full".
 
 ## 0.2.0 — 2026-12-07
 - Runs as a Claude Code mod (`hooks/register.tsx`) instead of Node.js command hooks: no Node needed, same behaviour in the terminal and the desktop app. The old `scripts/*.mjs` are removed.

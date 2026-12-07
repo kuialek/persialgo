@@ -45,6 +45,7 @@ export type Counter = {
   started?: string
   session?: string
   past?: Record<string, number>
+  sizeHintAt?: number
 }
 export const PAST_MAX = 20
 
@@ -68,6 +69,22 @@ export type LoadKind = 'clear' | 'resume' | 'branch' | 'rewind'
 export function loadKind(e: { id?: string; messages?: readonly unknown[] }): LoadKind {
   if (e.id === undefined) return e.messages?.length ? 'branch' : 'clear'
   return e.messages === undefined ? 'resume' : 'rewind'
+}
+
+// Size hints: once the conversation is this full (the share Claude Code's own status line
+// shows), then again at every further step.
+export const SIZE_HINT_AT = 50
+export const SIZE_HINT_STEP = 10
+
+export function shouldSizeHint(percent: number, lastAt: number | undefined): boolean {
+  return percent >= SIZE_HINT_AT && (lastAt === undefined || percent >= lastAt + SIZE_HINT_STEP)
+}
+
+export function sizeHint(percent: number): string {
+  return (
+    `PersiAlgo: this conversation is ${percent}% full. If this topic or task is done, ` +
+    `update state.md and suggest a reset to the user.`
+  )
 }
 
 export function parseJson<T>(text: string, fallback: T): T {
