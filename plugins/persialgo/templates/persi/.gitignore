@@ -1,0 +1,6 @@
+# Conversation history stays on this machine by default.
+log/*
+!log/.gitkeep
+thread.md
+.runtime/
+map.canvas

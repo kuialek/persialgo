@@ -1,0 +1,9 @@
+{
+  "name": "appbuildalgo",
+  "version": "0.1.0",
+  "description": "appBuildAlgo: a Critic → Builder → Verifier → Documenter pipeline for building apps and code. Runs on top of PersiAlgo.",
+  "author": {
+    "name": "kuialek"
+  },
+  "keywords": ["agents", "build", "code-review", "testing", "persialgo"]
+}

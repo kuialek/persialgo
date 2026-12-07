@@ -1,0 +1,19 @@
+{
+  "name": "persialgo",
+  "owner": {
+    "name": "kuialek"
+  },
+  "description": "PersiAlgo: persistent, token-saving, self-improving context for Claude Code, plus the appBuildAlgo build pipeline.",
+  "plugins": [
+    {
+      "name": "persialgo",
+      "source": "./plugins/persialgo",
+      "description": "PersiAlgo core: per-turn persistence, gated context loading, dynamic resets, and a self-improving engine."
+    },
+    {
+      "name": "appbuildalgo",
+      "source": "./plugins/appbuildalgo",
+      "description": "appBuildAlgo add-on: Critic, Builder, Verifier and Documenter agents for building apps and code on top of PersiAlgo."
+    }
+  ]
+}
