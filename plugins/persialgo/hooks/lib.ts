@@ -38,6 +38,38 @@ export function resetHint(count: number): string {
   )
 }
 
+// The counter in persi/.runtime/session.json, for the conversation now bound. `past` keeps
+// the counts of recent conversations, so a resumed one picks up where it was.
+export type Counter = {
+  count?: number
+  started?: string
+  session?: string
+  past?: Record<string, number>
+}
+export const PAST_MAX = 20
+
+// The counter for a newly bound conversation: one seen before keeps its count, anything
+// else starts at 0, and so does every restart (/clear, setup).
+export function nextCounter(old: Counter, id: string, started: string, restart: boolean): Counter {
+  const past: Record<string, number> = { ...(old.past ?? {}) }
+  if (old.session && typeof old.count === 'number') {
+    delete past[old.session] // re-added last: the most recent
+    past[old.session] = old.count
+  }
+  const keys = Object.keys(past)
+  for (const k of keys.slice(0, Math.max(0, keys.length - PAST_MAX))) delete past[k]
+  const count = !restart && id ? (past[id] ?? 0) : 0
+  return id ? { count, started, session: id, past } : { count, started, past }
+}
+
+// What a session.load does, read from its input: { messages: [] } (or nothing) clears,
+// { id } resumes, { messages } branches, and both together rewind.
+export type LoadKind = 'clear' | 'resume' | 'branch' | 'rewind'
+export function loadKind(e: { id?: string; messages?: readonly unknown[] }): LoadKind {
+  if (e.id === undefined) return e.messages?.length ? 'branch' : 'clear'
+  return e.messages === undefined ? 'resume' : 'rewind'
+}
+
 export function parseJson<T>(text: string, fallback: T): T {
   try {
     return text ? (JSON.parse(text) as T) : fallback

@@ -3,7 +3,19 @@
 import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-import { findSensitive, githubRepo, normalize, parseGates, privateWords, relative, shouldHint, withPointer } from '../hooks/lib'
+import {
+  PAST_MAX,
+  findSensitive,
+  githubRepo,
+  loadKind,
+  nextCounter,
+  normalize,
+  parseGates,
+  privateWords,
+  relative,
+  shouldHint,
+  withPointer,
+} from '../hooks/lib'
 
 const ROOT = '/Users/sam/Documents/acme-billing'
 const MANIFEST = JSON.stringify({ name: 'persialgo', version: '0.2.0', repository: 'https://github.com/example/persialgo' })
@@ -77,14 +89,24 @@ function memoryFs(on: On, files: Map<string, string>) {
   })
 }
 
+// What a test can set or read beneath the mod: the session id and the status line.
+type Live = { id?: string; status?: string }
+
 // Everything beneath the mod: the engine's own answers.
-function engine(on: On, files: Map<string, string>) {
+function engine(on: On, files: Map<string, string>, live: Live = {}) {
   memoryFs(on, files)
+  on('session.id', () => {
+    if (live.id === undefined) throw new Error('no session id')
+    return { value: live.id }
+  })
   on('session.root', () => ({ value: ROOT }))
   on('clock.now', () => ({ value: NOW }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', (_, e) => {
+    live.status = e.text
+    return { value: undefined }
+  })
   on('tool.register', (_, e) => ({ value: { name: `mcp__persialgo__${e.name}` } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('prompt.submit', (_, e) => ({ text: e.text, context: e.context }))
@@ -157,6 +179,24 @@ describe('lib', () => {
 
   test('reset hints come at 12, then every 3', () => {
     expect([11, 12, 13, 15, 18].map(shouldHint)).toEqual([false, true, false, true, true])
+  })
+
+  test('a session.load is read as clear, resume, branch or rewind', () => {
+    expect(loadKind({ messages: [] })).toBe('clear')
+    expect(loadKind({})).toBe('clear')
+    expect(loadKind({ id: 'a' })).toBe('resume')
+    expect(loadKind({ messages: [{}] })).toBe('branch')
+    expect(loadKind({ id: 'a', messages: [{}] })).toBe('rewind')
+  })
+
+  test('a resumed conversation keeps its count; a restart and a new one start at 0', () => {
+    const before = { count: 7, session: 'a', past: { b: 4 } }
+    expect(nextCounter(before, 'b', 't', false)).toEqual({ count: 4, started: 't', session: 'b', past: { b: 4, a: 7 } })
+    expect(nextCounter(before, 'b', 't', true).count).toBe(0)
+    expect(nextCounter(before, 'new', 't', false).count).toBe(0)
+    expect(nextCounter(before, '', 't', false)).toEqual({ count: 0, started: 't', past: { b: 4, a: 7 } })
+    const many = Object.fromEntries(Array.from({ length: PAST_MAX + 5 }, (_, i) => [`s${i}`, i]))
+    expect(Object.keys(nextCounter({ past: many }, 'x', 't', false).past ?? {}).length).toBe(PAST_MAX)
   })
 })
 
@@ -296,6 +336,20 @@ describe('mod', () => {
     await $.turn.complete({ answer: 'A background notice was handled.', durationMs: 5, isAborted: false, turnId: 't4', reason: 'answer' })
     expect(files.get(`${ROOT}/persi/thread.md`)).toBe('(no exchanges recorded yet)\n')
     expect([...files.keys()].some(k => k.includes('/persi/log/'))).toBe(false)
+  })
+
+  test('a resumed session picks up its own count; a new one starts at 0', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 3, session: 'new-1', past: { old: 9 } }))
+    const live: Live = { id: 'old' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const counter = JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}')
+    expect(counter.count).toBe(9)
+    expect(counter.past).toEqual({ old: 9, 'new-1': 3 })
+    expect(live.status).toBe('PersiAlgo on · 9 since reset')
+    const sent = await $.prompt.submit({ text: 'where were we?' })
+    expect('context' in sent ? (sent.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
   })
 
   test('the share check refuses in a private project', async ($, on) => {

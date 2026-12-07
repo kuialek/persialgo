@@ -37,6 +37,8 @@ import {
   privateWords,
   relative,
   resetHint,
+  loadKind,
+  nextCounter,
   shareFooter,
   shouldHint,
   threadMarkdown,
@@ -45,6 +47,7 @@ import {
   withPointer,
   type Exchange,
 } from './lib'
+import type { Counter } from './lib'
 
 type Engine = EngineInterface
 
@@ -98,15 +101,27 @@ function status($: Engine, count: number | null): void {
   $.ui.status(count === null ? undefined : `PersiAlgo on · ${count} since reset`)
 }
 
-async function resetCounter($: Engine, persi: string): Promise<void> {
-  const started = new Date(await $.clock.now()).toISOString()
-  await $.fs.write(join(persi, '.runtime', 'session.json'), JSON.stringify({ count: 0, started }))
-  status($, 0)
+async function sessionId($: Engine): Promise<string> {
+  try {
+    return await $.session.id()
+  } catch {
+    return ''
+  }
 }
 
-async function readCount($: Engine, persi: string): Promise<number> {
-  const s = parseJson<{ count?: number }>(await readText($, join(persi, '.runtime', 'session.json')), {})
-  return s.count ?? 0
+const counterFile = (persi: string) => join(persi, '.runtime', 'session.json')
+
+async function readCounter($: Engine, persi: string): Promise<Counter> {
+  return parseJson<Counter>(await readText($, counterFile(persi)), {})
+}
+
+// Count for the conversation now bound: `restart` starts at 0; otherwise one seen before
+// (a resume) keeps its count.
+async function startCounter($: Engine, persi: string, restart: boolean): Promise<void> {
+  const started = new Date(await $.clock.now()).toISOString()
+  const next = nextCounter(await readCounter($, persi), await sessionId($), started, restart)
+  await $.fs.write(counterFile(persi), JSON.stringify(next))
+  status($, next.count ?? 0)
 }
 
 async function loadText($: Engine, persi: string): Promise<string> {
@@ -256,12 +271,13 @@ let needsLoad = true
 // The user's message, kept until the reply ends so the exchange can be recorded.
 let pending = ''
 
-// A fresh conversation: load again, restart the counter.
-async function fresh($: Engine): Promise<void> {
+// A conversation that hasn't read persi/ yet: load it with the next message. `restart`
+// starts the counter at 0; otherwise a conversation seen before (a resume) keeps its count.
+async function fresh($: Engine, restart: boolean): Promise<void> {
   needsLoad = true
   pending = ''
   const persi = await refresh($)
-  if (persi) await resetCounter($, persi)
+  if (persi) await startCounter($, persi, restart)
   else status($, null)
 }
 
@@ -317,16 +333,22 @@ export const register: Register = on => {
     )
     const result = await next(e)
     await guard(async () => {
-      await fresh($)
+      await fresh($, false)
       const here = await projectRoot($)
       if ((await $.store.get(`dismissed:${here}`)) === true) await update($, isDismissed, () => true)
     })
     return result
   })
 
-  on('command.run', { command: 'clear' }, async ($, e, next) => {
+  // /clear, /resume, /branch and /rewind swap the conversation. A clear or a resume binds one
+  // that hasn't read persi/ in this session: load it with the next message. A clear restarts
+  // the counter; a resume picks up that conversation's count. A branch or a rewind keeps the
+  // rows that already carry the notebook, so nothing changes.
+  on('session.load', async ($, e, next) => {
     const result = await next(e)
-    await guard(() => fresh($))
+    if (result.skip !== undefined) return result
+    const kind = loadKind(e)
+    if (kind === 'clear' || kind === 'resume') await guard(() => fresh($, kind === 'clear'))
     return result
   })
 
@@ -353,7 +375,7 @@ export const register: Register = on => {
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
-      const count = await readCount($, persi)
+      const count = (await readCounter($, persi)).count ?? 0
       if (shouldHint(count)) extra.push(resetHint(count))
     })
     return next(extra.length ? { ...e, context: [...(e.context ?? []), ...extra] } : e)
@@ -397,7 +419,7 @@ export const register: Register = on => {
       return { deny: `PersiAlgo setup failed: ${err instanceof Error ? err.message : String(err)}` }
     }
     await guard(async () => {
-      await fresh($) // the next message loads the new persi/ files
+      await fresh($, true) // the next message loads the new persi/ files
       pending = ''
     })
     const summary =
