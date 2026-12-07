@@ -2,6 +2,9 @@
 
 Every engine change gets an entry here and its own git commit.
 
+## 0.2.1 — 2026-12-07
+- Fix: the "Turn on" button now starts setup. It ran `/persialgo:init` through `$.prompt.submit`, which refuses a plugin's text that begins with "/", so the press hid the band and nothing else happened (#1). It now runs the command with `$.command.run`, inside `guard()`. If setup can't start, the band comes back with a hint to type `/persialgo:init`. Two new tests press the button.
+
 ## 0.2.0 — 2026-12-07
 - Runs as a Claude Code mod (`hooks/register.tsx`) instead of Node.js command hooks: no Node needed, same behaviour in the terminal and the desktop app. The old `scripts/*.mjs` are removed.
 - Session start loading now rides on the first user message of each conversation (new or resumed session, `/clear`, compaction), as context the user doesn't see.

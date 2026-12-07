@@ -424,10 +424,20 @@ export const register: Register = on => {
         <Button
           key="turn-on"
           label="Turn on"
-          onPress={async () => {
-            await update($, isDismissed, () => true)
-            await $.prompt.submit({ text: '/persialgo:init', asUser: true })
-          }}
+          onPress={() =>
+            guard(async () => {
+              // Hide the band at once so it can't be pressed twice, and bring it back if
+              // setup can't start. A plugin's prompt may not begin with "/", so the command
+              // runs through $.command.run, as if the person had typed it.
+              await update($, isDismissed, () => true)
+              try {
+                await $.command.run({ command: 'persialgo:init' })
+              } catch {
+                await update($, isDismissed, () => false)
+                $.ui.toast("PersiAlgo couldn't start setup. Type /persialgo:init to turn it on.")
+              }
+            })
+          }
         />
         <Text> </Text>
         <Button

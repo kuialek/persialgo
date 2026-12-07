@@ -179,6 +179,43 @@ describe('mod', () => {
     expect(files.size).toBe(0)
   })
 
+  test('Turn on runs /persialgo:init as a command and hides the band', async ($, on) => {
+    const files = new Map<string, string>()
+    engine(on, files)
+    const ran: string[] = []
+    on('command.run', (_, e) => {
+      ran.push(e.command)
+      return { text: '' }
+    })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    await ui.press({ key: 'turn-on' })
+    expect(ran).toEqual(['persialgo:init'])
+    expect(await ui.find({ type: 'Button', key: 'turn-on' })).toBeUndefined()
+    await ui.unmount()
+  })
+
+  test('if setup cannot start, the band comes back with a hint', async ($, on) => {
+    const files = new Map<string, string>()
+    engine(on, files)
+    const toasts: string[] = []
+    on('command.run', () => {
+      throw new Error('refused')
+    })
+    on('ui.toast', (_, e) => {
+      toasts.push(e.text)
+      return { value: undefined }
+    })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    await ui.press({ key: 'turn-on' })
+    expect((await ui.find({ type: 'Button', key: 'turn-on' }))?.text).toBe('Turn on')
+    expect(toasts.join('\n')).toContain('/persialgo:init')
+    await ui.unmount()
+  })
+
   test('an enabled project loads persi/ on the first message and records the exchange', async ($, on) => {
     const files = enabledProject()
     engine(on, files)
