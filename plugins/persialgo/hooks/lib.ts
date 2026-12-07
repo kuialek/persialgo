@@ -154,32 +154,33 @@ export function parseGates(mapMd: string): Gate[] {
   for (const line of mapMd.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
     const h = line.match(/^#{2,6}\s+(.*)$/)
     if (h) {
-      section = h[1].trim()
+      section = (h[1] ?? '').trim()
       continue
     }
     if (!/^\s*[-*]\s+/.test(line)) continue
     const links = [...line.matchAll(LINK)]
-    if (!links.length) continue
+    const first = links[0]
+    if (!first) continue
     const condition = line
-      .slice(0, links[0].index)
+      .slice(0, first.index)
       .replace(/^\s*[-*]\s+/, '')
       .replace(/(→|->|=>|:)\s*$/u, '')
       .trim()
-    for (const l of links) gates.push({ section, condition: condition || section || 'link', label: l[1], href: l[2] })
+    for (const l of links) gates.push({ section, condition: condition || section || 'link', label: l[1] ?? '', href: l[2] ?? '' })
   }
   return gates
 }
 
 export function vaultRootFor(flagText: string, persi: string, project: string): string {
   const m = flagText.match(/^\s*vault-root:\s*(persi|project)\s*$/im)
-  return m && m[1].toLowerCase() === 'persi' ? persi : project
+  return m?.[1]?.toLowerCase() === 'persi' ? persi : project
 }
 
 // Where each gate points: an absolute path, for the caller to look up.
 export function gateTargets(gates: readonly Gate[], persi: string): (string | null)[] {
   return gates.map(g => {
     if (/^[a-z]+:\/\//i.test(g.href)) return null // web link
-    let href = g.href.split('#')[0]
+    let href = g.href.split('#')[0] ?? ''
     try {
       href = decodeURI(href)
     } catch {}
@@ -320,7 +321,7 @@ export function githubRepo(repository: unknown): string | null {
   const m = raw
     .trim()
     .match(/^(?:(?:git\+)?https?:\/\/github\.com\/|git@github\.com:|github:)?([A-Za-z0-9-]+\/[A-Za-z0-9._-]+?)(?:\.git)?\/?$/)
-  return m ? m[1] : null
+  return m?.[1] ?? null
 }
 
 export function shareFooter(version: string): string {
