@@ -5,5 +5,12 @@
   "author": {
     "name": "kuialek"
   },
-  "keywords": ["agents", "build", "code-review", "testing", "persialgo"]
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "agents",
+    "build",
+    "code-review",
+    "testing",
+    "persialgo"
+  ]
 }

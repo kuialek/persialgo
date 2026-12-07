@@ -2,6 +2,18 @@
 
 Every engine change gets an entry here and its own git commit.
 
+## 0.2.0 — 2026-12-07
+- Runs as a Claude Code mod (`hooks/register.tsx`) instead of Node.js command hooks: no Node needed, same behaviour in the terminal and the desktop app. The old `scripts/*.mjs` are removed.
+- Session start loading now rides on the first user message of each conversation (new or resumed session, `/clear`, compaction), as context the user doesn't see.
+- New `mcp__persialgo__setup` tool replaces `scripts/init.mjs`; the init skill calls it.
+- New "Turn on" band above the prompt box in projects without `persi/` (runs /persialgo:init), with "Not in this project" to hide it there for good.
+- Status line shows "PersiAlgo on · N since reset".
+- Sharing upstream: new `/persialgo:share` skill and `mcp__persialgo__share_check` tool. An installed copy offers approved proposals to the PersiAlgo project as public GitHub issues, never without a yes on the exact text, never from a project with `persi/PRIVATE.md`, and only after the check finds no paths, names, emails, links or keys. `/persialgo:improve` and `/persialgo:scout` no longer edit an installed copy.
+- Turns the user didn't start (background notices) are no longer recorded as exchanges; a prompt typed while a reply runs joins that exchange.
+- Licensed GPL-3.0-or-later; CONTRIBUTING.md and a proposal issue template added.
+- Context-map template examples and appBuildAlgo's data checks reworded to be project-neutral; plugins list their author as kuialek.
+- Known difference: a resumed session restarts the reset-hint counter.
+
 ## 0.1.0 — 2026-12-07
 - First version: session-start loader, prompt stash + reset nudge, zero-token exchange recorder.
 - persi/ template: state, context map with gates, decisions, friction log, rolling thread, daily logs.

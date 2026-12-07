@@ -1,38 +1,48 @@
-# PersiAlgo architecture (v0.1)
+# PersiAlgo architecture (v0.2)
 
 PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a small, curated memory instead of the whole conversation. The conversation becomes disposable; the files are the memory. The Scout and Improver read this file to know what PersiAlgo is right now, so keep it current.
 
 ## Two halves
-- **Engine** (this plugin, same for every project): hooks, protocol, skills, safety rules.
+- **Engine** (this plugin, same for every project): a Claude Code mod (`hooks/register.tsx`, helpers in `hooks/lib.ts`), protocol, skills, safety rules. The mod runs inside Claude Code itself, so it needs no Node.js and works the same in the terminal and the desktop app.
 - **Project memory** (`persi/` in each project): the files the engine loads and maintains.
 
 ## The loop
-1. **Session start** (startup, `/clear`, compaction, resume): `scripts/load.mjs` prints PROTOCOL.md, `state.md`, `CONTEXT-MAP.md` and `thread.md` into context (capped under 10k characters).
-2. **User message**: `scripts/prompt.mjs` stashes the prompt; after 12 exchanges since a reset it adds a one-line reset nudge.
+1. **Conversation start** (new or resumed session, `/clear`, compaction): the first user message carries PROTOCOL.md, `state.md`, `CONTEXT-MAP.md` and `thread.md` as context the user doesn't see (capped under 10k characters). In a project without `persi/` it carries one line instead, and a "Turn on" band sits above the prompt box.
+2. **User message** (`prompt.submit`): the mod keeps the prompt (one typed while a reply runs joins that exchange); after 12 exchanges since a reset it attaches a one-line reset nudge.
 3. **Claude answers**, opening only files whose gate in `CONTEXT-MAP.md` matches, then updates `state.md`/`decisions.md` if something durable changed.
-4. **Stop**: `scripts/record.mjs` appends the exchange to `log/`, rewrites `thread.md` (last 3 exchanges) and bumps the counter. Zero model tokens.
-5. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the hook reloads state after it too.
+4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to `log/`, rewrites `thread.md` (last 3 exchanges) and bumps the counter. Zero model tokens.
+5. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the mod reloads state after it too.
 
 ## Project memory files
 | File | Written by | Rule |
 |---|---|---|
 | `state.md` | Claude | Rewritten; under ~60 lines; always loaded |
 | `CONTEXT-MAP.md` | Claude + user | Gates: "if X → open Y"; always loaded |
-| `thread.md` | hook | Last 3 exchanges, clipped; always loaded |
+| `thread.md` | mod | Last 3 exchanges, clipped; always loaded |
 | `decisions.md` | Claude | Append-only; opened by gate |
 | `friction-log.md` | Claude | Append-only; fuel for improvement |
-| `log/YYYY-MM-DD.md` | hook | Full history; searched, never read whole |
-| `.runtime/` | hooks | Counters and scratch; never committed |
+| `log/YYYY-MM-DD.md` | mod | Full history; searched, never read whole |
+| `.runtime/` | mod | Counters and scratch; never committed |
+| `PRIVATE.md` | user | Optional switch: never offer to share from this project |
 
 ## Editions
 - **Lite** (default): plain markdown with standard relative links, which work in any editor and on GitHub.
-- **Obsidian**: add `persi/OBSIDIAN.md` (or run init with `--obsidian`). `scripts/canvas.mjs` then regenerates `persi/map.canvas` (JSON Canvas) after each reply. It only reads core files, so every core improvement automatically benefits both editions. Claude never reads the canvas.
+- **Obsidian**: add `persi/OBSIDIAN.md` (or pick Obsidian in init). The mod then regenerates `persi/map.canvas` (JSON Canvas) after each reply. It only reads core files, so every core improvement automatically benefits both editions. Claude never reads the canvas.
+
+## Setup
+- `/persialgo:init` (or the "Turn on" button, which runs it) asks Lite or Obsidian, then calls the mod's `mcp__persialgo__setup` tool to copy `templates/persi/` into the project without overwriting anything and add one pointer line to CLAUDE.md, then seeds `state.md`.
 
 ## Self-improvement
 - **As it goes**: friction gets logged; Claude may end a reply with "PersiAlgo proposal: … Approve?"
-- **/persialgo:improve**: turns friction or approved proposals into engine changes (git commit + CHANGELOG).
+- **/persialgo:improve**: turns friction or approved proposals into engine changes (git commit + CHANGELOG) in a clone. An installed copy never edits itself: it offers the proposal upstream through /persialgo:share.
 - **/persialgo:scout**: checks what's new in AI and agent tooling since the last scout run and brainstorms how PersiAlgo could use it.
 - **Guardrails**: SAFETY.md is protected; every change needs an explicit yes and is reversible.
+
+## Sharing upstream
+- Public GitHub issues on the repository named in `.claude-plugin/plugin.json` (`repository`) are the shared PROPOSALS.md; see CONTRIBUTING.md.
+- `/persialgo:share` asks first (send / not this time / never from this project), drafts the issue in general terms, and runs it through the mod's `mcp__persialgo__share_check`.
+- The share check is deterministic. It flags file paths, words from the project's path (user and project names), emails, links other than the upstream repository, IPs and keys, and refuses outright in a project with `persi/PRIVATE.md`. When the draft is clear it adds a footer and builds a prefilled "new issue" link.
+- The user sees the exact title and body, says yes, then presses Submit on GitHub themselves (or Claude runs `gh issue create` after the yes). The mod itself never sends anything.
 
 ## Add-ons
 - **appBuildAlgo** (`plugins/appbuildalgo`): a Critic → Builder → Verifier → Documenter pipeline for building code, run flat from the main session.

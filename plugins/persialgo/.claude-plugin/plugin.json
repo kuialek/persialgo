@@ -1,9 +1,17 @@
 {
   "name": "persialgo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PersiAlgo (Persistence Algorithm): every reply starts from small state files and a gated context map instead of the whole conversation, and the system improves itself with your approval.",
   "author": {
     "name": "kuialek"
   },
-  "keywords": ["memory", "context", "persistence", "workflow", "self-improving"]
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "memory",
+    "context",
+    "persistence",
+    "workflow",
+    "self-improving"
+  ],
+  "types": "./types/index.d.ts"
 }

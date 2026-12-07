@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Goal: find what changed in the AI and agent world since the last run, judge whether any of it could make PersiAlgo save more tokens, hold context better, or need less micromanaging, then brainstorm with the user. **The Scout proposes. It never edits the engine.**
 
-The engine folder is `${CLAUDE_PLUGIN_ROOT}`. If that placeholder wasn't filled in, use the engine path printed at session start.
+The engine folder is `${CLAUDE_PLUGIN_ROOT}`. If that placeholder wasn't filled in, use the engine path given in the PersiAlgo context line.
 
 ## Steps
 1. Read `<engine>/ARCHITECTURE.md` (what PersiAlgo is now) and the "Last scout" date in `<engine>/SCOUT-LOG.md`. Skim `<engine>/PROPOSALS.md` titles so you don't re-propose old ideas.
@@ -25,5 +25,5 @@ The engine folder is `${CLAUDE_PLUGIN_ROOT}`. If that placeholder wasn't filled 
    - **Size:** small / medium / large change
    "Nothing worth changing this time" is a valid result.
 5. Brainstorm: ask which findings interest the user, and discuss before proposing anything.
-6. For each idea the user wants, add an entry to `<engine>/PROPOSALS.md` with status `proposed`, including the Critic-style questions (what could this break, what does it cost per turn, is it reversible, does it touch anything SAFETY.md protects?). Applying is a separate step: /persialgo:improve, after an explicit yes.
+6. If the engine isn't a git clone (`git -C "<engine>" rev-parse --is-inside-work-tree` fails, as in an installed copy), write nothing in the engine. For each idea the user wants, offer the share skill instead, then skip step 7. Otherwise, for each idea the user wants, add an entry to `<engine>/PROPOSALS.md` with status `proposed`, including the Critic-style questions (what could this break, what does it cost per turn, is it reversible, does it touch anything SAFETY.md protects?). Applying is a separate step: /persialgo:improve, after an explicit yes.
 7. Append one line to `<engine>/SCOUT-LOG.md` and update "Last scout:" to today. Writing to PROPOSALS.md and SCOUT-LOG.md is the only editing the Scout does.
