@@ -4,14 +4,18 @@ import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
 import {
-  PAST_MAX,
+  byLatest,
   findSensitive,
+  fitNewest,
   githubRepo,
   loadKind,
-  nextCounter,
+  logBase,
+  newestExchanges,
   normalize,
   parseGates,
   privateWords,
+  readSettings,
+  recentText,
   relative,
   shouldHint,
   shouldSizeHint,
@@ -36,9 +40,18 @@ class NotFound extends Error {
   code = 'ENOENT'
 }
 
+// What a test can set or read beneath the mod: the session id, the context fill, the status
+// line, and the clock (each write stamps the file with it).
+type Live = { id?: string; percent?: number; status?: string; now?: number }
+
 // A file system in a Map. Template files are served under any path ending in templates/persi/
-// (the plugin's own folder in a test is wherever the kit loads it from).
-function memoryFs(on: On, files: Map<string, string>) {
+// (the plugin's own folder in a test is wherever the kit loads it from). Each file has a
+// version that every write bumps, as $.fs's conditional writes need.
+function memoryFs(on: On, files: Map<string, string>, live: Live) {
+  const meta = new Map<string, { version: number; mtimeMs: number }>()
+  let versions = 1
+  const touch = (p: string) => meta.set(p, { version: ++versions, mtimeMs: live.now ?? NOW })
+  const metaOf = (p: string) => meta.get(p) ?? { version: 1, mtimeMs: 0 }
   const templateOf = (p: string) => {
     const m = p.match(/\/templates\/persi\/(.+)$/)
     if (m && m[1] in TEMPLATE) return TEMPLATE[m[1]]
@@ -49,6 +62,7 @@ function memoryFs(on: On, files: Map<string, string>) {
   const fileAt = (p: string) => files.get(p) ?? templateOf(p)
   const isDir = (p: string) =>
     /\/templates\/persi(\/log)?$/.test(p) || [...files.keys()].some(f => f.startsWith(p + '/'))
+  const versionNow = (p: string) => (fileAt(p) === undefined ? 0 : metaOf(p).version)
 
   on('fs.read', (_, e) => {
     const text = fileAt(e.path)
@@ -56,19 +70,36 @@ function memoryFs(on: On, files: Map<string, string>) {
     return { value: text }
   })
   on('fs.write', (_, e) => {
+    if (e.ifVersion !== undefined && versionNow(e.path) !== e.ifVersion) {
+      return { value: { isSet: false, version: versionNow(e.path) } }
+    }
     files.set(e.path, e.text)
-    return { value: undefined }
+    touch(e.path)
+    return { value: e.ifVersion === undefined ? undefined : { isSet: true, version: metaOf(e.path).version } }
+  })
+  on('fs.remove', (_, e) => {
+    if (e.ifVersion !== undefined && versionNow(e.path) !== e.ifVersion) {
+      return { value: { isDeleted: false, version: versionNow(e.path) } }
+    }
+    if (!files.has(e.path)) throw new NotFound(e.path)
+    files.delete(e.path)
+    meta.delete(e.path)
+    return { value: e.ifVersion === undefined ? undefined : { isDeleted: true, version: 0 } }
   })
   on('fs.copy', (_, e) => {
     const text = fileAt(e.from)
     if (text === undefined) throw new NotFound(e.from)
     files.set(e.to, text)
+    touch(e.to)
     return { value: undefined }
   })
   on('fs.exists', (_, e) => ({ value: fileAt(e.path) !== undefined || isDir(e.path) }))
   on('fs.stat', (_, e) => {
     const text = fileAt(e.path)
-    if (text !== undefined) return { value: { kind: 'file', size: text.length, mtimeMs: 0, isLink: false } }
+    if (text !== undefined) {
+      const m = metaOf(e.path)
+      return { value: { kind: 'file', size: text.length, mtimeMs: m.mtimeMs, isLink: false, version: m.version } }
+    }
     if (isDir(e.path)) return { value: { kind: 'dir', size: 0, mtimeMs: 0, isLink: false } }
     throw new NotFound(e.path)
   })
@@ -86,16 +117,27 @@ function memoryFs(on: On, files: Map<string, string>) {
     if (/\/templates\/persi\/log$/.test(e.path)) {
       return { value: [{ name: '.gitkeep', kind: 'file' as const, size: 0, mtimeMs: 0, isLink: false }] }
     }
-    return { value: [] }
+    // Anything else: the files and folders directly inside.
+    const inside = new Map<string, { name: string; kind: 'file' | 'dir'; size: number; mtimeMs: number; isLink: boolean }>()
+    for (const [p, text] of files) {
+      if (!p.startsWith(e.path + '/')) continue
+      const [name, ...rest] = p.slice(e.path.length + 1).split('/')
+      if (!name) continue
+      inside.set(
+        name,
+        rest.length
+          ? { name, kind: 'dir', size: 0, mtimeMs: 0, isLink: false }
+          : { name, kind: 'file', size: text.length, mtimeMs: metaOf(p).mtimeMs, isLink: false },
+      )
+    }
+    if (!inside.size && !isDir(e.path)) throw new NotFound(e.path)
+    return { value: [...inside.values()] }
   })
 }
 
-// What a test can set or read beneath the mod: the session id, the context fill, the status line.
-type Live = { id?: string; percent?: number; status?: string }
-
 // Everything beneath the mod: the engine's own answers.
 function engine(on: On, files: Map<string, string>, live: Live = {}) {
-  memoryFs(on, files)
+  memoryFs(on, files, live)
   on('session.id', () => {
     if (live.id === undefined) throw new Error('no session id')
     return { value: live.id }
@@ -105,7 +147,7 @@ function engine(on: On, files: Map<string, string>, live: Live = {}) {
     return { value: { context: { window: 200_000, tokens: live.percent * 2_000, percent: live.percent } } as never }
   })
   on('session.root', () => ({ value: ROOT }))
-  on('clock.now', () => ({ value: NOW }))
+  on('clock.now', () => ({ value: live.now ?? NOW }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
   on('ui.status', (_, e) => {
@@ -201,14 +243,59 @@ describe('lib', () => {
     expect(shouldSizeHint(60, 50)).toBe(true)
   })
 
-  test('a resumed conversation keeps its count; a restart and a new one start at 0', () => {
-    const before = { count: 7, session: 'a', past: { b: 4 } }
-    expect(nextCounter(before, 'b', 't', false)).toEqual({ count: 4, started: 't', session: 'b', past: { b: 4, a: 7 } })
-    expect(nextCounter(before, 'b', 't', true).count).toBe(0)
-    expect(nextCounter(before, 'new', 't', false).count).toBe(0)
-    expect(nextCounter(before, '', 't', false)).toEqual({ count: 0, started: 't', past: { b: 4, a: 7 } })
-    const many = Object.fromEntries(Array.from({ length: PAST_MAX + 5 }, (_, i) => [`s${i}`, i]))
-    expect(Object.keys(nextCounter({ past: many }, 'x', 't', false).past ?? {}).length).toBe(PAST_MAX)
+  test('the newest exchanges across conversations come oldest first, each labeled', () => {
+    const ex = (at: string) => ({ at, you: at, claude: 'ok' })
+    const a = { id: 'aaaaaaaa-1', last: '2026-12-08 09:05', exchanges: [ex('2026-12-08 09:00'), ex('2026-12-08 09:05')] }
+    const b = { id: 'bbbbbbbb-2', last: '2026-12-08 09:03', exchanges: [ex('2026-12-08 09:01'), ex('2026-12-08 09:03')] }
+    expect(newestExchanges([a, b], 3).map(e => `${e.at} ${e.from}`)).toEqual([
+      '2026-12-08 09:01 bbbbbbbb-2',
+      '2026-12-08 09:03 bbbbbbbb-2',
+      '2026-12-08 09:05 aaaaaaaa-1',
+    ])
+    expect(byLatest([b, a]).map(c => c.id)).toEqual(['aaaaaaaa-1', 'bbbbbbbb-2'])
+    // Within one minute, the exact time decides.
+    const c = { id: 'c', exchanges: [{ at: '2026-12-08 09:05', t: 2, you: 'c', claude: '' }] }
+    const d = { id: 'd', exchanges: [{ at: '2026-12-08 09:05', t: 1, you: 'd', claude: '' }] }
+    expect(newestExchanges([c, d], 2).map(e => e.from)).toEqual(['d', 'c'])
+    expect(logBase('2026-12-08', 'aaaaaaaa-1')).toBe('2026-12-08-aaaaaaaa')
+    expect(logBase('2026-12-08', 'default')).toBe('2026-12-08')
+  })
+
+  test('when exchanges are over the limit, the oldest are left out, never the newest', () => {
+    const blocks = ['a'.repeat(1500), 'b'.repeat(1500), 'c'.repeat(1500)]
+    expect(fitNewest(blocks, 2600)).toEqual({ text: 'c'.repeat(1500), left: 2 })
+    expect(fitNewest(blocks, 4000)).toEqual({ text: `${'b'.repeat(1500)}\n${'c'.repeat(1500)}`, left: 1 })
+    const one = fitNewest(['x'.repeat(5000)], 1000)
+    expect(one.text.startsWith('xxx')).toBe(true)
+    expect(one.text.length).toBeLessThan(1000)
+  })
+
+  test('settings are read leniently and limits kept between 500 and 30,000', () => {
+    expect(readSettings('')).toEqual({ limits: { state: 3200, map: 2200, recent: 2600 }, recentAtStart: 'auto' })
+    expect(readSettings('not json').limits.state).toBe(3200)
+    const s = readSettings(JSON.stringify({ limits: { state: 9000, map: 10, recent: 1e9 }, recentAtStart: 'all' }))
+    expect(s).toEqual({ limits: { state: 9000, map: 500, recent: 30000 }, recentAtStart: 'all' })
+    expect(readSettings(JSON.stringify({ limits: { state: 'big' }, recentAtStart: 'everything' }))).toEqual(readSettings(''))
+  })
+
+  test('a new conversation gets the one it continues and a list of the others', () => {
+    const conv = (id: string, last: string, you: string) => ({
+      id, last, first: `${you} first`, total: 4, exchanges: [{ at: last, you, claude: 'answer' }],
+    })
+    const convs = [conv('cleared-1', '2026-12-08 09:00', 'cleared q'), conv('other-22', '2026-12-08 08:00', 'other q'),
+      conv('current', '2026-12-08 07:00', 'current q')]
+    const auto = recentText({ convs, current: 'current', continues: 'cleared-1', mode: 'auto', budget: 2600 })
+    expect(auto).toContain('continues (cleared-)')
+    expect(auto).toContain('**You:** cleared q')
+    expect(auto).toContain('- 2026-12-08 08:00 · other-22 · "other q first" · 4 exchanges')
+    expect(auto).not.toContain('**You:** other q')
+    expect(auto).not.toContain('current q')
+    const all = recentText({ convs, current: 'current', continues: null, mode: 'all', budget: 2600 })
+    expect(all).toContain('**You:** cleared q')
+    expect(all).toContain('**You:** other q')
+    expect(all).not.toContain('current q')
+    expect(recentText({ convs, current: 'current', continues: null, mode: 'none', budget: 2600 })).toContain('chose None')
+    expect(recentText({ convs: [], current: 'x', continues: null, mode: 'auto', budget: 2600 })).toBe('(none yet)')
   })
 })
 
@@ -270,9 +357,10 @@ describe('mod', () => {
 
   test('an enabled project loads persi/ on the first message and records the exchange', async ($, on) => {
     const files = enabledProject()
-    engine(on, files)
+    const live: Live = {}
+    engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
-    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}').count).toBe(0)
+    expect(live.status).toBe('PersiAlgo on · 0 since reset')
 
     const sent = await $.prompt.submit({ text: 'What is this project?' })
     const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
@@ -287,7 +375,8 @@ describe('mod', () => {
     expect(thread).toContain('**Claude:** A test project.')
     const logs = [...files.keys()].filter(k => k.startsWith(`${ROOT}/persi/log/`))
     expect(logs.length).toBe(1)
-    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}').count).toBe(1)
+    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/default.json`) ?? '{}').count).toBe(1)
+    expect(live.status).toBe('PersiAlgo on · 1 since reset')
 
     const later = await $.prompt.submit({ text: 'next' })
     expect('context' in later ? (later.context ?? []).length : -1).toBe(0)
@@ -350,18 +439,273 @@ describe('mod', () => {
     expect([...files.keys()].some(k => k.includes('/persi/log/'))).toBe(false)
   })
 
+  // (The test kit can't raise session.load, so /clear and /resume are checked in live runs.)
   test('a resumed session picks up its own count; a new one starts at 0', async ($, on) => {
     const files = enabledProject()
-    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 3, session: 'new-1', past: { old: 9 } }))
+    files.set(`${ROOT}/persi/.runtime/conversations/old.json`, JSON.stringify({ id: 'old', count: 9 }))
+    files.set(`${ROOT}/persi/.runtime/conversations/other.json`, JSON.stringify({ id: 'other', count: 3 }))
     const live: Live = { id: 'old' }
     engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
-    const counter = JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}')
-    expect(counter.count).toBe(9)
-    expect(counter.past).toEqual({ old: 9, 'new-1': 3 })
     expect(live.status).toBe('PersiAlgo on · 9 since reset')
     const sent = await $.prompt.submit({ text: 'where were we?' })
     expect('context' in sent ? (sent.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
+    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/other.json`) ?? '{}').count).toBe(3)
+  })
+
+  test('a new conversation starts at 0', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/old.json`, JSON.stringify({ id: 'old', count: 9 }))
+    const live: Live = { id: 'new' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    expect(live.status).toBe('PersiAlgo on · 0 since reset')
+  })
+
+  test('the start band offers what to load, and the choice decides the load', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'refactor the parser', last: '2026-12-07 08:00', total: 4,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    const live: Live = { id: 'aaaaaaaa-new' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect((await ui.find({ type: 'Button', key: 'recent-auto' }))?.text).toBe('✓ Standard')
+    await ui.press({ key: 'recent-all' })
+    expect((await ui.find({ type: 'Button', key: 'recent-all' }))?.text).toBe('✓ All recent')
+
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('## Recent conversations')
+    expect(context).toContain('**You:** parser question')
+    expect(await ui.find({ type: 'Button', key: 'recent-all' })).toBeUndefined()
+    await ui.unmount()
+  })
+
+  test('by default a new conversation gets a list line, not the exchanges', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'refactor the parser', last: '2026-12-07 08:00', total: 4,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    engine(on, files, { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('· bbbbbbbb · "refactor the parser" · 4 exchanges')
+    expect(context).not.toContain('parser question')
+  })
+
+  test("a project's settings set its limits and what loads at start", async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/state.md`, `# State\n${'s'.repeat(800)}`)
+    files.set(`${ROOT}/persi/settings.json`, JSON.stringify({ limits: { state: 600 }, recentAtStart: 'all' }))
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'parser', last: '2026-12-07 08:00', total: 1,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    engine(on, files, { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect((await ui.find({ type: 'Button', key: 'recent-all' }))?.text).toBe('✓ All recent')
+    await ui.unmount()
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('state.md is over its 600-character limit')
+    expect(context).toContain('clipped 208 chars')
+    expect(context).toContain('**You:** parser question')
+  })
+
+  test('with no other conversation there is no start band', async ($, on) => {
+    engine(on, enabledProject(), { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect(await ui.find({ type: 'Button', key: 'recent-auto' })).toBeUndefined()
+    await ui.unmount()
+  })
+
+  // Read, Edit and Write as Claude Code would run them: the test answers tool.run beneath the
+  // mod's own tool.run hook, noting who held the lock while the tool ran. An Edit appends its
+  // new_string; a Write replaces the file.
+  function editTool(on: On, files: Map<string, string>, seen: { holder?: string | null }) {
+    on('tool.run', (_, e) => {
+      const lock = files.get(`${ROOT}/persi/.runtime/state.lock`)
+      seen.holder = lock ? (JSON.parse(lock) as { id?: string }).id ?? null : null
+      const input = e as { tool: string; file_path?: string; new_string?: string; content?: string }
+      if (!input.file_path) return { result: 'done' }
+      if (input.tool === 'Read') return { result: files.get(input.file_path) ?? '' }
+      if (input.tool === 'Write') files.set(input.file_path, input.content ?? '')
+      else files.set(input.file_path, (files.get(input.file_path) ?? '') + (input.new_string ?? ''))
+      return { result: 'edited' }
+    })
+  }
+  const STATE = `${ROOT}/persi/state.md`
+  const LOCK = `${ROOT}/persi/.runtime/state.lock`
+
+  test("a write to state.md waits for another conversation's lock, then holds its own", async ($, on) => {
+    const files = enabledProject()
+    files.set(LOCK, JSON.stringify({ id: 'other', at: NOW }))
+    const live: Live = { id: 'mine', now: NOW }
+    let sleeps = 0
+    engine(on, files, live)
+    on('clock.sleep', (_, e) => {
+      live.now = (live.now ?? NOW) + e.ms
+      if (++sleeps === 3) files.delete(LOCK) // the other conversation's write ends
+      return { value: undefined }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- added' })
+    expect(sleeps).toBe(3)
+    expect(seen.holder).toBe('mine')
+    expect(files.has(LOCK)).toBe(false)
+    expect(files.get(STATE)).toContain('- added')
+  })
+
+  test('a lock left by a stopped conversation is taken over; a live one is waited for 5 s at most', async ($, on) => {
+    const files = enabledProject()
+    files.set(LOCK, JSON.stringify({ id: 'gone', at: NOW - 60_000 }))
+    const live: Live = { id: 'mine', now: NOW }
+    let sleeps = 0
+    engine(on, files, live)
+    on('clock.sleep', (_, e) => {
+      live.now = (live.now ?? NOW) + e.ms
+      sleeps++
+      files.set(LOCK, JSON.stringify({ id: 'busy', at: live.now })) // a busy conversation keeps it
+      return { value: undefined }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: 'y' })
+    expect([sleeps, seen.holder]).toEqual([0, 'mine'])
+
+    files.set(LOCK, JSON.stringify({ id: 'busy', at: live.now }))
+    await $.tool.call({ tool: 'Write', file_path: STATE, content: 'z' })
+    expect(sleeps).toBe(100) // 5 s in 50 ms steps, then the write ran anyway
+    expect(seen.holder).toBe('busy')
+    expect(JSON.parse(files.get(LOCK) ?? '{}').id).toBe('busy')
+  })
+
+  test("a write waiting for the person's yes holds no lock; it takes it once allowed", async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine', now: NOW })
+    const asked: { lockedWhileAsking?: boolean } = {}
+    on('tool.check', (_, e) => {
+      if ((e as { input?: { file_path?: string } }).input?.file_path === STATE) asked.lockedWhileAsking = files.has(LOCK)
+      return { decision: 'allow' }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- added' })
+    expect(asked.lockedWhileAsking).toBe(false)
+    expect(seen.holder).toBe('mine')
+    expect(files.has(LOCK)).toBe(false)
+  })
+
+  test('a whole-file Write of an old copy is refused; an Edit goes on; a Read clears it', async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine', now: NOW })
+    editTool(on, files, {})
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Read', file_path: STATE })
+    files.set(STATE, `${files.get(STATE)}- from another conversation\n`) // while this one waited
+
+    const refused = await $.tool.call({ tool: 'Write', file_path: STATE, content: '# State\nmine only\n' })
+    // A refusal at tool.run reaches Claude as the tool's own error.
+    expect(refused.isError && refused.text).toContain('since you last read it')
+    expect(files.get(STATE)).toContain('- from another conversation')
+    expect(files.has(LOCK)).toBe(false)
+
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '- mine\n' })
+    expect(files.get(STATE)).toContain('- from another conversation\n- mine')
+    // That Edit went onto a copy Claude hasn't seen whole, so a Write is still refused.
+    const still = await $.tool.call({ tool: 'Write', file_path: STATE, content: 'z' })
+    expect(still.isError).toBe(true)
+
+    await $.tool.call({ tool: 'Read', file_path: STATE })
+    const written = await $.tool.call({ tool: 'Write', file_path: STATE, content: '# State\nall of it\n' })
+    expect(written.isError).toBeUndefined()
+    expect(files.get(STATE)).toBe('# State\nall of it\n')
+  })
+
+  test('other files take no lock', async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine' })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: `${ROOT}/persi/decisions.md`, old_string: 'x', new_string: 'y' })
+    expect(seen.holder).toBe(null)
+  })
+
+  test('Claude hears once when another conversation changed state.md, never for its own edit', async ($, on) => {
+    const files = enabledProject()
+    const live: Live = { id: 'mine', now: NOW }
+    engine(on, files, live)
+    editTool(on, files, {})
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ctx = async (text: string) => {
+      const sent = await $.prompt.submit({ text })
+      return 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    }
+    await ctx('first')
+    live.now = NOW + 1000
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- mine' })
+    expect(await ctx('second')).not.toContain('changed outside this conversation')
+
+    live.now = NOW + 2000
+    files.set(STATE, `${files.get(STATE)}\n- from another conversation`) // a write by another process
+    expect(await ctx('third')).toContain('changed outside this conversation')
+    expect(await ctx('fourth')).not.toContain('changed outside this conversation')
+  })
+
+  test("0.2.1's shared counter and thread carry over", async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 4, session: 'new-1', past: { s1: 6 } }))
+    files.set(
+      `${ROOT}/persi/.runtime/thread.json`,
+      JSON.stringify([{ at: '2026-12-06 10:00', you: 'old question', claude: 'old answer' }]),
+    )
+    const live: Live = { id: 's1' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    expect(live.status).toBe('PersiAlgo on · 6 since reset')
+    expect(files.has(`${ROOT}/persi/.runtime/thread.json`)).toBe(false)
+    const earlier = JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/earlier.json`) ?? '{}')
+    expect(earlier.exchanges[0].you).toBe('old question')
+  })
+
+  test('conversations open at once each write only their own files', async ($, on) => {
+    const files = enabledProject()
+    // Another conversation, run by another Claude Code process, already recorded one exchange.
+    const other = { id: 'bbbbbbbb-other', count: 1, first: 'other work', last: '2026-12-07 09:00', total: 1,
+      exchanges: [{ at: '2026-12-07 09:00', you: 'other question', claude: 'other answer' }] }
+    const otherConv = JSON.stringify(other)
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-other.json`, otherConv)
+    files.set(`${ROOT}/persi/log/2026-12-07-bbbbbbbb.md`, 'OTHER LOG')
+    const live: Live = { id: 'aaaaaaaa-mine', now: Date.UTC(2026, 11, 7, 12, 0) }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.prompt.submit({ text: 'my question' })
+    await $.turn.complete({ answer: 'my answer', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+
+    expect(files.get(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-other.json`)).toBe(otherConv)
+    expect(files.get(`${ROOT}/persi/log/2026-12-07-bbbbbbbb.md`)).toBe('OTHER LOG')
+    const mine = [...files.keys()].filter(k => /\/persi\/log\/\d{4}-\d\d-\d\d-aaaaaaaa\.md$/.test(k))
+    expect(mine.length).toBe(1)
+    expect(files.get(mine[0] ?? '')).toContain('Conversation aaaaaaaa-mine')
+    expect(files.get(mine[0] ?? '')).toContain('**You:** my question')
+    const conv = JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/aaaaaaaa-mine.json`) ?? '{}')
+    expect([conv.count, conv.total, conv.first]).toEqual([1, 1, 'my question'])
+    // thread.md shows both, each labeled with its conversation.
+    const thread = files.get(`${ROOT}/persi/thread.md`) ?? ''
+    expect(thread).toContain('· bbbbbbbb\n**You:** other question')
+    expect(thread).toContain('· aaaaaaaa\n**You:** my question')
   })
 
   test('a conversation half full gets one size hint, and the status line shows the fill', async ($, on) => {

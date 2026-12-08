@@ -1,5 +1,5 @@
 # State
-<!-- Rewritten by Claude whenever something durable changes. Keep under ~60 lines: this is loaded every session. -->
+<!-- Updated by Claude with small edits whenever something durable changes. Keep under ~3,200 characters, or the limit in settings.json (the hook cuts it off there): this is loaded every session. -->
 
 ## Project
 (one line: what this project is)

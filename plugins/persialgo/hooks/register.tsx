@@ -3,10 +3,17 @@
 //
 // What it does, each part zero model tokens unless noted:
 //  - First message of a conversation (startup, new session, /clear, after compaction):
-//    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + thread.md (the "load").
+//    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + recent conversations (the "load"):
+//    by default the last exchanges of the one it continues and a list of the others. Until
+//    then a band above the prompt box offers All recent or None instead.
 //  - Each message: remembers the prompt; after 12 exchanges since a reset, attaches a reset hint.
-//  - End of each reply: appends the exchange to persi/log/, rewrites thread.md, bumps the counter,
-//    and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
+//  - End of each reply: appends the exchange to this conversation's own log/ file and
+//    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
+//    every conversation, and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
+//    Several conversations open at once in one project never write the same file but thread.md.
+//  - Edits and writes of persi/state.md take turns across conversations (a lock taken after the
+//    person's yes), a whole-file write of an old copy is refused, and a conversation hears
+//    when another one changed it.
 //  - A "Turn on" band above the prompt box in projects without persi/.
 //  - The setup tool the init skill calls to create persi/ from the template.
 //  - The share check the share skill must pass before a proposal can become a public GitHub issue:
@@ -18,27 +25,43 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import {
+  EARLIER,
   ISSUE_URL_MAX,
+  KEEP_CONVERSATIONS,
   KEEP_EXCHANGES,
+  NO_ID,
   PERSI,
   buildCanvas,
+  byLatest,
   clock,
   contextText,
   findSensitive,
+  firstWords,
   gateTargets,
   githubRepo,
   issueUrl,
   join,
+  logBase,
   logEntry,
+  logHeader,
+  newestExchanges,
   normalize,
   notEnabledText,
   parseGates,
   parseJson,
   privateWords,
+  readSettings,
+  recentText,
+  resolve,
+  LOCK_POLL_MS,
+  LOCK_STALE_MS,
+  LOCK_WAIT_MS,
+  STATE_CHANGED,
+  STATE_STALE_WRITE,
+  type StateLock,
   relative,
   resetHint,
   loadKind,
-  nextCounter,
   shouldSizeHint,
   sizeHint,
   shareFooter,
@@ -47,9 +70,11 @@ import {
   today,
   vaultRootFor,
   withPointer,
+  type Conversation,
   type Exchange,
+  type RecentMode,
+  type Settings,
 } from './lib'
-import type { Counter } from './lib'
 
 type Engine = EngineInterface
 
@@ -63,6 +88,11 @@ const LOG_PART_MAX = 3_000_000 // bytes; a day's log rolls over to -2, -3 ... pa
 // "Turn on" band was dismissed here.
 const isOn = atom({ plugin: 'persialgo', key: 'isOn' } as const, null)
 const isDismissed = atom({ plugin: 'persialgo', key: 'isDismissed' } as const, false)
+// The start band: how many other conversations it offers, 0 when hidden; and the choice made.
+const startBand = atom({ plugin: 'persialgo', key: 'startBand' } as const, 0)
+const recentPick = atom({ plugin: 'persialgo', key: 'recentPick' } as const, null)
+// What the project loads when nothing is picked (persi/settings.json, recentAtStart).
+const recentDefault = atom({ plugin: 'persialgo', key: 'recentDefault' } as const, 'auto')
 
 async function guard(work: () => Promise<unknown>): Promise<void> {
   try {
@@ -125,37 +155,119 @@ async function sessionId($: Engine): Promise<string> {
   }
 }
 
-const counterFile = (persi: string) => join(persi, '.runtime', 'session.json')
+// This conversation's key: its session id, or NO_ID when Claude Code gives none.
+async function convKey($: Engine): Promise<string> {
+  return (await sessionId($)) || NO_ID
+}
 
-async function readCounter($: Engine, persi: string): Promise<Counter> {
-  return parseJson<Counter>(await readText($, counterFile(persi)), {})
+const convDir = (persi: string) => join(persi, '.runtime', 'conversations')
+const convFile = (persi: string, id: string) => join(convDir(persi), `${id}.json`)
+
+async function readConv($: Engine, persi: string, id: string): Promise<Conversation> {
+  return { ...parseJson<Partial<Conversation>>(await readText($, convFile(persi, id)), {}), id }
+}
+
+async function writeConv($: Engine, persi: string, conv: Conversation): Promise<void> {
+  await $.fs.write(convFile(persi, conv.id), JSON.stringify(conv))
+}
+
+// Every conversation with something recorded, newest first.
+async function readConversations($: Engine, persi: string): Promise<Conversation[]> {
+  let entries: { name: string; kind: string }[] = []
+  try {
+    entries = await $.fs.list(convDir(persi))
+  } catch {
+    return []
+  }
+  const convs: Conversation[] = []
+  for (const e of entries) {
+    if (e.kind !== 'file' || !e.name.endsWith('.json')) continue
+    const c = await readConv($, persi, e.name.slice(0, -'.json'.length))
+    if (c.exchanges?.length) convs.push(c)
+  }
+  return byLatest(convs)
+}
+
+// Up to 0.2.1 one counter (.runtime/session.json) and one thread (.runtime/thread.json) served
+// every conversation. The thread becomes a conversation of its own, "earlier"; a count kept
+// for this conversation in session.json carries over.
+async function migrate($: Engine, persi: string, id: string): Promise<number | undefined> {
+  const oldThread = join(persi, '.runtime', 'thread.json')
+  const exchanges = parseJson<Exchange[]>(await readText($, oldThread), [])
+  if (exchanges.length && !(await $.fs.exists(convFile(persi, EARLIER)))) {
+    await writeConv($, persi, {
+      id: EARLIER,
+      first: '(recorded before PersiAlgo 0.2.2)',
+      last: exchanges[exchanges.length - 1]?.at,
+      total: exchanges.length,
+      exchanges,
+    })
+  }
+  if (await $.fs.exists(oldThread)) await $.fs.remove(oldThread)
+  const old = parseJson<{ count?: number; session?: string; past?: Record<string, number> }>(
+    await readText($, join(persi, '.runtime', 'session.json')),
+    {},
+  )
+  return old.session === id ? old.count : old.past?.[id]
+}
+
+// Keeps the newest KEEP_CONVERSATIONS conversation files (and always this one's).
+async function prune($: Engine, persi: string, keep: string): Promise<void> {
+  const files = (await $.fs.list(convDir(persi))).filter(e => e.kind === 'file' && e.name.endsWith('.json'))
+  if (files.length <= KEEP_CONVERSATIONS) return
+  files.sort((a, b) => b.mtimeMs - a.mtimeMs)
+  for (const f of files.slice(KEEP_CONVERSATIONS)) {
+    if (f.name === `${keep}.json`) continue
+    await guard(() => $.fs.remove(join(convDir(persi), f.name)))
+  }
 }
 
 // Count for the conversation now bound: `restart` starts at 0; otherwise one seen before
 // (a resume) keeps its count.
 async function startCounter($: Engine, persi: string, restart: boolean): Promise<void> {
-  const started = new Date(await $.clock.now()).toISOString()
-  const next = nextCounter(await readCounter($, persi), await sessionId($), started, restart)
-  await $.fs.write(counterFile(persi), JSON.stringify(next))
-  status($, next.count ?? 0)
+  const id = await convKey($)
+  const carried = await migrate($, persi, id).catch(() => undefined)
+  const exists = await $.fs.exists(convFile(persi, id))
+  const conv = await readConv($, persi, id)
+  if (restart) {
+    if (exists) await writeConv($, persi, { ...conv, count: 0, sizeHintAt: undefined })
+  } else if (!exists && carried) {
+    await writeConv($, persi, { ...conv, count: carried })
+  }
+  status($, restart ? 0 : (conv.count ?? carried ?? 0))
+  await guard(() => prune($, persi, id))
 }
 
 async function loadText($: Engine, persi: string): Promise<string> {
   const engine = normalize($.plugin.root)
+  const settings = await readProjectSettings($, persi)
+  const mode: RecentMode = (await read($, recentPick)) ?? settings.recentAtStart
   return contextText({
     engine,
     persi,
     protocol: await readText($, join(engine, 'PROTOCOL.md')),
     state: await readText($, join(persi, 'state.md')),
     map: await readText($, join(persi, 'CONTEXT-MAP.md')),
-    thread: await readText($, join(persi, 'thread.md')),
+    recent: recentText({
+      convs: await readConversations($, persi),
+      current: await convKey($),
+      continues,
+      mode,
+      budget: settings.limits.recent,
+    }),
+    limits: settings.limits,
   })
 }
 
-// The day's log file with room left: YYYY-MM-DD.md, then -2, -3 ...
-async function logFile($: Engine, persi: string, day: string): Promise<string> {
+async function readProjectSettings($: Engine, persi: string): Promise<Settings> {
+  return readSettings(await readText($, join(persi, 'settings.json')))
+}
+
+// This conversation's log for the day, with room left: YYYY-MM-DD-<id8>.md, then -2, -3 ...
+async function logFile($: Engine, persi: string, day: string, id: string): Promise<string> {
+  const base = logBase(day, id)
   for (let part = 1; ; part++) {
-    const file = join(persi, 'log', part === 1 ? `${day}.md` : `${day}-${part}.md`)
+    const file = join(persi, 'log', part === 1 ? `${base}.md` : `${base}-${part}.md`)
     try {
       if ((await $.fs.stat(file)).size < LOG_PART_MAX) return file
     } catch {
@@ -164,29 +276,38 @@ async function logFile($: Engine, persi: string, day: string): Promise<string> {
   }
 }
 
+// Each write here is to this conversation's own files, except thread.md, which is rebuilt
+// from all of them: a rebuild lost to another conversation's is redone by the next.
 async function record($: Engine, persi: string, you: string, claude: string): Promise<number | null> {
   you = you.trim()
   claude = claude.trim()
   if (!you && !claude) return null
   const now = new Date(await $.clock.now())
+  const id = await convKey($)
+  const at = `${today(now)} ${clock(now)}`
 
-  // 1. Rolling thread of the last few exchanges, loaded at the next conversation start.
-  const threadFile = join(persi, '.runtime', 'thread.json')
-  const thread = parseJson<Exchange[]>(await readText($, threadFile), [])
-  thread.push({ at: `${today(now)} ${clock(now)}`, you, claude })
-  const recent = thread.slice(-KEEP_EXCHANGES)
-  await $.fs.write(threadFile, JSON.stringify(recent))
-  await $.fs.write(join(persi, 'thread.md'), threadMarkdown(recent))
+  // 1. This conversation: its counter for reset hints, and its newest exchanges.
+  const conv = await readConv($, persi, id)
+  const count = (conv.count ?? 0) + 1
+  await writeConv($, persi, {
+    ...conv,
+    count,
+    first: conv.first || firstWords(you),
+    last: at,
+    lastT: now.getTime(),
+    total: (conv.total ?? 0) + 1,
+    exchanges: [...(conv.exchanges ?? []), { at, t: now.getTime(), you, claude }].slice(-KEEP_EXCHANGES),
+  })
 
-  // 2. Exchange counter for reset hints.
-  const sessionFile = join(persi, '.runtime', 'session.json')
-  const session = parseJson<{ count?: number }>(await readText($, sessionFile), {})
-  const count = (session.count ?? 0) + 1
-  await $.fs.write(sessionFile, JSON.stringify({ ...session, count }))
+  // 2. thread.md, the newest exchanges across conversations.
+  await $.fs.write(
+    join(persi, 'thread.md'),
+    threadMarkdown(newestExchanges(await readConversations($, persi), KEEP_EXCHANGES)),
+  )
 
-  // 3. Full log, one file per day (searchable history, git-ignored).
-  const file = await logFile($, persi, today(now))
-  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : ''
+  // 3. Full log, one file per conversation and day (searchable history, git-ignored).
+  const file = await logFile($, persi, today(now), id)
+  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : logHeader(id)
   await $.fs.write(file, before + logEntry(clock(now), you, claude))
 
   return count
@@ -286,15 +407,85 @@ async function shareCheck($: Engine, title: string, body: string, keep: readonly
 let needsLoad = true
 // The user's message, kept until the reply ends so the exchange can be recorded.
 let pending = ''
+// The conversation whose last exchanges the next load shows first: the one /clear replaced,
+// or this one after compaction. Null for a new or resumed conversation.
+let continues: string | null = null
 
 // A conversation that hasn't read persi/ yet: load it with the next message. `restart`
 // starts the counter at 0; otherwise a conversation seen before (a resume) keeps its count.
-async function fresh($: Engine, restart: boolean): Promise<void> {
+async function fresh($: Engine, restart: boolean, continuing: string | null = null): Promise<void> {
   needsLoad = true
   pending = ''
+  continues = continuing
   const persi = await refresh($)
-  if (persi) await startCounter($, persi, restart)
-  else status($, null)
+  if (persi) {
+    await startCounter($, persi, restart)
+    await showStartBand($, persi)
+  } else status($, null)
+}
+
+// ---------- state.md: shared by every conversation ----------
+// Conversations open at once take turns writing it: an Edit or Write of persi/state.md takes a
+// lock once it has been allowed, never while it waits for the person's yes, and holds it only
+// while it runs, so another conversation's write waits a few ms (LOCK_WAIT_MS at most).
+// Each conversation notes the file as it last saw it, and hears when another changed it.
+let stateSeen: string | null = null
+// The file as each loop (the main one '', a subagent by its id) last read it whole: by Read,
+// by its own Write, or by an Edit of a copy that was still current. Unknown until then.
+const stateRead = new Map<string, string | null>()
+
+const lockFile = (persi: string) => join(persi, '.runtime', 'state.lock')
+
+async function stateMark($: Engine, persi: string): Promise<string | null> {
+  try {
+    const st = await $.fs.stat(join(persi, 'state.md'))
+    return `${st.mtimeMs}:${st.size}`
+  } catch {
+    return null
+  }
+}
+
+// Takes the lock and answers its version, or null when another conversation still held it
+// after LOCK_WAIT_MS: the write then goes ahead without it rather than wait longer.
+async function takeStateLock($: Engine, persi: string): Promise<number | null> {
+  const id = await convKey($)
+  const start = await $.clock.now()
+  for (;;) {
+    const now = await $.clock.now()
+    const got = await $.fs.write(lockFile(persi), JSON.stringify({ id, at: now }), { ifVersion: 0 })
+    if (got.isSet) return got.version
+    const held = parseJson<StateLock>(await readText($, lockFile(persi)), {})
+    let since = held.at
+    if (typeof since !== 'number') {
+      // Being written this moment, or left empty: judge by the file's own time.
+      since = await $.fs.stat(lockFile(persi)).then(st => st.mtimeMs, () => now)
+    }
+    if (now - since > LOCK_STALE_MS) {
+      await $.fs.remove(lockFile(persi), { ifVersion: got.version }).catch(() => undefined)
+      continue
+    }
+    if (now - start >= LOCK_WAIT_MS) return null
+    await $.clock.sleep(LOCK_POLL_MS)
+  }
+}
+
+async function isStateFile($: Engine, persi: string, path: unknown): Promise<boolean> {
+  return typeof path === 'string' && resolve(await projectRoot($), path) === join(persi, 'state.md')
+}
+
+// A tool call that was refused or reported an error.
+function failed(r: object): boolean {
+  return Boolean((r as { deny?: unknown }).deny) || (r as { isError?: unknown }).isError === true
+}
+
+// Until the first message loads persi/, a band offers what to load of the other conversations.
+async function showStartBand($: Engine, persi: string): Promise<void> {
+  const id = await convKey($)
+  const others = (await readConversations($, persi)).filter(c => c.id !== id).length
+  const { recentAtStart } = await readProjectSettings($, persi)
+  await update($, recentPick, () => null)
+  await update($, recentDefault, () => recentAtStart)
+  await update($, startBand, () => others)
 }
 
 export const register: Register = on => {
@@ -361,16 +552,22 @@ export const register: Register = on => {
   // the counter; a resume picks up that conversation's count. A branch or a rewind keeps the
   // rows that already carry the notebook, so nothing changes.
   on('session.load', async ($, e, next) => {
+    const before = await convKey($).catch(() => NO_ID)
     const result = await next(e)
     if (result.skip !== undefined) return result
     const kind = loadKind(e)
-    if (kind === 'clear' || kind === 'resume') await guard(() => fresh($, kind === 'clear'))
+    if (kind === 'clear' || kind === 'resume') {
+      await guard(() => fresh($, kind === 'clear', kind === 'clear' ? before : null))
+    }
     return result
   })
 
   on('session.compact', async ($, e, next) => {
     const result = await next(e)
     needsLoad = true
+    await guard(async () => {
+      continues = await convKey($)
+    })
     return result
   })
 
@@ -388,15 +585,21 @@ export const register: Register = on => {
       if (needsLoad) {
         extra.push(await loadText($, persi))
         needsLoad = false
+        stateSeen = await stateMark($, persi)
+        await update($, startBand, () => 0)
+      } else {
+        const mark = await stateMark($, persi)
+        if (stateSeen !== null && mark !== stateSeen) extra.push(STATE_CHANGED)
+        stateSeen = mark
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
-      const counter = await readCounter($, persi)
-      const count = counter.count ?? 0
+      const conv = await readConv($, persi, await convKey($))
+      const count = conv.count ?? 0
       const percent = await contextPercent($)
-      if (percent !== null && shouldSizeHint(percent, counter.sizeHintAt)) {
+      if (percent !== null && shouldSizeHint(percent, conv.sizeHintAt)) {
         extra.push(sizeHint(percent))
-        await $.fs.write(counterFile(persi), JSON.stringify({ ...counter, sizeHintAt: percent }))
+        await writeConv($, persi, { ...conv, sizeHintAt: percent })
       } else if (shouldHint(count)) extra.push(resetHint(count))
     })
     return next(extra.length ? { ...e, context: [...(e.context ?? []), ...extra] } : e)
@@ -417,6 +620,61 @@ export const register: Register = on => {
       if (await $.fs.exists(join(persi, 'OBSIDIAN.md'))) await writeCanvas($, persi)
     })
     return result
+  })
+
+  // A Read of state.md: the file is noted as it was just before, so a change during the read
+  // counts as unseen (the safe side).
+  on('tool.run', { tool: 'Read' }, async ($, e, next) => {
+    let mark: string | null | undefined
+    await guard(async () => {
+      const persi = await persiDir($)
+      if (persi && (await isStateFile($, persi, (e as { file_path?: unknown }).file_path))) {
+        mark = await stateMark($, persi)
+      }
+    })
+    const result = await next(e)
+    if (mark !== undefined && !failed(result)) stateRead.set(e.agentId ?? '', mark)
+    return result
+  })
+
+  // Edits and writes of persi/state.md take turns across conversations. The lock is taken at
+  // tool.run, once the call is allowed: a write waiting for the person's yes holds nothing, and
+  // the others go on. Claude Code checks whether the file changed since Claude read it before
+  // that yes, which may come minutes later; so, holding the lock, PersiAlgo checks again and
+  // refuses a whole-file Write of an older copy. An Edit goes on: Claude Code applies it to the
+  // file as it is now, and refuses it itself when the text it replaces is gone. Shell commands
+  // aren't matched (that would turn off Bash's live output); PROTOCOL.md says to use Edit.
+  on('tool.run', { tool: /^(Edit|Write)$/ }, async ($, e, next) => {
+    let persi: string | null = null
+    let held: number | null = null
+    try {
+      persi = await persiDir($)
+      if (persi && (await isStateFile($, persi, (e as { file_path?: unknown }).file_path))) {
+        held = await takeStateLock($, persi)
+      } else persi = null
+    } catch {
+      // Best-effort: never keep a write from running.
+    }
+    try {
+      if (!persi) return await next(e)
+      const loop = e.agentId ?? ''
+      const readAt = stateRead.get(loop)
+      const before = await stateMark($, persi)
+      const current = readAt !== undefined && before === readAt
+      if (e.tool === 'Write' && readAt !== undefined && !current) return { deny: STATE_STALE_WRITE }
+      const result = await next(e)
+      // Claude now knows the whole file only if it wrote all of it, or edited a current copy.
+      if (!failed(result) && (e.tool === 'Write' || current)) stateRead.set(loop, await stateMark($, persi))
+      return result
+    } finally {
+      if (persi) {
+        const p = persi
+        if (held !== null) await $.fs.remove(lockFile(p), { ifVersion: held }).catch(() => undefined)
+        await guard(async () => {
+          stateSeen = await stateMark($, p)
+        })
+      }
+    }
   })
 
   on('tool.run', { tool: SETUP_TOOL }, async ($, e) => {
@@ -459,6 +717,25 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if ((await read($, isOn)) === true) {
+      // Before the first message: what to load of the other conversations. Ignored, the default stands.
+      const n = await read($, startBand)
+      if (!n || e.props.hasSurvey) return next(e)
+      const chosen: RecentMode = (await read($, recentPick)) ?? (await read($, recentDefault))
+      const { Box, Button, Text } = $.ui.resolve(e)
+      const label = (m: RecentMode, text: string) => (chosen === m ? `✓ ${text}` : text)
+      const choose = (m: RecentMode) => () => guard(() => update($, recentPick, () => m))
+      return (
+        <Box>
+          <Text>{`PersiAlgo · ${n} recent conversation${n === 1 ? '' : 's'} here. Load at start: `}</Text>
+          <Button key="recent-auto" label={label('auto', 'Standard')} onPress={choose('auto')} />
+          <Text> </Text>
+          <Button key="recent-all" label={label('all', 'All recent')} onPress={choose('all')} />
+          <Text> </Text>
+          <Button key="recent-none" label={label('none', 'None')} onPress={choose('none')} />
+        </Box>
+      )
+    }
     if ((await read($, isOn)) !== false || e.props.hasSurvey || (await read($, isDismissed))) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
     return (

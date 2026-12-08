@@ -3,9 +3,32 @@
 
 export const PERSI = 'persi'
 
-// What session start loads. The hook output limit was 10,000 characters; stay under it.
-export const BUDGET = { state: 3200, map: 2200, thread: 2600 } as const
+// How many characters of each part the start of a conversation loads, unless the project's
+// persi/settings.json says otherwise. Claude reads a plugin's attachment in full up to 100,000
+// characters (past that, only its start), so each limit is kept between LIMIT_MIN and LIMIT_MAX.
+export const BUDGET = { state: 3200, map: 2200, recent: 2600 } as const
+export const LIMIT_MIN = 500
+export const LIMIT_MAX = 30_000
 export const MORE = 'open the file for the rest'
+
+export type Limits = { state: number; map: number; recent: number }
+export type Settings = { limits: Limits; recentAtStart: 'auto' | 'all' | 'none' }
+
+// persi/settings.json, read leniently: anything missing, unreadable or out of range falls back.
+export function readSettings(text: string): Settings {
+  const raw = parseJson<{ limits?: Record<string, unknown>; recentAtStart?: unknown }>(text, {})
+  const limit = (key: keyof Limits): number => {
+    const v = raw.limits && typeof raw.limits === 'object' ? raw.limits[key] : undefined
+    return typeof v === 'number' && Number.isFinite(v)
+      ? Math.min(LIMIT_MAX, Math.max(LIMIT_MIN, Math.round(v)))
+      : BUDGET[key]
+  }
+  const mode = raw.recentAtStart
+  return {
+    limits: { state: limit('state'), map: limit('map'), recent: limit('recent') },
+    recentAtStart: mode === 'all' || mode === 'none' ? mode : 'auto',
+  }
+}
 
 // Reset hints: after this many exchanges since the last reset, then every few.
 export const RESET_HINT_AT = 12
@@ -15,7 +38,9 @@ export const HINT_EVERY = 3
 export const KEEP_EXCHANGES = 3
 export const CLIP = { you: 700, claude: 1100 } as const
 
-export type Exchange = { at: string; you: string; claude: string }
+// `at` is shown (local time, to the minute); `t` (ms since the epoch) orders exchanges recorded
+// within the same minute by different conversations. Exchanges from before 0.2.2 have no `t`.
+export type Exchange = { at: string; t?: number; you: string; claude: string }
 
 export function clip(text: string | undefined, max: number, more = 'full text in log/'): string {
   if (!text) return ''
@@ -38,29 +63,49 @@ export function resetHint(count: number): string {
   )
 }
 
-// The counter in persi/.runtime/session.json, for the conversation now bound. `past` keeps
-// the counts of recent conversations, so a resumed one picks up where it was.
-export type Counter = {
-  count?: number
-  started?: string
-  session?: string
-  past?: Record<string, number>
+// One file per conversation, persi/.runtime/conversations/<id>.json, written only by the
+// Claude Code process that runs that conversation: several conversations open at once in
+// one project never write the same file, so none can overwrite another's.
+export type Conversation = {
+  id: string
+  count?: number // exchanges since the last reset (reset hints, status line)
   sizeHintAt?: number
+  first?: string // a few words of its first message, to list it by
+  last?: string // when its newest exchange was recorded, "YYYY-MM-DD HH:MM"
+  lastT?: number // the same, in ms since the epoch
+  total?: number // exchanges recorded in all
+  exchanges?: Exchange[] // its newest few
 }
-export const PAST_MAX = 20
+// The id used when Claude Code gives none, and the one older versions' thread becomes.
+export const NO_ID = 'default'
+export const EARLIER = 'earlier'
+// Conversation files kept; older ones are pruned (their log/ files stay).
+export const KEEP_CONVERSATIONS = 20
 
-// The counter for a newly bound conversation: one seen before keeps its count, anything
-// else starts at 0, and so does every restart (/clear, setup).
-export function nextCounter(old: Counter, id: string, started: string, restart: boolean): Counter {
-  const past: Record<string, number> = { ...(old.past ?? {}) }
-  if (old.session && typeof old.count === 'number') {
-    delete past[old.session] // re-added last: the most recent
-    past[old.session] = old.count
-  }
-  const keys = Object.keys(past)
-  for (const k of keys.slice(0, Math.max(0, keys.length - PAST_MAX))) delete past[k]
-  const count = !restart && id ? (past[id] ?? 0) : 0
-  return id ? { count, started, session: id, past } : { count, started, past }
+export const short = (id: string) => id.slice(0, 8)
+
+export function firstWords(text: string, max = 60): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  return t.length <= max ? t : `${t.slice(0, max - 1)}…`
+}
+
+export type LabeledExchange = Exchange & { from: string }
+
+// Newest first: the conversation whose last exchange is the most recent leads.
+export function byLatest(convs: readonly Conversation[]): Conversation[] {
+  return [...convs].sort((a, b) => (b.last ?? '').localeCompare(a.last ?? '') || (b.lastT ?? 0) - (a.lastT ?? 0))
+}
+
+// The newest `n` exchanges across conversations, oldest first, each labeled with its conversation.
+export function newestExchanges(convs: readonly Conversation[], n: number): LabeledExchange[] {
+  const all = convs.flatMap(c => (c.exchanges ?? []).map(e => ({ ...e, from: c.id })))
+  all.sort((a, b) => a.at.localeCompare(b.at) || (a.t ?? 0) - (b.t ?? 0))
+  return all.slice(-n)
+}
+
+// The day's log name for a conversation: YYYY-MM-DD-<first 8 of its id>.
+export function logBase(day: string, id: string): string {
+  return id === NO_ID ? day : `${day}-${short(id)}`
 }
 
 // What a session.load does, read from its input: { messages: [] } (or nothing) clears,
@@ -79,6 +124,20 @@ export const SIZE_HINT_STEP = 10
 export function shouldSizeHint(percent: number, lastAt: number | undefined): boolean {
   return percent >= SIZE_HINT_AT && (lastAt === undefined || percent >= lastAt + SIZE_HINT_STEP)
 }
+
+export const STATE_CHANGED =
+  'PersiAlgo: persi/state.md was changed outside this conversation (by another conversation or an editor) ' +
+  'since you loaded it. Read it again before you change it, and change it with small edits.'
+
+export const STATE_STALE_WRITE =
+  'PersiAlgo: persi/state.md was changed (by another conversation or an editor) since you last read it, ' +
+  'so writing the whole file now would erase that change. Read it again, then change it with small edits (Edit).'
+
+// A write lock on state.md, in persi/.runtime/state.lock: the conversation holding it and since when.
+export type StateLock = { id?: string; at?: number }
+export const LOCK_WAIT_MS = 5_000 // longest a write waits for another conversation's
+export const LOCK_STALE_MS = 30_000 // a lock this old was left by a conversation that stopped
+export const LOCK_POLL_MS = 50
 
 export function sizeHint(percent: number): string {
   return (
@@ -144,26 +203,99 @@ export function notEnabledText(engine: string): string {
   )
 }
 
+// ---------- recent conversations, loaded at the start of a conversation ----------
+// What a new conversation is shown of the others: "auto" (default) gives the last exchanges of
+// the conversation it continues (after /clear or compaction) and a short list of the others;
+// "all", the newest exchanges of every conversation that fit; "none", nothing.
+export type RecentMode = 'auto' | 'all' | 'none'
+export const LIST_MAX = 5
+
+// The newest blocks that fit in `budget` characters, oldest first, and how many were left out.
+// The newest always comes, clipped if it alone is too long.
+export function fitNewest(blocks: readonly string[], budget: number): { text: string; left: number } {
+  const kept: string[] = []
+  let used = 0
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i] ?? ''
+    if (used + b.length + 1 > budget) break
+    kept.unshift(b)
+    used += b.length + 1
+  }
+  const newest = blocks[blocks.length - 1]
+  if (!kept.length && newest !== undefined) {
+    return { text: clip(newest, Math.max(0, budget - 60)), left: blocks.length - 1 }
+  }
+  return { text: kept.join('\n'), left: blocks.length - kept.length }
+}
+
+function exchangesText(convs: readonly Conversation[], budget: number): string {
+  const blocks = newestExchanges(convs, Number.MAX_SAFE_INTEGER).map(exchangeMarkdown)
+  const { text, left } = fitNewest(blocks, budget)
+  return text + (left ? `\n[${left} older exchange${left === 1 ? '' : 's'} not loaded; full text in log/]` : '')
+}
+
+export function listLine(c: Conversation): string {
+  const n = c.total ?? c.exchanges?.length ?? 0
+  return `- ${c.last ?? '?'} · ${short(c.id)} · "${c.first ?? ''}" · ${n} exchange${n === 1 ? '' : 's'}`
+}
+
+export function recentText(args: {
+  convs: readonly Conversation[]
+  current: string // this conversation: already in front of Claude, unless it is the one continued
+  continues: string | null
+  mode: RecentMode
+  budget: number
+}): string {
+  const { convs, current, continues, mode, budget } = args
+  if (mode === 'none') return '(not loaded: the user chose None for this conversation. Recent conversations are in log/.)'
+  if (mode === 'all') {
+    const from = convs.filter(c => c.id !== current || c.id === continues)
+    return from.length ? exchangesText(from, budget) : '(none yet)'
+  }
+  const others = byLatest(convs.filter(c => c.id !== current && c.id !== continues)).slice(0, LIST_MAX)
+  const list = others.length
+    ? 'Other recent conversations in this project. Each one is in log/<date>-<id8>.md: ' +
+      "open one only if the user's message is about it.\n" +
+      others.map(listLine).join('\n')
+    : ''
+  const cont = continues ? convs.find(c => c.id === continues) : undefined
+  const parts: string[] = []
+  if (cont?.exchanges?.length) {
+    parts.push(
+      `Last exchanges of the conversation this one continues (${short(cont.id)}):\n` +
+        exchangesText([cont], Math.max(300, budget - list.length - 100)),
+    )
+  }
+  if (list) parts.push(list)
+  return parts.join('\n\n') || '(none yet)'
+}
+
 export function contextText(args: {
   engine: string
   persi: string
   protocol: string
   state: string
   map: string
-  thread: string
+  recent: string
+  limits?: Limits
 }): string {
-  const { engine, persi, protocol, state, map, thread } = args
+  const { engine, persi, protocol, state, map, recent, limits = BUDGET } = args
+  const n = (x: number) => x.toLocaleString('en-US')
   const notes: string[] = []
-  if (state.length > BUDGET.state) notes.push('state.md is over budget: condense it this turn.')
-  if (map.length > BUDGET.map) notes.push('CONTEXT-MAP.md is over budget: merge or prune gates this turn.')
+  if (state.length > limits.state) {
+    notes.push(`state.md is over its ${n(limits.state)}-character limit: condense it this turn.`)
+  }
+  if (map.length > limits.map) {
+    notes.push(`CONTEXT-MAP.md is over its ${n(limits.map)}-character limit: merge or prune gates this turn.`)
+  }
 
   return [
     `# PersiAlgo active · engine: ${engine} · project memory: ${persi}`,
     protocol.trim(),
     notes.length ? `\n> ${notes.join(' ')}` : '',
-    '\n---\n## persi/state.md\n' + (clip(state, BUDGET.state, MORE) || '(empty)'),
-    '\n## persi/CONTEXT-MAP.md\n' + (clip(map, BUDGET.map, MORE) || '(empty)'),
-    '\n## persi/thread.md (last exchanges before this session)\n' + (clip(thread, BUDGET.thread, MORE) || '(none yet)'),
+    '\n---\n## persi/state.md\n' + (clip(state, limits.state, MORE) || '(empty)'),
+    '\n## persi/CONTEXT-MAP.md\n' + (clip(map, limits.map, MORE) || '(empty)'),
+    '\n## Recent conversations\n' + (recent || '(none yet)'),
   ].join('\n')
 }
 
@@ -173,12 +305,20 @@ export function logEntry(time: string, you: string, claude: string): string {
   return `\n### ${time}\n**You:** ${you || '(no prompt captured)'}\n\n**Claude:** ${claude || '(no text reply)'}\n`
 }
 
-export function threadMarkdown(recent: readonly Exchange[]): string {
+export function logHeader(id: string): string {
+  return id === NO_ID ? '' : `<!-- Conversation ${id}. Written automatically after every reply. -->\n`
+}
+
+export function exchangeMarkdown(e: LabeledExchange): string {
+  return `### ${e.at} · ${short(e.from)}\n**You:** ${clip(e.you, CLIP.you)}\n\n**Claude:** ${clip(e.claude, CLIP.claude)}\n`
+}
+
+// thread.md: the newest exchanges across this project's conversations, rebuilt from their
+// files after every reply. Losing one rebuild loses nothing: the next one has it all again.
+export function threadMarkdown(recent: readonly LabeledExchange[]): string {
   return (
-    '<!-- Written automatically after every reply. Do not edit. -->\n' +
-    recent
-      .map(e => `### ${e.at}\n**You:** ${clip(e.you, CLIP.you)}\n\n**Claude:** ${clip(e.claude, CLIP.claude)}\n`)
-      .join('\n')
+    '<!-- Written automatically after every reply, from every conversation in this project. Do not edit. -->\n' +
+    recent.map(exchangeMarkdown).join('\n')
   )
 }
 

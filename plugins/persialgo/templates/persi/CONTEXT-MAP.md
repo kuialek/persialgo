@@ -4,7 +4,7 @@ Walk the gates top to bottom. Open a file only when its gate matches the message
 
 ## Always loaded (by the hook; don't open again)
 - Current state → [state](state.md)
-- Last exchanges → [thread](thread.md)
+- Recent conversations (the newest of them all: [thread](thread.md))
 
 ## Gates
 - Asking why something was decided, or about to undo a past decision → [decisions](decisions.md)
