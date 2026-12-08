@@ -166,15 +166,82 @@ export function notEnabledText(engine: string): string {
   )
 }
 
+// ---------- recent conversations, loaded at the start of a conversation ----------
+// What a new conversation is shown of the others: "auto" (default) gives the last exchanges of
+// the conversation it continues (after /clear or compaction) and a short list of the others;
+// "all", the newest exchanges of every conversation that fit; "none", nothing.
+export type RecentMode = 'auto' | 'all' | 'none'
+export const LIST_MAX = 5
+
+// The newest blocks that fit in `budget` characters, oldest first, and how many were left out.
+// The newest always comes, clipped if it alone is too long.
+export function fitNewest(blocks: readonly string[], budget: number): { text: string; left: number } {
+  const kept: string[] = []
+  let used = 0
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i] ?? ''
+    if (used + b.length + 1 > budget) break
+    kept.unshift(b)
+    used += b.length + 1
+  }
+  const newest = blocks[blocks.length - 1]
+  if (!kept.length && newest !== undefined) {
+    return { text: clip(newest, Math.max(0, budget - 60)), left: blocks.length - 1 }
+  }
+  return { text: kept.join('\n'), left: blocks.length - kept.length }
+}
+
+function exchangesText(convs: readonly Conversation[], budget: number): string {
+  const blocks = newestExchanges(convs, Number.MAX_SAFE_INTEGER).map(exchangeMarkdown)
+  const { text, left } = fitNewest(blocks, budget)
+  return text + (left ? `\n[${left} older exchange${left === 1 ? '' : 's'} not loaded; full text in log/]` : '')
+}
+
+export function listLine(c: Conversation): string {
+  const n = c.total ?? c.exchanges?.length ?? 0
+  return `- ${c.last ?? '?'} · ${short(c.id)} · "${c.first ?? ''}" · ${n} exchange${n === 1 ? '' : 's'}`
+}
+
+export function recentText(args: {
+  convs: readonly Conversation[]
+  current: string // this conversation: already in front of Claude, unless it is the one continued
+  continues: string | null
+  mode: RecentMode
+  budget: number
+}): string {
+  const { convs, current, continues, mode, budget } = args
+  if (mode === 'none') return '(not loaded: the user chose None for this conversation. Recent conversations are in log/.)'
+  if (mode === 'all') {
+    const from = convs.filter(c => c.id !== current || c.id === continues)
+    return from.length ? exchangesText(from, budget) : '(none yet)'
+  }
+  const others = byLatest(convs.filter(c => c.id !== current && c.id !== continues)).slice(0, LIST_MAX)
+  const list = others.length
+    ? 'Other recent conversations in this project. Each one is in log/<date>-<id8>.md: ' +
+      "open one only if the user's message is about it.\n" +
+      others.map(listLine).join('\n')
+    : ''
+  const cont = continues ? convs.find(c => c.id === continues) : undefined
+  const parts: string[] = []
+  if (cont?.exchanges?.length) {
+    parts.push(
+      `Last exchanges of the conversation this one continues (${short(cont.id)}):\n` +
+        exchangesText([cont], Math.max(300, budget - list.length - 100)),
+    )
+  }
+  if (list) parts.push(list)
+  return parts.join('\n\n') || '(none yet)'
+}
+
 export function contextText(args: {
   engine: string
   persi: string
   protocol: string
   state: string
   map: string
-  thread: string
+  recent: string
 }): string {
-  const { engine, persi, protocol, state, map, thread } = args
+  const { engine, persi, protocol, state, map, recent } = args
   const notes: string[] = []
   if (state.length > BUDGET.state) notes.push('state.md is over budget: condense it this turn.')
   if (map.length > BUDGET.map) notes.push('CONTEXT-MAP.md is over budget: merge or prune gates this turn.')
@@ -185,7 +252,7 @@ export function contextText(args: {
     notes.length ? `\n> ${notes.join(' ')}` : '',
     '\n---\n## persi/state.md\n' + (clip(state, BUDGET.state, MORE) || '(empty)'),
     '\n## persi/CONTEXT-MAP.md\n' + (clip(map, BUDGET.map, MORE) || '(empty)'),
-    '\n## persi/thread.md (last exchanges before this session)\n' + (clip(thread, BUDGET.thread, MORE) || '(none yet)'),
+    '\n## Recent conversations\n' + (recent || '(none yet)'),
   ].join('\n')
 }
 

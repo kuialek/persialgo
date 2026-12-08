@@ -24,3 +24,10 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Why: one shared counter, thread and daily log were read, changed and rewritten by every conversation; 4 at once lost 3 of 12 exchanges and scrambled the counts.
 - Critic questions: more small files (pruned to the newest 20 conversations); grep by date still works (log names start with the date); thread.md can still lose one rebuild to a simultaneous one, but it is only a view and the next rebuild restores it.
 - Status notes: approved in chat 2026-12-08 (R1); live test 12/12, counts 3 each.
+
+## P-003 · what a new conversation loads of the others · done · 2026-12-08
+- Source: user (a picker at conversation start) and friction log (the load cut the newest exchange)
+- Change: default load = the continued conversation's last exchanges + a one-line list of the others; a start band offers All recent / None; newest kept when over the limit.
+- Why: a new conversation rarely needs other conversations' exchanges, and when it does Claude can open the log; the old load kept the oldest and cut the newest.
+- Critic questions: fewer tokens by default; one more band before the first message (only when other conversations exist); /clear and compaction can't be raised by the test kit, so they need live checks.
+- Status notes: approved in chat 2026-12-08 (R2). The asked-for "Only this one" button was dropped: the default already loads the continued conversation.

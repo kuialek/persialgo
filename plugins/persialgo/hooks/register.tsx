@@ -3,7 +3,9 @@
 //
 // What it does, each part zero model tokens unless noted:
 //  - First message of a conversation (startup, new session, /clear, after compaction):
-//    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + thread.md (the "load").
+//    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + recent conversations (the "load"):
+//    by default the last exchanges of the one it continues and a list of the others. Until
+//    then a band above the prompt box offers All recent or None instead.
 //  - Each message: remembers the prompt; after 12 exchanges since a reset, attaches a reset hint.
 //  - End of each reply: appends the exchange to this conversation's own log/ file and
 //    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
@@ -20,6 +22,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import {
+  BUDGET,
   EARLIER,
   ISSUE_URL_MAX,
   KEEP_CONVERSATIONS,
@@ -45,6 +48,7 @@ import {
   parseGates,
   parseJson,
   privateWords,
+  recentText,
   relative,
   resetHint,
   loadKind,
@@ -58,6 +62,7 @@ import {
   withPointer,
   type Conversation,
   type Exchange,
+  type RecentMode,
 } from './lib'
 
 type Engine = EngineInterface
@@ -72,6 +77,9 @@ const LOG_PART_MAX = 3_000_000 // bytes; a day's log rolls over to -2, -3 ... pa
 // "Turn on" band was dismissed here.
 const isOn = atom({ plugin: 'persialgo', key: 'isOn' } as const, null)
 const isDismissed = atom({ plugin: 'persialgo', key: 'isDismissed' } as const, false)
+// The start band: how many other conversations it offers, 0 when hidden; and the choice made.
+const startBand = atom({ plugin: 'persialgo', key: 'startBand' } as const, 0)
+const recentPick = atom({ plugin: 'persialgo', key: 'recentPick' } as const, null)
 
 async function guard(work: () => Promise<unknown>): Promise<void> {
   try {
@@ -219,13 +227,20 @@ async function startCounter($: Engine, persi: string, restart: boolean): Promise
 
 async function loadText($: Engine, persi: string): Promise<string> {
   const engine = normalize($.plugin.root)
+  const mode: RecentMode = (await read($, recentPick)) ?? 'auto'
   return contextText({
     engine,
     persi,
     protocol: await readText($, join(engine, 'PROTOCOL.md')),
     state: await readText($, join(persi, 'state.md')),
     map: await readText($, join(persi, 'CONTEXT-MAP.md')),
-    thread: await readText($, join(persi, 'thread.md')),
+    recent: recentText({
+      convs: await readConversations($, persi),
+      current: await convKey($),
+      continues,
+      mode,
+      budget: BUDGET.thread,
+    }),
   })
 }
 
@@ -373,15 +388,29 @@ async function shareCheck($: Engine, title: string, body: string, keep: readonly
 let needsLoad = true
 // The user's message, kept until the reply ends so the exchange can be recorded.
 let pending = ''
+// The conversation whose last exchanges the next load shows first: the one /clear replaced,
+// or this one after compaction. Null for a new or resumed conversation.
+let continues: string | null = null
 
 // A conversation that hasn't read persi/ yet: load it with the next message. `restart`
 // starts the counter at 0; otherwise a conversation seen before (a resume) keeps its count.
-async function fresh($: Engine, restart: boolean): Promise<void> {
+async function fresh($: Engine, restart: boolean, continuing: string | null = null): Promise<void> {
   needsLoad = true
   pending = ''
+  continues = continuing
   const persi = await refresh($)
-  if (persi) await startCounter($, persi, restart)
-  else status($, null)
+  if (persi) {
+    await startCounter($, persi, restart)
+    await showStartBand($, persi)
+  } else status($, null)
+}
+
+// Until the first message loads persi/, a band offers what to load of the other conversations.
+async function showStartBand($: Engine, persi: string): Promise<void> {
+  const id = await convKey($)
+  const others = (await readConversations($, persi)).filter(c => c.id !== id).length
+  await update($, recentPick, () => null)
+  await update($, startBand, () => others)
 }
 
 export const register: Register = on => {
@@ -448,16 +477,22 @@ export const register: Register = on => {
   // the counter; a resume picks up that conversation's count. A branch or a rewind keeps the
   // rows that already carry the notebook, so nothing changes.
   on('session.load', async ($, e, next) => {
+    const before = await convKey($).catch(() => NO_ID)
     const result = await next(e)
     if (result.skip !== undefined) return result
     const kind = loadKind(e)
-    if (kind === 'clear' || kind === 'resume') await guard(() => fresh($, kind === 'clear'))
+    if (kind === 'clear' || kind === 'resume') {
+      await guard(() => fresh($, kind === 'clear', kind === 'clear' ? before : null))
+    }
     return result
   })
 
   on('session.compact', async ($, e, next) => {
     const result = await next(e)
     needsLoad = true
+    await guard(async () => {
+      continues = await convKey($)
+    })
     return result
   })
 
@@ -475,6 +510,7 @@ export const register: Register = on => {
       if (needsLoad) {
         extra.push(await loadText($, persi))
         needsLoad = false
+        await update($, startBand, () => 0)
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
@@ -546,6 +582,25 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if ((await read($, isOn)) === true) {
+      // Before the first message: what to load of the other conversations. Ignored, the default stands.
+      const n = await read($, startBand)
+      if (!n || e.props.hasSurvey) return next(e)
+      const chosen: RecentMode = (await read($, recentPick)) ?? 'auto'
+      const { Box, Button, Text } = $.ui.resolve(e)
+      const label = (m: RecentMode, text: string) => (chosen === m ? `✓ ${text}` : text)
+      const choose = (m: RecentMode) => () => guard(() => update($, recentPick, () => m))
+      return (
+        <Box>
+          <Text>{`PersiAlgo · ${n} recent conversation${n === 1 ? '' : 's'} here. Load at start: `}</Text>
+          <Button key="recent-auto" label={label('auto', 'Default')} onPress={choose('auto')} />
+          <Text> </Text>
+          <Button key="recent-all" label={label('all', 'All recent')} onPress={choose('all')} />
+          <Text> </Text>
+          <Button key="recent-none" label={label('none', 'None')} onPress={choose('none')} />
+        </Box>
+      )
+    }
     if ((await read($, isOn)) !== false || e.props.hasSurvey || (await read($, isDismissed))) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
     return (

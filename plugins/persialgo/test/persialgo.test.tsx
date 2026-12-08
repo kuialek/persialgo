@@ -6,6 +6,7 @@ import type { On } from 'claude-code'
 import {
   byLatest,
   findSensitive,
+  fitNewest,
   githubRepo,
   loadKind,
   logBase,
@@ -13,6 +14,7 @@ import {
   normalize,
   parseGates,
   privateWords,
+  recentText,
   relative,
   shouldHint,
   shouldSizeHint,
@@ -257,6 +259,35 @@ describe('lib', () => {
     expect(logBase('2026-12-08', 'aaaaaaaa-1')).toBe('2026-12-08-aaaaaaaa')
     expect(logBase('2026-12-08', 'default')).toBe('2026-12-08')
   })
+
+  test('when exchanges are over the limit, the oldest are left out, never the newest', () => {
+    const blocks = ['a'.repeat(1500), 'b'.repeat(1500), 'c'.repeat(1500)]
+    expect(fitNewest(blocks, 2600)).toEqual({ text: 'c'.repeat(1500), left: 2 })
+    expect(fitNewest(blocks, 4000)).toEqual({ text: `${'b'.repeat(1500)}\n${'c'.repeat(1500)}`, left: 1 })
+    const one = fitNewest(['x'.repeat(5000)], 1000)
+    expect(one.text.startsWith('xxx')).toBe(true)
+    expect(one.text.length).toBeLessThan(1000)
+  })
+
+  test('a new conversation gets the one it continues and a list of the others', () => {
+    const conv = (id: string, last: string, you: string) => ({
+      id, last, first: `${you} first`, total: 4, exchanges: [{ at: last, you, claude: 'answer' }],
+    })
+    const convs = [conv('cleared-1', '2026-12-08 09:00', 'cleared q'), conv('other-22', '2026-12-08 08:00', 'other q'),
+      conv('current', '2026-12-08 07:00', 'current q')]
+    const auto = recentText({ convs, current: 'current', continues: 'cleared-1', mode: 'auto', budget: 2600 })
+    expect(auto).toContain('continues (cleared-)')
+    expect(auto).toContain('**You:** cleared q')
+    expect(auto).toContain('- 2026-12-08 08:00 · other-22 · "other q first" · 4 exchanges')
+    expect(auto).not.toContain('**You:** other q')
+    expect(auto).not.toContain('current q')
+    const all = recentText({ convs, current: 'current', continues: null, mode: 'all', budget: 2600 })
+    expect(all).toContain('**You:** cleared q')
+    expect(all).toContain('**You:** other q')
+    expect(all).not.toContain('current q')
+    expect(recentText({ convs, current: 'current', continues: null, mode: 'none', budget: 2600 })).toContain('chose None')
+    expect(recentText({ convs: [], current: 'x', continues: null, mode: 'auto', budget: 2600 })).toBe('(none yet)')
+  })
 })
 
 describe('mod', () => {
@@ -420,6 +451,50 @@ describe('mod', () => {
     engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
     expect(live.status).toBe('PersiAlgo on · 0 since reset')
+  })
+
+  test('the start band offers what to load, and the choice decides the load', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'refactor the parser', last: '2026-12-07 08:00', total: 4,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    const live: Live = { id: 'aaaaaaaa-new' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect((await ui.find({ type: 'Button', key: 'recent-auto' }))?.text).toBe('✓ Default')
+    await ui.press({ key: 'recent-all' })
+    expect((await ui.find({ type: 'Button', key: 'recent-all' }))?.text).toBe('✓ All recent')
+
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('## Recent conversations')
+    expect(context).toContain('**You:** parser question')
+    expect(await ui.find({ type: 'Button', key: 'recent-all' })).toBeUndefined()
+    await ui.unmount()
+  })
+
+  test('by default a new conversation gets a list line, not the exchanges', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'refactor the parser', last: '2026-12-07 08:00', total: 4,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    engine(on, files, { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('· bbbbbbbb · "refactor the parser" · 4 exchanges')
+    expect(context).not.toContain('parser question')
+  })
+
+  test('with no other conversation there is no start band', async ($, on) => {
+    engine(on, enabledProject(), { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect(await ui.find({ type: 'Button', key: 'recent-auto' })).toBeUndefined()
+    await ui.unmount()
   })
 
   test("0.2.1's shared counter and thread carry over", async ($, on) => {
