@@ -11,8 +11,9 @@
 //    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
 //    every conversation, and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
 //    Several conversations open at once in one project never write the same file but thread.md.
-//  - Edits and writes of persi/state.md take turns across conversations (a lock), and a
-//    conversation hears when another one changed it.
+//  - Edits and writes of persi/state.md take turns across conversations (a lock taken after the
+//    person's yes), a whole-file write of an old copy is refused, and a conversation hears
+//    when another one changed it.
 //  - A "Turn on" band above the prompt box in projects without persi/.
 //  - The setup tool the init skill calls to create persi/ from the template.
 //  - The share check the share skill must pass before a proposal can become a public GitHub issue:
@@ -56,6 +57,7 @@ import {
   LOCK_STALE_MS,
   LOCK_WAIT_MS,
   STATE_CHANGED,
+  STATE_STALE_WRITE,
   type StateLock,
   relative,
   resetHint,
@@ -423,10 +425,14 @@ async function fresh($: Engine, restart: boolean, continuing: string | null = nu
 }
 
 // ---------- state.md: shared by every conversation ----------
-// Conversations open at once take turns writing it: an Edit or Write of persi/state.md holds a
-// lock while it runs, so another conversation's write waits (a few ms, at most LOCK_WAIT_MS).
+// Conversations open at once take turns writing it: an Edit or Write of persi/state.md takes a
+// lock once it has been allowed, never while it waits for the person's yes, and holds it only
+// while it runs, so another conversation's write waits a few ms (LOCK_WAIT_MS at most).
 // Each conversation notes the file as it last saw it, and hears when another changed it.
 let stateSeen: string | null = null
+// The file as each loop (the main one '', a subagent by its id) last read it whole: by Read,
+// by its own Write, or by an Edit of a copy that was still current. Unknown until then.
+const stateRead = new Map<string, string | null>()
 
 const lockFile = (persi: string) => join(persi, '.runtime', 'state.lock')
 
@@ -465,6 +471,11 @@ async function takeStateLock($: Engine, persi: string): Promise<number | null> {
 
 async function isStateFile($: Engine, persi: string, path: unknown): Promise<boolean> {
   return typeof path === 'string' && resolve(await projectRoot($), path) === join(persi, 'state.md')
+}
+
+// A tool call that was refused or reported an error.
+function failed(r: object): boolean {
+  return Boolean((r as { deny?: unknown }).deny) || (r as { isError?: unknown }).isError === true
 }
 
 // Until the first message loads persi/, a band offers what to load of the other conversations.
@@ -611,13 +622,29 @@ export const register: Register = on => {
     return result
   })
 
-  // Edits and writes of persi/state.md take turns across conversations. tool.call wraps both
-  // Claude Code's own check (has the file changed since Claude read it?) and the write, so for
-  // each conversation in turn they happen as one step; around the write alone (tool.run), two
-  // conversations could both pass the check, then overwrite each other. A write waiting for
-  // the person's yes holds the lock; others wait LOCK_WAIT_MS at most. Shell commands aren't
-  // matched (that would turn off Bash's live output); PROTOCOL.md says to use Edit.
-  on('tool.call', { tool: /^(Edit|Write)$/ }, async ($, e, next) => {
+  // A Read of state.md: the file is noted as it was just before, so a change during the read
+  // counts as unseen (the safe side).
+  on('tool.run', { tool: 'Read' }, async ($, e, next) => {
+    let mark: string | null | undefined
+    await guard(async () => {
+      const persi = await persiDir($)
+      if (persi && (await isStateFile($, persi, (e as { file_path?: unknown }).file_path))) {
+        mark = await stateMark($, persi)
+      }
+    })
+    const result = await next(e)
+    if (mark !== undefined && !failed(result)) stateRead.set(e.agentId ?? '', mark)
+    return result
+  })
+
+  // Edits and writes of persi/state.md take turns across conversations. The lock is taken at
+  // tool.run, once the call is allowed: a write waiting for the person's yes holds nothing, and
+  // the others go on. Claude Code checks whether the file changed since Claude read it before
+  // that yes, which may come minutes later; so, holding the lock, PersiAlgo checks again and
+  // refuses a whole-file Write of an older copy. An Edit goes on: Claude Code applies it to the
+  // file as it is now, and refuses it itself when the text it replaces is gone. Shell commands
+  // aren't matched (that would turn off Bash's live output); PROTOCOL.md says to use Edit.
+  on('tool.run', { tool: /^(Edit|Write)$/ }, async ($, e, next) => {
     let persi: string | null = null
     let held: number | null = null
     try {
@@ -629,7 +656,16 @@ export const register: Register = on => {
       // Best-effort: never keep a write from running.
     }
     try {
-      return await next(e)
+      if (!persi) return await next(e)
+      const loop = e.agentId ?? ''
+      const readAt = stateRead.get(loop)
+      const before = await stateMark($, persi)
+      const current = readAt !== undefined && before === readAt
+      if (e.tool === 'Write' && readAt !== undefined && !current) return { deny: STATE_STALE_WRITE }
+      const result = await next(e)
+      // Claude now knows the whole file only if it wrote all of it, or edited a current copy.
+      if (!failed(result) && (e.tool === 'Write' || current)) stateRead.set(loop, await stateMark($, persi))
+      return result
     } finally {
       if (persi) {
         const p = persi

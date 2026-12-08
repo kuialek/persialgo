@@ -129,6 +129,10 @@ export const STATE_CHANGED =
   'PersiAlgo: persi/state.md was changed outside this conversation (by another conversation or an editor) ' +
   'since you loaded it. Read it again before you change it, and change it with small edits.'
 
+export const STATE_STALE_WRITE =
+  'PersiAlgo: persi/state.md was changed (by another conversation or an editor) since you last read it, ' +
+  'so writing the whole file now would erase that change. Read it again, then change it with small edits (Edit).'
+
 // A write lock on state.md, in persi/.runtime/state.lock: the conversation holding it and since when.
 export type StateLock = { id?: string; at?: number }
 export const LOCK_WAIT_MS = 5_000 // longest a write waits for another conversation's

@@ -526,15 +526,18 @@ describe('mod', () => {
     await ui.unmount()
   })
 
-  // An Edit of state.md as Claude Code would run it: the test answers tool.run beneath the mod's
-  // tool.call,
-  // noting who held the lock while it ran.
+  // Read, Edit and Write as Claude Code would run them: the test answers tool.run beneath the
+  // mod's own tool.run hook, noting who held the lock while the tool ran. An Edit appends its
+  // new_string; a Write replaces the file.
   function editTool(on: On, files: Map<string, string>, seen: { holder?: string | null }) {
     on('tool.run', (_, e) => {
       const lock = files.get(`${ROOT}/persi/.runtime/state.lock`)
       seen.holder = lock ? (JSON.parse(lock) as { id?: string }).id ?? null : null
-      const input = e as { file_path?: string; new_string?: string }
-      if (input.file_path) files.set(input.file_path, (files.get(input.file_path) ?? '') + (input.new_string ?? ''))
+      const input = e as { tool: string; file_path?: string; new_string?: string; content?: string }
+      if (!input.file_path) return { result: 'done' }
+      if (input.tool === 'Read') return { result: files.get(input.file_path) ?? '' }
+      if (input.tool === 'Write') files.set(input.file_path, input.content ?? '')
+      else files.set(input.file_path, (files.get(input.file_path) ?? '') + (input.new_string ?? ''))
       return { result: 'edited' }
     })
   }
@@ -585,6 +588,49 @@ describe('mod', () => {
     expect(sleeps).toBe(100) // 5 s in 50 ms steps, then the write ran anyway
     expect(seen.holder).toBe('busy')
     expect(JSON.parse(files.get(LOCK) ?? '{}').id).toBe('busy')
+  })
+
+  test("a write waiting for the person's yes holds no lock; it takes it once allowed", async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine', now: NOW })
+    const asked: { lockedWhileAsking?: boolean } = {}
+    on('tool.check', (_, e) => {
+      if ((e as { input?: { file_path?: string } }).input?.file_path === STATE) asked.lockedWhileAsking = files.has(LOCK)
+      return { decision: 'allow' }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- added' })
+    expect(asked.lockedWhileAsking).toBe(false)
+    expect(seen.holder).toBe('mine')
+    expect(files.has(LOCK)).toBe(false)
+  })
+
+  test('a whole-file Write of an old copy is refused; an Edit goes on; a Read clears it', async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine', now: NOW })
+    editTool(on, files, {})
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Read', file_path: STATE })
+    files.set(STATE, `${files.get(STATE)}- from another conversation\n`) // while this one waited
+
+    const refused = await $.tool.call({ tool: 'Write', file_path: STATE, content: '# State\nmine only\n' })
+    // A refusal at tool.run reaches Claude as the tool's own error.
+    expect(refused.isError && refused.text).toContain('since you last read it')
+    expect(files.get(STATE)).toContain('- from another conversation')
+    expect(files.has(LOCK)).toBe(false)
+
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '- mine\n' })
+    expect(files.get(STATE)).toContain('- from another conversation\n- mine')
+    // That Edit went onto a copy Claude hasn't seen whole, so a Write is still refused.
+    const still = await $.tool.call({ tool: 'Write', file_path: STATE, content: 'z' })
+    expect(still.isError).toBe(true)
+
+    await $.tool.call({ tool: 'Read', file_path: STATE })
+    const written = await $.tool.call({ tool: 'Write', file_path: STATE, content: '# State\nall of it\n' })
+    expect(written.isError).toBeUndefined()
+    expect(files.get(STATE)).toBe('# State\nall of it\n')
   })
 
   test('other files take no lock', async ($, on) => {

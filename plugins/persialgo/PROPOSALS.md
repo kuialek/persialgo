@@ -37,7 +37,14 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Change: a lock in tool.call around Edit/Write of persi/state.md (check + write as one step per conversation); a one-line notice when state.md changed elsewhere; PROTOCOL says small edits, never whole rewrites.
 - Why: rewrites from an old copy erase other conversations' changes; Claude Code's own check was racy across processes.
 - Critic questions: a write waiting on a permission prompt holds the lock (others wait 5 s, then go ahead); shell writes aren't covered (matching Bash would turn off its live output); weaker models may still give up after repeated refusals, so small edits matter most.
-- Status notes: approved in chat 2026-12-08 (R3). Lock in tool.run was tried first: it ran after the check, so it couldn't make check + write one step.
+- Status notes: approved in chat 2026-12-08 (R3). Lock in tool.run was tried first: it ran after the check, so it couldn't make check + write one step. Moved to tool.run with a check of its own by P-006.
+
+## P-006 · state.md lock after the yes · done · 2026-12-08
+- Source: user (a permission prompt on an away user lasts minutes; let the other conversations go on)
+- Change: take the state.md lock at tool.run (after the yes) instead of tool.call (before the prompt); holding it, refuse a whole-file Write when state.md changed since this conversation (loop) last read it whole.
+- Why: a write waiting on a prompt held the lock, so every other conversation's write waited 5 s, then went ahead without it, and the lock was taken over after 30 s anyway.
+- Critic questions: no extra tokens; one more hook (tool.run on Read, a stat per Read of state.md); the refusal only fires when time passes between Claude Code's first check and the write (a prompt), and Claude Code's write-time check would refuse most of those too; reversible with git revert.
+- Status notes: approved in chat 2026-12-08. Live: prompt held 20 s; the other conversation's Edit took 4.4 s (9.3 s before), the stale Write was refused by PersiAlgo, both lines kept.
 
 ## P-005 · limits per project · done · 2026-12-08
 - Source: user (power users may want to load more)
