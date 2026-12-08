@@ -282,7 +282,7 @@ persi/
 - In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
 
 ### Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request serves the north star (lose nothing that matters, load nothing that doesn't) and names the friction it fixes, and issues are the public proposals list.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
 
 ## License
 AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.

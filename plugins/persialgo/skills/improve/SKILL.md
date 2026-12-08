@@ -9,14 +9,14 @@ The engine folder is `${CLAUDE_PLUGIN_ROOT}`. If that placeholder wasn't filled 
 
 First find out which kind of copy this is: `git -C "<engine>" rev-parse --is-inside-work-tree`. A **clone** (it prints true) can be edited. An **installed copy** (anything else) is replaced on every update, so never edit its files: proposals from it go to the PersiAlgo project through the share skill instead. Read `<engine>/SAFETY.md` first. It's protected: never change it, and stop if a proposal would need to.
 
-Every change serves PersiAlgo's north star, in the "North star" section of `<engine>/ARCHITECTURE.md`: **lose nothing that matters, load nothing that doesn't.** Read that section before proposing or building, and judge each change by its test.
+PersiAlgo's north star is in the "North star" section of `<engine>/ARCHITECTURE.md`: **lose nothing that matters, load nothing that doesn't.** Read that section before proposing or building. New behaviour is judged by its test; a fix, a speed-up, compatibility work or a cleanup only must not work against it; growing the architecture is judged by where it leads; and a proposal may challenge the north star itself.
 
 ## A. Nothing specific approved yet: mine the friction log
 1. Read `persi/friction-log.md` in this project (and `<engine>/PROPOSALS.md` to avoid duplicates).
 2. Group repeated problems. Propose at most 3 changes, each with:
    - **Change:** which engine file and what changes
    - **Why:** which friction lines it fixes
-   - **North star:** what it keeps of what matters, what it stops loading, whether it keeps conversations more in step, and what it gives up. Count tokens (at each conversation start and each turn) against the re-explaining, rereading or redone work it saves or causes. A change that gives up more than it gains isn't proposed.
+   - **North star:** what it keeps of what matters, what it stops loading, whether it keeps conversations more in step, and what it gives up. Count tokens (at each conversation start and each turn) against the re-explaining, rereading or redone work it saves or causes. For a fix or a cleanup, saying it doesn't work against the north star is enough. A change in behaviour that gives up more than it gains isn't proposed.
    - **Critic questions:** what could break, the token cost per turn (more or less?), whether it's reversible, whether it works for both the Lite and Obsidian editions
 3. In a clone, add them to PROPOSALS.md as `proposed`. In an installed copy, just list them in your reply. Ask the user about each one, and stop here until the user says yes.
 

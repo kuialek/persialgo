@@ -5,7 +5,7 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 ## North star
 **Lose nothing that matters, load nothing that doesn't.**
 
-PersiAlgo exists for efficient persistence: the work stays continuous across conversations, resets and compaction, and every conversation, several at once included, starts where the work stands and on the same page, for as few tokens as possible. Every part of PersiAlgo, and every change to it, serves this.
+PersiAlgo exists for efficient persistence: the work stays continuous across conversations, resets and compaction, and every conversation, several at once included, starts where the work stands and on the same page, for as few tokens as possible. Every feature of PersiAlgo serves this.
 
 What it removes:
 - **Re-explaining.** The user doesn't retell the project, and a new conversation doesn't spend its first replies working out where things stand: it starts from `state.md`, the context map and the newest exchanges.
@@ -16,7 +16,12 @@ What it removes:
 
 **Weigh both sides.** Tokens saved now are a loss if they cost context that has to be re-explained or redone later; tokens spent are worth it when they save more than they cost. Aim for the best overall result: what matters kept, as little as possible given up.
 
-**The test for every change** (the Improver and the Scout ask it, and so does every pull request): does it keep more of what matters, load less of what doesn't, or keep conversations more in step, and does it give up less than it gains? Count both sides: tokens at each conversation start and each turn, and the re-explaining, rereading or redone work it causes or saves.
+**The test for new behaviour** (the Improver and the Scout ask it, and so does every pull request that changes what PersiAlgo does): does it keep more of what matters, load less of what doesn't, or keep conversations more in step, and does it give up less than it gains? Count both sides: tokens at each conversation start and each turn, and the re-explaining, rereading or redone work it causes or saves.
+
+**A compass, not a fence.**
+- **Fixes, speed, compatibility, code quality, tests and docs** make PersiAlgo better in their own right. They don't have to serve the north star, only not work against it.
+- **Growing the architecture** (a redesign, a new way to store or load things, a bigger bet) is welcome. It's judged by where it takes PersiAlgo, counting what it makes possible later and not only what it costs now: a redesign that costs more for a while can still be right.
+- **The north star itself is open to challenge.** A proposal may argue that the aim is wrong or too narrow. Changing it takes an explicit yes, like any change, and the new wording replaces this section.
 
 ## Two halves
 - **Engine** (this plugin, same for every project): a Claude Code mod (`hooks/register.tsx`, helpers in `hooks/lib.ts`), protocol, skills, safety rules. The mod runs inside Claude Code itself, so it needs no Node.js and works the same in the terminal and the desktop app.

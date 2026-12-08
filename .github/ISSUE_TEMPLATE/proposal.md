@@ -9,7 +9,7 @@ labels: proposal
 
 **Why:** the friction it fixes, in general terms (no project names, paths, code or logs)
 
-**North star** (lose nothing that matters, load nothing that doesn't): what it keeps, what it stops loading, and what it gives up
+**North star** (lose nothing that matters, load nothing that doesn't): what it keeps, what it stops loading, and what it gives up. For a fix or cleanup, just say it doesn't work against it.
 
 **Critic questions:**
 - What could this break?
