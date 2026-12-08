@@ -67,7 +67,7 @@ What sets PersiAlgo apart is the combination: a notebook you can read, kept up t
 ### Is it safe? What does it cost?
 - **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
 - **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
-- **It's free and open source** (GPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+- **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
 - **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
 - **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
 
@@ -213,7 +213,7 @@ Your own copy means a yes to a proposal changes your PersiAlgo right away, you d
 
 **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
 
-**The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (GPL-3.0-or-later), with its source.
+**The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
 
 **You'll need** a free GitHub account.
 
@@ -285,4 +285,4 @@ persi/
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request serves the north star (lose nothing that matters, load nothing that doesn't) and names the friction it fixes, and issues are the public proposals list.
 
 ## License
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.

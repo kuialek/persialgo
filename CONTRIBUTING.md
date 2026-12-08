@@ -1,6 +1,6 @@
 # Contributing
 
-**License.** PersiAlgo is licensed under GPL-3.0-or-later (see [LICENSE](LICENSE)). Anything you contribute (code, docs, a proposal you write) comes in under that same license.
+**License.** PersiAlgo is licensed under AGPL-3.0-or-later (see [LICENSE](LICENSE)); versions up to 0.2.2 were released under GPL-3.0-or-later. Anything you contribute (code, docs, a proposal you write) comes in under that same license.
 
 **Serve the north star.** PersiAlgo has one aim: **lose nothing that matters, load nothing that doesn't**, so the work stays continuous and every conversation is on the same page. Every change is judged by the test in the "North star" section of [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md): what it keeps, what it stops loading, and what it gives up.
 

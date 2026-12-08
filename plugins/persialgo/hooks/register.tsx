@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 kuialek. Part of PersiAlgo, https://github.com/kuialek/persialgo (see LICENSE).
 // PersiAlgo as a Claude Code mod: runs inside Claude Code itself, so it needs no Node.js
 // and works the same in the terminal and in the desktop app.
 //

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 kuialek. Part of PersiAlgo, https://github.com/kuialek/persialgo (see LICENSE).
 // Pure helpers for the PersiAlgo mod. Nothing here calls the engine, so tests run them directly.
 // Paths use forward slashes everywhere (Windows paths are converted on the way in).
 

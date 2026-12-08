@@ -54,6 +54,14 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Critic questions: no extra tokens (fewer: no second load); a few host reads per message instead of variables; a reload before the first message still offers the band; per-loop Read tracking for stale Writes (stateRead) still starts over at a reload, leaving Claude Code's own changed-since-read check; reversible with git revert.
 - Status notes: approved in chat 2026-12-08 ("Yes, build it"). 3 new tests fail on 0.2.2, pass here; 42 of 42.
 
+## P-010 · license: AGPL-3.0-or-later · done · 2026-12-08
+- Source: user
+- Change: LICENSE becomes the AGPL-3.0 text (gnu.org), with a copy in each plugin folder; both plugin.json files say AGPL-3.0-or-later; SPDX and copyright lines head the source files; README and CONTRIBUTING say so. From 0.2.3 on; earlier versions stay GPL.
+- Why: the AGPL also covers a changed PersiAlgo run for others over a network, which the GPL leaves open.
+- North star: no effect on what loads or what is kept.
+- Critic questions: some companies don't allow AGPL code; the user is the only copyright holder (no outside contributions, no forks), so the switch is theirs to make; reversible for future versions, not for copies already released.
+- Status notes: approved in chat 2026-12-08 ("Yes let's go AGPL").
+
 ## P-009 · the north star · done · 2026-12-08
 - Source: user (make efficient persistence the purpose every later build holds to)
 - Change: a "North star" section at the top of ARCHITECTURE.md; one sentence in PROTOCOL.md; the improve and scout skills judge every idea by it; a North star line in the proposal format, the GitHub template and the share skill; CONTRIBUTING.md and the README say it.

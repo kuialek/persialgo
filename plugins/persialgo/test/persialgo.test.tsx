@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 kuialek. Part of PersiAlgo, https://github.com/kuialek/persialgo (see LICENSE).
 // Run with: claude plugin test plugins/persialgo
 // Each test runs the mod against an in-memory file system: nothing touches the disk.
 import { describe, expect, test } from 'claude-code/testing'

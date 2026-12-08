@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 kuialek. Part of PersiAlgo, https://github.com/kuialek/persialgo (see LICENSE).
 // PersiAlgo's $.state contract: the values the mod keeps for the session.
 // isOn: whether persi/ exists in this project (null until first checked).
 // isDismissed: whether the "Turn on" band was dismissed in this project.
