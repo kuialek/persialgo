@@ -4,11 +4,12 @@ import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
 import {
-  PAST_MAX,
+  byLatest,
   findSensitive,
   githubRepo,
   loadKind,
-  nextCounter,
+  logBase,
+  newestExchanges,
   normalize,
   parseGates,
   privateWords,
@@ -36,9 +37,18 @@ class NotFound extends Error {
   code = 'ENOENT'
 }
 
+// What a test can set or read beneath the mod: the session id, the context fill, the status
+// line, and the clock (each write stamps the file with it).
+type Live = { id?: string; percent?: number; status?: string; now?: number }
+
 // A file system in a Map. Template files are served under any path ending in templates/persi/
-// (the plugin's own folder in a test is wherever the kit loads it from).
-function memoryFs(on: On, files: Map<string, string>) {
+// (the plugin's own folder in a test is wherever the kit loads it from). Each file has a
+// version that every write bumps, as $.fs's conditional writes need.
+function memoryFs(on: On, files: Map<string, string>, live: Live) {
+  const meta = new Map<string, { version: number; mtimeMs: number }>()
+  let versions = 1
+  const touch = (p: string) => meta.set(p, { version: ++versions, mtimeMs: live.now ?? NOW })
+  const metaOf = (p: string) => meta.get(p) ?? { version: 1, mtimeMs: 0 }
   const templateOf = (p: string) => {
     const m = p.match(/\/templates\/persi\/(.+)$/)
     if (m && m[1] in TEMPLATE) return TEMPLATE[m[1]]
@@ -49,6 +59,7 @@ function memoryFs(on: On, files: Map<string, string>) {
   const fileAt = (p: string) => files.get(p) ?? templateOf(p)
   const isDir = (p: string) =>
     /\/templates\/persi(\/log)?$/.test(p) || [...files.keys()].some(f => f.startsWith(p + '/'))
+  const versionNow = (p: string) => (fileAt(p) === undefined ? 0 : metaOf(p).version)
 
   on('fs.read', (_, e) => {
     const text = fileAt(e.path)
@@ -56,19 +67,36 @@ function memoryFs(on: On, files: Map<string, string>) {
     return { value: text }
   })
   on('fs.write', (_, e) => {
+    if (e.ifVersion !== undefined && versionNow(e.path) !== e.ifVersion) {
+      return { value: { isSet: false, version: versionNow(e.path) } }
+    }
     files.set(e.path, e.text)
-    return { value: undefined }
+    touch(e.path)
+    return { value: e.ifVersion === undefined ? undefined : { isSet: true, version: metaOf(e.path).version } }
+  })
+  on('fs.remove', (_, e) => {
+    if (e.ifVersion !== undefined && versionNow(e.path) !== e.ifVersion) {
+      return { value: { isDeleted: false, version: versionNow(e.path) } }
+    }
+    if (!files.has(e.path)) throw new NotFound(e.path)
+    files.delete(e.path)
+    meta.delete(e.path)
+    return { value: e.ifVersion === undefined ? undefined : { isDeleted: true, version: 0 } }
   })
   on('fs.copy', (_, e) => {
     const text = fileAt(e.from)
     if (text === undefined) throw new NotFound(e.from)
     files.set(e.to, text)
+    touch(e.to)
     return { value: undefined }
   })
   on('fs.exists', (_, e) => ({ value: fileAt(e.path) !== undefined || isDir(e.path) }))
   on('fs.stat', (_, e) => {
     const text = fileAt(e.path)
-    if (text !== undefined) return { value: { kind: 'file', size: text.length, mtimeMs: 0, isLink: false } }
+    if (text !== undefined) {
+      const m = metaOf(e.path)
+      return { value: { kind: 'file', size: text.length, mtimeMs: m.mtimeMs, isLink: false, version: m.version } }
+    }
     if (isDir(e.path)) return { value: { kind: 'dir', size: 0, mtimeMs: 0, isLink: false } }
     throw new NotFound(e.path)
   })
@@ -86,16 +114,27 @@ function memoryFs(on: On, files: Map<string, string>) {
     if (/\/templates\/persi\/log$/.test(e.path)) {
       return { value: [{ name: '.gitkeep', kind: 'file' as const, size: 0, mtimeMs: 0, isLink: false }] }
     }
-    return { value: [] }
+    // Anything else: the files and folders directly inside.
+    const inside = new Map<string, { name: string; kind: 'file' | 'dir'; size: number; mtimeMs: number; isLink: boolean }>()
+    for (const [p, text] of files) {
+      if (!p.startsWith(e.path + '/')) continue
+      const [name, ...rest] = p.slice(e.path.length + 1).split('/')
+      if (!name) continue
+      inside.set(
+        name,
+        rest.length
+          ? { name, kind: 'dir', size: 0, mtimeMs: 0, isLink: false }
+          : { name, kind: 'file', size: text.length, mtimeMs: metaOf(p).mtimeMs, isLink: false },
+      )
+    }
+    if (!inside.size && !isDir(e.path)) throw new NotFound(e.path)
+    return { value: [...inside.values()] }
   })
 }
 
-// What a test can set or read beneath the mod: the session id, the context fill, the status line.
-type Live = { id?: string; percent?: number; status?: string }
-
 // Everything beneath the mod: the engine's own answers.
 function engine(on: On, files: Map<string, string>, live: Live = {}) {
-  memoryFs(on, files)
+  memoryFs(on, files, live)
   on('session.id', () => {
     if (live.id === undefined) throw new Error('no session id')
     return { value: live.id }
@@ -105,7 +144,7 @@ function engine(on: On, files: Map<string, string>, live: Live = {}) {
     return { value: { context: { window: 200_000, tokens: live.percent * 2_000, percent: live.percent } } as never }
   })
   on('session.root', () => ({ value: ROOT }))
-  on('clock.now', () => ({ value: NOW }))
+  on('clock.now', () => ({ value: live.now ?? NOW }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
   on('ui.status', (_, e) => {
@@ -201,14 +240,22 @@ describe('lib', () => {
     expect(shouldSizeHint(60, 50)).toBe(true)
   })
 
-  test('a resumed conversation keeps its count; a restart and a new one start at 0', () => {
-    const before = { count: 7, session: 'a', past: { b: 4 } }
-    expect(nextCounter(before, 'b', 't', false)).toEqual({ count: 4, started: 't', session: 'b', past: { b: 4, a: 7 } })
-    expect(nextCounter(before, 'b', 't', true).count).toBe(0)
-    expect(nextCounter(before, 'new', 't', false).count).toBe(0)
-    expect(nextCounter(before, '', 't', false)).toEqual({ count: 0, started: 't', past: { b: 4, a: 7 } })
-    const many = Object.fromEntries(Array.from({ length: PAST_MAX + 5 }, (_, i) => [`s${i}`, i]))
-    expect(Object.keys(nextCounter({ past: many }, 'x', 't', false).past ?? {}).length).toBe(PAST_MAX)
+  test('the newest exchanges across conversations come oldest first, each labeled', () => {
+    const ex = (at: string) => ({ at, you: at, claude: 'ok' })
+    const a = { id: 'aaaaaaaa-1', last: '2026-12-08 09:05', exchanges: [ex('2026-12-08 09:00'), ex('2026-12-08 09:05')] }
+    const b = { id: 'bbbbbbbb-2', last: '2026-12-08 09:03', exchanges: [ex('2026-12-08 09:01'), ex('2026-12-08 09:03')] }
+    expect(newestExchanges([a, b], 3).map(e => `${e.at} ${e.from}`)).toEqual([
+      '2026-12-08 09:01 bbbbbbbb-2',
+      '2026-12-08 09:03 bbbbbbbb-2',
+      '2026-12-08 09:05 aaaaaaaa-1',
+    ])
+    expect(byLatest([b, a]).map(c => c.id)).toEqual(['aaaaaaaa-1', 'bbbbbbbb-2'])
+    // Within one minute, the exact time decides.
+    const c = { id: 'c', exchanges: [{ at: '2026-12-08 09:05', t: 2, you: 'c', claude: '' }] }
+    const d = { id: 'd', exchanges: [{ at: '2026-12-08 09:05', t: 1, you: 'd', claude: '' }] }
+    expect(newestExchanges([c, d], 2).map(e => e.from)).toEqual(['d', 'c'])
+    expect(logBase('2026-12-08', 'aaaaaaaa-1')).toBe('2026-12-08-aaaaaaaa')
+    expect(logBase('2026-12-08', 'default')).toBe('2026-12-08')
   })
 })
 
@@ -270,9 +317,10 @@ describe('mod', () => {
 
   test('an enabled project loads persi/ on the first message and records the exchange', async ($, on) => {
     const files = enabledProject()
-    engine(on, files)
+    const live: Live = {}
+    engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
-    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}').count).toBe(0)
+    expect(live.status).toBe('PersiAlgo on · 0 since reset')
 
     const sent = await $.prompt.submit({ text: 'What is this project?' })
     const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
@@ -287,7 +335,8 @@ describe('mod', () => {
     expect(thread).toContain('**Claude:** A test project.')
     const logs = [...files.keys()].filter(k => k.startsWith(`${ROOT}/persi/log/`))
     expect(logs.length).toBe(1)
-    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}').count).toBe(1)
+    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/default.json`) ?? '{}').count).toBe(1)
+    expect(live.status).toBe('PersiAlgo on · 1 since reset')
 
     const later = await $.prompt.submit({ text: 'next' })
     expect('context' in later ? (later.context ?? []).length : -1).toBe(0)
@@ -350,18 +399,71 @@ describe('mod', () => {
     expect([...files.keys()].some(k => k.includes('/persi/log/'))).toBe(false)
   })
 
+  // (The test kit can't raise session.load, so /clear and /resume are checked in live runs.)
   test('a resumed session picks up its own count; a new one starts at 0', async ($, on) => {
     const files = enabledProject()
-    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 3, session: 'new-1', past: { old: 9 } }))
+    files.set(`${ROOT}/persi/.runtime/conversations/old.json`, JSON.stringify({ id: 'old', count: 9 }))
+    files.set(`${ROOT}/persi/.runtime/conversations/other.json`, JSON.stringify({ id: 'other', count: 3 }))
     const live: Live = { id: 'old' }
     engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
-    const counter = JSON.parse(files.get(`${ROOT}/persi/.runtime/session.json`) ?? '{}')
-    expect(counter.count).toBe(9)
-    expect(counter.past).toEqual({ old: 9, 'new-1': 3 })
     expect(live.status).toBe('PersiAlgo on · 9 since reset')
     const sent = await $.prompt.submit({ text: 'where were we?' })
     expect('context' in sent ? (sent.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
+    expect(JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/other.json`) ?? '{}').count).toBe(3)
+  })
+
+  test('a new conversation starts at 0', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/old.json`, JSON.stringify({ id: 'old', count: 9 }))
+    const live: Live = { id: 'new' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    expect(live.status).toBe('PersiAlgo on · 0 since reset')
+  })
+
+  test("0.2.1's shared counter and thread carry over", async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 4, session: 'new-1', past: { s1: 6 } }))
+    files.set(
+      `${ROOT}/persi/.runtime/thread.json`,
+      JSON.stringify([{ at: '2026-12-06 10:00', you: 'old question', claude: 'old answer' }]),
+    )
+    const live: Live = { id: 's1' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    expect(live.status).toBe('PersiAlgo on · 6 since reset')
+    expect(files.has(`${ROOT}/persi/.runtime/thread.json`)).toBe(false)
+    const earlier = JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/earlier.json`) ?? '{}')
+    expect(earlier.exchanges[0].you).toBe('old question')
+  })
+
+  test('conversations open at once each write only their own files', async ($, on) => {
+    const files = enabledProject()
+    // Another conversation, run by another Claude Code process, already recorded one exchange.
+    const other = { id: 'bbbbbbbb-other', count: 1, first: 'other work', last: '2026-12-07 09:00', total: 1,
+      exchanges: [{ at: '2026-12-07 09:00', you: 'other question', claude: 'other answer' }] }
+    const otherConv = JSON.stringify(other)
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-other.json`, otherConv)
+    files.set(`${ROOT}/persi/log/2026-12-07-bbbbbbbb.md`, 'OTHER LOG')
+    const live: Live = { id: 'aaaaaaaa-mine', now: Date.UTC(2026, 11, 7, 12, 0) }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.prompt.submit({ text: 'my question' })
+    await $.turn.complete({ answer: 'my answer', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+
+    expect(files.get(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-other.json`)).toBe(otherConv)
+    expect(files.get(`${ROOT}/persi/log/2026-12-07-bbbbbbbb.md`)).toBe('OTHER LOG')
+    const mine = [...files.keys()].filter(k => /\/persi\/log\/\d{4}-\d\d-\d\d-aaaaaaaa\.md$/.test(k))
+    expect(mine.length).toBe(1)
+    expect(files.get(mine[0] ?? '')).toContain('Conversation aaaaaaaa-mine')
+    expect(files.get(mine[0] ?? '')).toContain('**You:** my question')
+    const conv = JSON.parse(files.get(`${ROOT}/persi/.runtime/conversations/aaaaaaaa-mine.json`) ?? '{}')
+    expect([conv.count, conv.total, conv.first]).toEqual([1, 1, 'my question'])
+    // thread.md shows both, each labeled with its conversation.
+    const thread = files.get(`${ROOT}/persi/thread.md`) ?? ''
+    expect(thread).toContain('· bbbbbbbb\n**You:** other question')
+    expect(thread).toContain('· aaaaaaaa\n**You:** my question')
   })
 
   test('a conversation half full gets one size hint, and the status line shows the fill', async ($, on) => {

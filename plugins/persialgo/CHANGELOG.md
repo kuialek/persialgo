@@ -3,6 +3,7 @@
 Every engine change gets an entry here and its own git commit.
 
 ## 0.2.2 — 2026-12-08
+- Several conversations open at once in one project no longer lose each other's records. Each conversation writes only its own files: its log for the day (`log/YYYY-MM-DD-<id8>.md`, `<id8>` being the start of its session id) and `.runtime/conversations/<id>.json` with its reset count and newest exchanges. `thread.md` is rebuilt from all of them after every reply, each exchange labeled with its conversation. Before, every conversation read, changed and rewrote the same counter, thread and daily log, so replies ending together overwrote each other: in a test with 4 conversations sending 3 messages each at the same moment, 3 of 12 exchanges never reached the log and the counts read 7, 4, 2 and 0 instead of 3 each. The same test now saves 12 of 12 with every count at 3. The 0.2.1 thread carries over as a conversation named "earlier", and a conversation's count carries over from the old counter.
 - The size rule for `state.md` is now in characters: under ~3,200, where the hook cuts it off when it loads the file. PROTOCOL.md and the template said "under ~60 lines", so a file of 29 long lines passed the rule but went over the hook's limit, and the end of it was cut from every conversation.
 
 ## 0.2.1 — 2026-12-07

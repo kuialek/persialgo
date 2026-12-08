@@ -5,8 +5,10 @@
 //  - First message of a conversation (startup, new session, /clear, after compaction):
 //    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + thread.md (the "load").
 //  - Each message: remembers the prompt; after 12 exchanges since a reset, attaches a reset hint.
-//  - End of each reply: appends the exchange to persi/log/, rewrites thread.md, bumps the counter,
-//    and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
+//  - End of each reply: appends the exchange to this conversation's own log/ file and
+//    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
+//    every conversation, and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
+//    Several conversations open at once in one project never write the same file but thread.md.
 //  - A "Turn on" band above the prompt box in projects without persi/.
 //  - The setup tool the init skill calls to create persi/ from the template.
 //  - The share check the share skill must pass before a proposal can become a public GitHub issue:
@@ -18,18 +20,26 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import {
+  EARLIER,
   ISSUE_URL_MAX,
+  KEEP_CONVERSATIONS,
   KEEP_EXCHANGES,
+  NO_ID,
   PERSI,
   buildCanvas,
+  byLatest,
   clock,
   contextText,
   findSensitive,
+  firstWords,
   gateTargets,
   githubRepo,
   issueUrl,
   join,
+  logBase,
   logEntry,
+  logHeader,
+  newestExchanges,
   normalize,
   notEnabledText,
   parseGates,
@@ -38,7 +48,6 @@ import {
   relative,
   resetHint,
   loadKind,
-  nextCounter,
   shouldSizeHint,
   sizeHint,
   shareFooter,
@@ -47,9 +56,9 @@ import {
   today,
   vaultRootFor,
   withPointer,
+  type Conversation,
   type Exchange,
 } from './lib'
-import type { Counter } from './lib'
 
 type Engine = EngineInterface
 
@@ -125,19 +134,87 @@ async function sessionId($: Engine): Promise<string> {
   }
 }
 
-const counterFile = (persi: string) => join(persi, '.runtime', 'session.json')
+// This conversation's key: its session id, or NO_ID when Claude Code gives none.
+async function convKey($: Engine): Promise<string> {
+  return (await sessionId($)) || NO_ID
+}
 
-async function readCounter($: Engine, persi: string): Promise<Counter> {
-  return parseJson<Counter>(await readText($, counterFile(persi)), {})
+const convDir = (persi: string) => join(persi, '.runtime', 'conversations')
+const convFile = (persi: string, id: string) => join(convDir(persi), `${id}.json`)
+
+async function readConv($: Engine, persi: string, id: string): Promise<Conversation> {
+  return { ...parseJson<Partial<Conversation>>(await readText($, convFile(persi, id)), {}), id }
+}
+
+async function writeConv($: Engine, persi: string, conv: Conversation): Promise<void> {
+  await $.fs.write(convFile(persi, conv.id), JSON.stringify(conv))
+}
+
+// Every conversation with something recorded, newest first.
+async function readConversations($: Engine, persi: string): Promise<Conversation[]> {
+  let entries: { name: string; kind: string }[] = []
+  try {
+    entries = await $.fs.list(convDir(persi))
+  } catch {
+    return []
+  }
+  const convs: Conversation[] = []
+  for (const e of entries) {
+    if (e.kind !== 'file' || !e.name.endsWith('.json')) continue
+    const c = await readConv($, persi, e.name.slice(0, -'.json'.length))
+    if (c.exchanges?.length) convs.push(c)
+  }
+  return byLatest(convs)
+}
+
+// Up to 0.2.1 one counter (.runtime/session.json) and one thread (.runtime/thread.json) served
+// every conversation. The thread becomes a conversation of its own, "earlier"; a count kept
+// for this conversation in session.json carries over.
+async function migrate($: Engine, persi: string, id: string): Promise<number | undefined> {
+  const oldThread = join(persi, '.runtime', 'thread.json')
+  const exchanges = parseJson<Exchange[]>(await readText($, oldThread), [])
+  if (exchanges.length && !(await $.fs.exists(convFile(persi, EARLIER)))) {
+    await writeConv($, persi, {
+      id: EARLIER,
+      first: '(recorded before PersiAlgo 0.2.2)',
+      last: exchanges[exchanges.length - 1]?.at,
+      total: exchanges.length,
+      exchanges,
+    })
+  }
+  if (await $.fs.exists(oldThread)) await $.fs.remove(oldThread)
+  const old = parseJson<{ count?: number; session?: string; past?: Record<string, number> }>(
+    await readText($, join(persi, '.runtime', 'session.json')),
+    {},
+  )
+  return old.session === id ? old.count : old.past?.[id]
+}
+
+// Keeps the newest KEEP_CONVERSATIONS conversation files (and always this one's).
+async function prune($: Engine, persi: string, keep: string): Promise<void> {
+  const files = (await $.fs.list(convDir(persi))).filter(e => e.kind === 'file' && e.name.endsWith('.json'))
+  if (files.length <= KEEP_CONVERSATIONS) return
+  files.sort((a, b) => b.mtimeMs - a.mtimeMs)
+  for (const f of files.slice(KEEP_CONVERSATIONS)) {
+    if (f.name === `${keep}.json`) continue
+    await guard(() => $.fs.remove(join(convDir(persi), f.name)))
+  }
 }
 
 // Count for the conversation now bound: `restart` starts at 0; otherwise one seen before
 // (a resume) keeps its count.
 async function startCounter($: Engine, persi: string, restart: boolean): Promise<void> {
-  const started = new Date(await $.clock.now()).toISOString()
-  const next = nextCounter(await readCounter($, persi), await sessionId($), started, restart)
-  await $.fs.write(counterFile(persi), JSON.stringify(next))
-  status($, next.count ?? 0)
+  const id = await convKey($)
+  const carried = await migrate($, persi, id).catch(() => undefined)
+  const exists = await $.fs.exists(convFile(persi, id))
+  const conv = await readConv($, persi, id)
+  if (restart) {
+    if (exists) await writeConv($, persi, { ...conv, count: 0, sizeHintAt: undefined })
+  } else if (!exists && carried) {
+    await writeConv($, persi, { ...conv, count: carried })
+  }
+  status($, restart ? 0 : (conv.count ?? carried ?? 0))
+  await guard(() => prune($, persi, id))
 }
 
 async function loadText($: Engine, persi: string): Promise<string> {
@@ -152,10 +229,11 @@ async function loadText($: Engine, persi: string): Promise<string> {
   })
 }
 
-// The day's log file with room left: YYYY-MM-DD.md, then -2, -3 ...
-async function logFile($: Engine, persi: string, day: string): Promise<string> {
+// This conversation's log for the day, with room left: YYYY-MM-DD-<id8>.md, then -2, -3 ...
+async function logFile($: Engine, persi: string, day: string, id: string): Promise<string> {
+  const base = logBase(day, id)
   for (let part = 1; ; part++) {
-    const file = join(persi, 'log', part === 1 ? `${day}.md` : `${day}-${part}.md`)
+    const file = join(persi, 'log', part === 1 ? `${base}.md` : `${base}-${part}.md`)
     try {
       if ((await $.fs.stat(file)).size < LOG_PART_MAX) return file
     } catch {
@@ -164,29 +242,38 @@ async function logFile($: Engine, persi: string, day: string): Promise<string> {
   }
 }
 
+// Each write here is to this conversation's own files, except thread.md, which is rebuilt
+// from all of them: a rebuild lost to another conversation's is redone by the next.
 async function record($: Engine, persi: string, you: string, claude: string): Promise<number | null> {
   you = you.trim()
   claude = claude.trim()
   if (!you && !claude) return null
   const now = new Date(await $.clock.now())
+  const id = await convKey($)
+  const at = `${today(now)} ${clock(now)}`
 
-  // 1. Rolling thread of the last few exchanges, loaded at the next conversation start.
-  const threadFile = join(persi, '.runtime', 'thread.json')
-  const thread = parseJson<Exchange[]>(await readText($, threadFile), [])
-  thread.push({ at: `${today(now)} ${clock(now)}`, you, claude })
-  const recent = thread.slice(-KEEP_EXCHANGES)
-  await $.fs.write(threadFile, JSON.stringify(recent))
-  await $.fs.write(join(persi, 'thread.md'), threadMarkdown(recent))
+  // 1. This conversation: its counter for reset hints, and its newest exchanges.
+  const conv = await readConv($, persi, id)
+  const count = (conv.count ?? 0) + 1
+  await writeConv($, persi, {
+    ...conv,
+    count,
+    first: conv.first || firstWords(you),
+    last: at,
+    lastT: now.getTime(),
+    total: (conv.total ?? 0) + 1,
+    exchanges: [...(conv.exchanges ?? []), { at, t: now.getTime(), you, claude }].slice(-KEEP_EXCHANGES),
+  })
 
-  // 2. Exchange counter for reset hints.
-  const sessionFile = join(persi, '.runtime', 'session.json')
-  const session = parseJson<{ count?: number }>(await readText($, sessionFile), {})
-  const count = (session.count ?? 0) + 1
-  await $.fs.write(sessionFile, JSON.stringify({ ...session, count }))
+  // 2. thread.md, the newest exchanges across conversations.
+  await $.fs.write(
+    join(persi, 'thread.md'),
+    threadMarkdown(newestExchanges(await readConversations($, persi), KEEP_EXCHANGES)),
+  )
 
-  // 3. Full log, one file per day (searchable history, git-ignored).
-  const file = await logFile($, persi, today(now))
-  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : ''
+  // 3. Full log, one file per conversation and day (searchable history, git-ignored).
+  const file = await logFile($, persi, today(now), id)
+  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : logHeader(id)
   await $.fs.write(file, before + logEntry(clock(now), you, claude))
 
   return count
@@ -391,12 +478,12 @@ export const register: Register = on => {
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
-      const counter = await readCounter($, persi)
-      const count = counter.count ?? 0
+      const conv = await readConv($, persi, await convKey($))
+      const count = conv.count ?? 0
       const percent = await contextPercent($)
-      if (percent !== null && shouldSizeHint(percent, counter.sizeHintAt)) {
+      if (percent !== null && shouldSizeHint(percent, conv.sizeHintAt)) {
         extra.push(sizeHint(percent))
-        await $.fs.write(counterFile(persi), JSON.stringify({ ...counter, sizeHintAt: percent }))
+        await writeConv($, persi, { ...conv, sizeHintAt: percent })
       } else if (shouldHint(count)) extra.push(resetHint(count))
     })
     return next(extra.length ? { ...e, context: [...(e.context ?? []), ...extra] } : e)

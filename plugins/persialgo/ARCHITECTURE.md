@@ -10,7 +10,7 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 1. **Conversation start** (new or resumed session, `/clear`, `/resume`, compaction): the first user message carries PROTOCOL.md, `state.md`, `CONTEXT-MAP.md` and `thread.md` as context the user doesn't see (capped under 10k characters). In a project without `persi/` it carries one line instead, and a "Turn on" band sits above the prompt box.
 2. **User message** (`prompt.submit`): the mod keeps the prompt (one typed while a reply runs joins that exchange); after 12 exchanges since a reset, or once the conversation is 50% full, it attaches a one-line reset nudge.
 3. **Claude answers**, opening only files whose gate in `CONTEXT-MAP.md` matches, then updates `state.md`/`decisions.md` if something durable changed.
-4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to `log/`, rewrites `thread.md` (last 3 exchanges) and bumps the counter, which is kept per conversation so a resumed one picks up its count. The status line shows the count and how full the conversation is. Zero model tokens.
+4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to this conversation's own files: its log for the day and `.runtime/conversations/<id>.json` (its reset count and newest exchanges), so a resumed one picks up its count. Then it rebuilds `thread.md` from every conversation's file. Conversations open at once each run in their own Claude Code process and never write the same file, so none can lose another's exchange; `thread.md` is only a view, and the next rebuild restores anything a simultaneous one dropped. The status line shows the count and how full the conversation is. Zero model tokens.
 5. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the mod reloads state after it too.
 
 ## Project memory files
@@ -18,11 +18,11 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 |---|---|---|
 | `state.md` | Claude | Rewritten; under ~3,200 characters (clipped there at load); always loaded |
 | `CONTEXT-MAP.md` | Claude + user | Gates: "if X → open Y"; always loaded |
-| `thread.md` | mod | Last 3 exchanges, clipped; always loaded |
+| `thread.md` | mod | Newest 3 exchanges across conversations, each labeled; rebuilt after every reply |
 | `decisions.md` | Claude | Append-only; opened by gate |
 | `friction-log.md` | Claude | Append-only; fuel for improvement |
-| `log/YYYY-MM-DD.md` | mod | Full history; searched, never read whole |
-| `.runtime/` | mod | Counters and scratch; never committed |
+| `log/YYYY-MM-DD-<id8>.md` | mod | Full history, one file per conversation and day (`<id8>`: the start of its session id); searched, never read whole |
+| `.runtime/conversations/` | mod | One file per conversation: reset count, newest exchanges; the newest 20 kept; never committed |
 | `PRIVATE.md` | user | Optional switch: never offer to share from this project |
 
 ## Editions

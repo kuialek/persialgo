@@ -15,7 +15,9 @@ export const HINT_EVERY = 3
 export const KEEP_EXCHANGES = 3
 export const CLIP = { you: 700, claude: 1100 } as const
 
-export type Exchange = { at: string; you: string; claude: string }
+// `at` is shown (local time, to the minute); `t` (ms since the epoch) orders exchanges recorded
+// within the same minute by different conversations. Exchanges from before 0.2.2 have no `t`.
+export type Exchange = { at: string; t?: number; you: string; claude: string }
 
 export function clip(text: string | undefined, max: number, more = 'full text in log/'): string {
   if (!text) return ''
@@ -38,29 +40,49 @@ export function resetHint(count: number): string {
   )
 }
 
-// The counter in persi/.runtime/session.json, for the conversation now bound. `past` keeps
-// the counts of recent conversations, so a resumed one picks up where it was.
-export type Counter = {
-  count?: number
-  started?: string
-  session?: string
-  past?: Record<string, number>
+// One file per conversation, persi/.runtime/conversations/<id>.json, written only by the
+// Claude Code process that runs that conversation: several conversations open at once in
+// one project never write the same file, so none can overwrite another's.
+export type Conversation = {
+  id: string
+  count?: number // exchanges since the last reset (reset hints, status line)
   sizeHintAt?: number
+  first?: string // a few words of its first message, to list it by
+  last?: string // when its newest exchange was recorded, "YYYY-MM-DD HH:MM"
+  lastT?: number // the same, in ms since the epoch
+  total?: number // exchanges recorded in all
+  exchanges?: Exchange[] // its newest few
 }
-export const PAST_MAX = 20
+// The id used when Claude Code gives none, and the one older versions' thread becomes.
+export const NO_ID = 'default'
+export const EARLIER = 'earlier'
+// Conversation files kept; older ones are pruned (their log/ files stay).
+export const KEEP_CONVERSATIONS = 20
 
-// The counter for a newly bound conversation: one seen before keeps its count, anything
-// else starts at 0, and so does every restart (/clear, setup).
-export function nextCounter(old: Counter, id: string, started: string, restart: boolean): Counter {
-  const past: Record<string, number> = { ...(old.past ?? {}) }
-  if (old.session && typeof old.count === 'number') {
-    delete past[old.session] // re-added last: the most recent
-    past[old.session] = old.count
-  }
-  const keys = Object.keys(past)
-  for (const k of keys.slice(0, Math.max(0, keys.length - PAST_MAX))) delete past[k]
-  const count = !restart && id ? (past[id] ?? 0) : 0
-  return id ? { count, started, session: id, past } : { count, started, past }
+export const short = (id: string) => id.slice(0, 8)
+
+export function firstWords(text: string, max = 60): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  return t.length <= max ? t : `${t.slice(0, max - 1)}…`
+}
+
+export type LabeledExchange = Exchange & { from: string }
+
+// Newest first: the conversation whose last exchange is the most recent leads.
+export function byLatest(convs: readonly Conversation[]): Conversation[] {
+  return [...convs].sort((a, b) => (b.last ?? '').localeCompare(a.last ?? '') || (b.lastT ?? 0) - (a.lastT ?? 0))
+}
+
+// The newest `n` exchanges across conversations, oldest first, each labeled with its conversation.
+export function newestExchanges(convs: readonly Conversation[], n: number): LabeledExchange[] {
+  const all = convs.flatMap(c => (c.exchanges ?? []).map(e => ({ ...e, from: c.id })))
+  all.sort((a, b) => a.at.localeCompare(b.at) || (a.t ?? 0) - (b.t ?? 0))
+  return all.slice(-n)
+}
+
+// The day's log name for a conversation: YYYY-MM-DD-<first 8 of its id>.
+export function logBase(day: string, id: string): string {
+  return id === NO_ID ? day : `${day}-${short(id)}`
 }
 
 // What a session.load does, read from its input: { messages: [] } (or nothing) clears,
@@ -173,12 +195,20 @@ export function logEntry(time: string, you: string, claude: string): string {
   return `\n### ${time}\n**You:** ${you || '(no prompt captured)'}\n\n**Claude:** ${claude || '(no text reply)'}\n`
 }
 
-export function threadMarkdown(recent: readonly Exchange[]): string {
+export function logHeader(id: string): string {
+  return id === NO_ID ? '' : `<!-- Conversation ${id}. Written automatically after every reply. -->\n`
+}
+
+export function exchangeMarkdown(e: LabeledExchange): string {
+  return `### ${e.at} · ${short(e.from)}\n**You:** ${clip(e.you, CLIP.you)}\n\n**Claude:** ${clip(e.claude, CLIP.claude)}\n`
+}
+
+// thread.md: the newest exchanges across this project's conversations, rebuilt from their
+// files after every reply. Losing one rebuild loses nothing: the next one has it all again.
+export function threadMarkdown(recent: readonly LabeledExchange[]): string {
   return (
-    '<!-- Written automatically after every reply. Do not edit. -->\n' +
-    recent
-      .map(e => `### ${e.at}\n**You:** ${clip(e.you, CLIP.you)}\n\n**Claude:** ${clip(e.claude, CLIP.claude)}\n`)
-      .join('\n')
+    '<!-- Written automatically after every reply, from every conversation in this project. Do not edit. -->\n' +
+    recent.map(exchangeMarkdown).join('\n')
   )
 }
 
