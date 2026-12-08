@@ -53,6 +53,13 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Critic questions: no extra tokens (fewer: no second load); a few host reads per message instead of variables; a reload before the first message still offers the band; per-loop Read tracking for stale Writes (stateRead) still starts over at a reload, leaving Claude Code's own changed-since-read check; reversible with git revert.
 - Status notes: approved in chat 2026-12-08 ("Yes, build it"). 3 new tests fail on 0.2.2, pass here; 42 of 42.
 
+## P-008 · search logs, never read them whole · done · 2026-12-08
+- Source: user (does a pointer to a log mean reading the whole log?)
+- Change: PROTOCOL.md step 1 and the "Recent conversations" list line say to search a log for the date, time or a keyword and read only the matching part, never the whole file.
+- Why: both said "open" a log, while only the context map's log gate said "grep; never read whole files"; a 44 KB daily log read whole is about 11k tokens, and a conversation's log grows with every exchange.
+- Critic questions: about 20 more tokens per conversation start; a search can miss what a whole read would find, so the model may need a second, wider search; reversible with git revert; both editions read PROTOCOL.md.
+- Status notes: approved in chat 2026-12-08 ("Yes build it").
+
 ## P-005 · limits per project · done · 2026-12-08
 - Source: user (power users may want to load more)
 - Change: persi/settings.json with limits (state, map, recent; 500 to 30,000 characters) and recentAtStart; in the template.

@@ -290,6 +290,7 @@ describe('lib', () => {
     expect(auto).toContain('- 2026-12-08 08:00 · other-22 · "other q first" · 4 exchanges')
     expect(auto).not.toContain('**You:** other q')
     expect(auto).not.toContain('current q')
+    expect(auto).toContain('read only the part that matches') // a log is searched, never read whole
     const all = recentText({ convs, current: 'current', continues: null, mode: 'all', budget: 2600 })
     expect(all).toContain('**You:** cleared q')
     expect(all).toContain('**You:** other q')
