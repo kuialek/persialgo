@@ -1,6 +1,6 @@
 {
   "name": "persialgo",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "PersiAlgo (Persistence Algorithm): every reply starts from small state files and a gated context map instead of the whole conversation, and the system improves itself with your approval.",
   "author": {
     "name": "kuialek"

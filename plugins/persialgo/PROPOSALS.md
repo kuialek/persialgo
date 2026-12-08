@@ -46,6 +46,13 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Critic questions: no extra tokens; one more hook (tool.run on Read, a stat per Read of state.md); the refusal only fires when time passes between Claude Code's first check and the write (a prompt), and Claude Code's write-time check would refuse most of those too; reversible with git revert.
 - Status notes: approved in chat 2026-12-08. Live: prompt held 20 s; the other conversation's Edit took 4.4 s (9.3 s before), the stale Write was refused by PersiAlgo, both lines kept.
 
+## P-007 · a reload is not a new conversation · done · 2026-12-08
+- Source: friction log (the start band came back after replies, with a second full load)
+- Change: what the mod knows of the conversation (loaded or not, the conversation the load continues, state.md as last seen, the pending message) moves from module variables to one host atom, `current`; session.start in a conversation the atom already holds only redraws the status line. record() writes the full log first.
+- Why: Claude Code reloads a plugin's code on an install, update or removal (the app does it in every open conversation, as a reply ends) and on an edit of a linked copy, and raises session.start again; the module's variables started over, so the mod took the reload for a new conversation: band back, ~2k tokens loaded again, and an exchange half-recorded when the reload landed mid-record.
+- Critic questions: no extra tokens (fewer: no second load); a few host reads per message instead of variables; a reload before the first message still offers the band; per-loop Read tracking for stale Writes (stateRead) still starts over at a reload, leaving Claude Code's own changed-since-read check; reversible with git revert.
+- Status notes: approved in chat 2026-12-08 ("Yes, build it"). 3 new tests fail on 0.2.2, pass here; 42 of 42.
+
 ## P-005 · limits per project · done · 2026-12-08
 - Source: user (power users may want to load more)
 - Change: persi/settings.json with limits (state, map, recent; 500 to 30,000 characters) and recentAtStart; in the template.

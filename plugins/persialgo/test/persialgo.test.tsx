@@ -526,6 +526,58 @@ describe('mod', () => {
     await ui.unmount()
   })
 
+  // A reload of the mod's code (an install, an update, an edit of a linked copy) raises
+  // session.start again in the same conversation: here, a second $.session.start.
+  test('a reload mid-conversation brings back no start band and loads nothing twice', async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'refactor the parser', last: '2026-12-07 08:00', total: 1,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    const live: Live = { id: 'aaaaaaaa-new' }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect(await ui.find({ type: 'Button', key: 'recent-auto' })).toBeDefined()
+    const first = await $.prompt.submit({ text: 'hello' })
+    expect('context' in first ? (first.context ?? []).join('\n') : '').toContain('# PersiAlgo active')
+    await $.turn.complete({ answer: 'hi', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true }) // the reload
+    expect(await ui.find({ type: 'Button', key: 'recent-auto' })).toBeUndefined()
+    expect(live.status).toBe('PersiAlgo on · 1 since reset')
+    const next = await $.prompt.submit({ text: 'next' })
+    expect('context' in next ? (next.context ?? []).length : -1).toBe(0)
+    await ui.unmount()
+  })
+
+  test('a reload during a reply still records the exchange', async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.prompt.submit({ text: 'install the new version' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true }) // the reload
+    await $.turn.complete({ answer: 'installed', durationMs: 5, isAborted: false, turnId: 't1', reason: 'answer' })
+    expect(files.get(`${ROOT}/persi/thread.md`)).toContain('**You:** install the new version')
+    const log = [...files.entries()].find(([k]) => k.startsWith(`${ROOT}/persi/log/`))?.[1] ?? ''
+    expect(log).toContain('install the new version')
+  })
+
+  test('after a reload Claude still hears when another conversation changed state.md', async ($, on) => {
+    const files = enabledProject()
+    const live: Live = { id: 'mine', now: NOW }
+    engine(on, files, live)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.prompt.submit({ text: 'first' })
+    live.now = NOW + 1000
+    files.set(`${ROOT}/persi/state.md`, `${files.get(`${ROOT}/persi/state.md`)}\n- from another conversation`)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true }) // the reload
+    const sent = await $.prompt.submit({ text: 'second' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('changed outside this conversation')
+    expect(context).not.toContain('# PersiAlgo active')
+  })
+
   // Read, Edit and Write as Claude Code would run them: the test answers tool.run beneath the
   // mod's own tool.run hook, noting who held the lock while the tool ran. An Edit appends its
   // new_string; a Write replaces the file.

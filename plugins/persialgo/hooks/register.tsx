@@ -5,7 +5,9 @@
 //  - First message of a conversation (startup, new session, /clear, after compaction):
 //    attaches PROTOCOL.md + persi/state.md + CONTEXT-MAP.md + recent conversations (the "load"):
 //    by default the last exchanges of the one it continues and a list of the others. Until
-//    then a band above the prompt box offers All recent or None instead.
+//    then a band above the prompt box offers All recent or None instead. A reload of this
+//    code (an install, an update, an edit of a linked copy) is not a new conversation: what
+//    the mod knows of the conversation is kept on the host, so nothing loads twice.
 //  - Each message: remembers the prompt; after 12 exchanges since a reset, attaches a reset hint.
 //  - End of each reply: appends the exchange to this conversation's own log/ file and
 //    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
@@ -93,6 +95,17 @@ const startBand = atom({ plugin: 'persialgo', key: 'startBand' } as const, 0)
 const recentPick = atom({ plugin: 'persialgo', key: 'recentPick' } as const, null)
 // What the project loads when nothing is picked (persi/settings.json, recentAtStart).
 const recentDefault = atom({ plugin: 'persialgo', key: 'recentDefault' } as const, 'auto')
+// What the mod knows of this conversation (types/index.d.ts, Current). It lives on the host,
+// not in this module's variables: a reload of the code (an install, an update, an edit of a
+// linked copy) starts the module over but leaves atoms as they were, so the conversation goes
+// on with no start band, no second load, and its pending message still recorded.
+const current = atom({ plugin: 'persialgo', key: 'current' } as const, {
+  id: null,
+  loaded: false,
+  continues: null,
+  stateSeen: null,
+  pending: '',
+})
 
 async function guard(work: () => Promise<unknown>): Promise<void> {
   try {
@@ -238,7 +251,8 @@ async function startCounter($: Engine, persi: string, restart: boolean): Promise
   await guard(() => prune($, persi, id))
 }
 
-async function loadText($: Engine, persi: string): Promise<string> {
+// `continues`: the conversation whose last exchanges the load shows first, or null.
+async function loadText($: Engine, persi: string, continues: string | null): Promise<string> {
   const engine = normalize($.plugin.root)
   const settings = await readProjectSettings($, persi)
   const mode: RecentMode = (await read($, recentPick)) ?? settings.recentAtStart
@@ -278,6 +292,8 @@ async function logFile($: Engine, persi: string, day: string, id: string): Promi
 
 // Each write here is to this conversation's own files, except thread.md, which is rebuilt
 // from all of them: a rebuild lost to another conversation's is redone by the next.
+// The full log comes first: a reload of this code landing mid-way (the desktop app applies one
+// as a reply ends) cuts the rest, and the log is the one record nothing rebuilds.
 async function record($: Engine, persi: string, you: string, claude: string): Promise<number | null> {
   you = you.trim()
   claude = claude.trim()
@@ -286,7 +302,12 @@ async function record($: Engine, persi: string, you: string, claude: string): Pr
   const id = await convKey($)
   const at = `${today(now)} ${clock(now)}`
 
-  // 1. This conversation: its counter for reset hints, and its newest exchanges.
+  // 1. Full log, one file per conversation and day (searchable history, git-ignored).
+  const file = await logFile($, persi, today(now), id)
+  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : logHeader(id)
+  await $.fs.write(file, before + logEntry(clock(now), you, claude))
+
+  // 2. This conversation: its counter for reset hints, and its newest exchanges.
   const conv = await readConv($, persi, id)
   const count = (conv.count ?? 0) + 1
   await writeConv($, persi, {
@@ -299,16 +320,11 @@ async function record($: Engine, persi: string, you: string, claude: string): Pr
     exchanges: [...(conv.exchanges ?? []), { at, t: now.getTime(), you, claude }].slice(-KEEP_EXCHANGES),
   })
 
-  // 2. thread.md, the newest exchanges across conversations.
+  // 3. thread.md, the newest exchanges across conversations.
   await $.fs.write(
     join(persi, 'thread.md'),
     threadMarkdown(newestExchanges(await readConversations($, persi), KEEP_EXCHANGES)),
   )
-
-  // 3. Full log, one file per conversation and day (searchable history, git-ignored).
-  const file = await logFile($, persi, today(now), id)
-  const before = (await $.fs.exists(file)) ? await $.fs.read(file) : logHeader(id)
-  await $.fs.write(file, before + logEntry(clock(now), you, claude))
 
   return count
 }
@@ -402,21 +418,13 @@ async function shareCheck($: Engine, title: string, body: string, keep: readonly
   }
 }
 
-// Load persi/ into the next user message: true at session start (a new or resumed
-// session, or a reload of this mod), after /clear and after compaction.
-let needsLoad = true
-// The user's message, kept until the reply ends so the exchange can be recorded.
-let pending = ''
-// The conversation whose last exchanges the next load shows first: the one /clear replaced,
-// or this one after compaction. Null for a new or resumed conversation.
-let continues: string | null = null
-
-// A conversation that hasn't read persi/ yet: load it with the next message. `restart`
-// starts the counter at 0; otherwise a conversation seen before (a resume) keeps its count.
+// A conversation that hasn't read persi/ yet (a new or resumed session, /clear, setup): load
+// it with the next message. `restart` starts the counter at 0; otherwise a conversation seen
+// before (a resume) keeps its count. `continuing`: the conversation /clear replaced, whose last
+// exchanges the load shows first.
 async function fresh($: Engine, restart: boolean, continuing: string | null = null): Promise<void> {
-  needsLoad = true
-  pending = ''
-  continues = continuing
+  const id = await convKey($)
+  await update($, current, () => ({ id, loaded: false, continues: continuing, stateSeen: null, pending: '' }))
   const persi = await refresh($)
   if (persi) {
     await startCounter($, persi, restart)
@@ -428,8 +436,8 @@ async function fresh($: Engine, restart: boolean, continuing: string | null = nu
 // Conversations open at once take turns writing it: an Edit or Write of persi/state.md takes a
 // lock once it has been allowed, never while it waits for the person's yes, and holds it only
 // while it runs, so another conversation's write waits a few ms (LOCK_WAIT_MS at most).
-// Each conversation notes the file as it last saw it, and hears when another changed it.
-let stateSeen: string | null = null
+// Each conversation notes the file as it last saw it (current.stateSeen), and hears when
+// another changed it.
 // The file as each loop (the main one '', a subagent by its id) last read it whole: by Read,
 // by its own Write, or by an Edit of a copy that was still current. Unknown until then.
 const stateRead = new Map<string, string | null>()
@@ -489,9 +497,9 @@ async function showStartBand($: Engine, persi: string): Promise<void> {
 }
 
 export const register: Register = on => {
-  needsLoad = true
-  pending = ''
-
+  // Fires at the start of each process, and again at each reload of this code. A reload in a
+  // conversation the host already holds as `current` goes on as it was: no start band, no
+  // second load, the pending message kept. Only the status line is drawn again.
   on('session.start', async ($, e, next) => {
     await guard(() =>
       $.tool.register({
@@ -540,7 +548,11 @@ export const register: Register = on => {
     )
     const result = await next(e)
     await guard(async () => {
-      await fresh($, false)
+      const id = await convKey($)
+      if ((await read($, current)).id === id) {
+        const persi = await refresh($)
+        if (persi) status($, (await readConv($, persi, id)).count ?? 0, await contextPercent($))
+      } else await fresh($, false)
       const here = await projectRoot($)
       if ((await $.store.get(`dismissed:${here}`)) === true) await update($, isDismissed, () => true)
     })
@@ -564,9 +576,9 @@ export const register: Register = on => {
 
   on('session.compact', async ($, e, next) => {
     const result = await next(e)
-    needsLoad = true
     await guard(async () => {
-      continues = await convKey($)
+      const id = await convKey($)
+      await update($, current, v => ({ ...v, id, loaded: false, continues: id }))
     })
     return result
   })
@@ -576,25 +588,33 @@ export const register: Register = on => {
     const extra: string[] = []
     await guard(async () => {
       const persi = await refresh($)
+      // The id follows the conversation (a branch takes a new one), so a reload finds it.
+      const id = await convKey($)
+      const was = await read($, current)
       if (!persi) {
         // Installed but not on here: one line, once per conversation.
-        if (needsLoad) extra.push(notEnabledText(normalize($.plugin.root)))
-        needsLoad = false
+        if (!was.loaded) extra.push(notEnabledText(normalize($.plugin.root)))
+        await update($, current, v => ({ ...v, id, loaded: true }))
         return
       }
-      if (needsLoad) {
-        extra.push(await loadText($, persi))
-        needsLoad = false
-        stateSeen = await stateMark($, persi)
+      let seen: string | null
+      if (!was.loaded) {
+        extra.push(await loadText($, persi, was.continues))
+        seen = await stateMark($, persi)
         await update($, startBand, () => 0)
       } else {
-        const mark = await stateMark($, persi)
-        if (stateSeen !== null && mark !== stateSeen) extra.push(STATE_CHANGED)
-        stateSeen = mark
+        seen = await stateMark($, persi)
+        if (was.stateSeen !== null && seen !== was.stateSeen) extra.push(STATE_CHANGED)
       }
       // A prompt typed while a reply is running joins that exchange.
-      pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
-      const conv = await readConv($, persi, await convKey($))
+      await update($, current, v => ({
+        ...v,
+        id,
+        loaded: true,
+        stateSeen: seen,
+        pending: e.turnId && v.pending ? `${v.pending}\n\n${e.text}` : e.text,
+      }))
+      const conv = await readConv($, persi, id)
       const count = conv.count ?? 0
       const percent = await contextPercent($)
       if (percent !== null && shouldSizeHint(percent, conv.sizeHintAt)) {
@@ -608,8 +628,13 @@ export const register: Register = on => {
   on('turn.complete', async ($, e, next) => {
     const result = await next(e)
     if (e.agentId !== undefined || e.reason !== 'answer') return result
-    const you = pending
-    pending = ''
+    let you = ''
+    await guard(() =>
+      update($, current, v => {
+        you = v.pending
+        return v.pending ? { ...v, pending: '' } : v
+      }),
+    )
     // A turn nobody typed (a background notice, another session's report) is not an exchange.
     if (!you.trim()) return result
     await guard(async () => {
@@ -660,18 +685,19 @@ export const register: Register = on => {
       const loop = e.agentId ?? ''
       const readAt = stateRead.get(loop)
       const before = await stateMark($, persi)
-      const current = readAt !== undefined && before === readAt
-      if (e.tool === 'Write' && readAt !== undefined && !current) return { deny: STATE_STALE_WRITE }
+      const upToDate = readAt !== undefined && before === readAt
+      if (e.tool === 'Write' && readAt !== undefined && !upToDate) return { deny: STATE_STALE_WRITE }
       const result = await next(e)
       // Claude now knows the whole file only if it wrote all of it, or edited a current copy.
-      if (!failed(result) && (e.tool === 'Write' || current)) stateRead.set(loop, await stateMark($, persi))
+      if (!failed(result) && (e.tool === 'Write' || upToDate)) stateRead.set(loop, await stateMark($, persi))
       return result
     } finally {
       if (persi) {
         const p = persi
         if (held !== null) await $.fs.remove(lockFile(p), { ifVersion: held }).catch(() => undefined)
         await guard(async () => {
-          stateSeen = await stateMark($, p)
+          const seen = await stateMark($, p)
+          await update($, current, v => ({ ...v, stateSeen: seen }))
         })
       }
     }
@@ -697,10 +723,7 @@ export const register: Register = on => {
     } catch (err) {
       return { deny: `PersiAlgo setup failed: ${err instanceof Error ? err.message : String(err)}` }
     }
-    await guard(async () => {
-      await fresh($, true) // the next message loads the new persi/ files
-      pending = ''
-    })
+    await guard(() => fresh($, true)) // the next message loads the new persi/ files
     const summary =
       `PersiAlgo is on in ${root}. Created: ${done.created.join(', ') || 'nothing'}.` +
       (done.kept.length ? ` Kept existing: ${done.kept.join(', ')}.` : '')
