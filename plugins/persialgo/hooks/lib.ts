@@ -3,9 +3,32 @@
 
 export const PERSI = 'persi'
 
-// What session start loads. The hook output limit was 10,000 characters; stay under it.
-export const BUDGET = { state: 3200, map: 2200, thread: 2600 } as const
+// How many characters of each part the start of a conversation loads, unless the project's
+// persi/settings.json says otherwise. Claude reads a plugin's attachment in full up to 100,000
+// characters (past that, only its start), so each limit is kept between LIMIT_MIN and LIMIT_MAX.
+export const BUDGET = { state: 3200, map: 2200, recent: 2600 } as const
+export const LIMIT_MIN = 500
+export const LIMIT_MAX = 30_000
 export const MORE = 'open the file for the rest'
+
+export type Limits = { state: number; map: number; recent: number }
+export type Settings = { limits: Limits; recentAtStart: 'auto' | 'all' | 'none' }
+
+// persi/settings.json, read leniently: anything missing, unreadable or out of range falls back.
+export function readSettings(text: string): Settings {
+  const raw = parseJson<{ limits?: Record<string, unknown>; recentAtStart?: unknown }>(text, {})
+  const limit = (key: keyof Limits): number => {
+    const v = raw.limits && typeof raw.limits === 'object' ? raw.limits[key] : undefined
+    return typeof v === 'number' && Number.isFinite(v)
+      ? Math.min(LIMIT_MAX, Math.max(LIMIT_MIN, Math.round(v)))
+      : BUDGET[key]
+  }
+  const mode = raw.recentAtStart
+  return {
+    limits: { state: limit('state'), map: limit('map'), recent: limit('recent') },
+    recentAtStart: mode === 'all' || mode === 'none' ? mode : 'auto',
+  }
+}
 
 // Reset hints: after this many exchanges since the last reset, then every few.
 export const RESET_HINT_AT = 12
@@ -250,18 +273,24 @@ export function contextText(args: {
   state: string
   map: string
   recent: string
+  limits?: Limits
 }): string {
-  const { engine, persi, protocol, state, map, recent } = args
+  const { engine, persi, protocol, state, map, recent, limits = BUDGET } = args
+  const n = (x: number) => x.toLocaleString('en-US')
   const notes: string[] = []
-  if (state.length > BUDGET.state) notes.push('state.md is over budget: condense it this turn.')
-  if (map.length > BUDGET.map) notes.push('CONTEXT-MAP.md is over budget: merge or prune gates this turn.')
+  if (state.length > limits.state) {
+    notes.push(`state.md is over its ${n(limits.state)}-character limit: condense it this turn.`)
+  }
+  if (map.length > limits.map) {
+    notes.push(`CONTEXT-MAP.md is over its ${n(limits.map)}-character limit: merge or prune gates this turn.`)
+  }
 
   return [
     `# PersiAlgo active · engine: ${engine} · project memory: ${persi}`,
     protocol.trim(),
     notes.length ? `\n> ${notes.join(' ')}` : '',
-    '\n---\n## persi/state.md\n' + (clip(state, BUDGET.state, MORE) || '(empty)'),
-    '\n## persi/CONTEXT-MAP.md\n' + (clip(map, BUDGET.map, MORE) || '(empty)'),
+    '\n---\n## persi/state.md\n' + (clip(state, limits.state, MORE) || '(empty)'),
+    '\n## persi/CONTEXT-MAP.md\n' + (clip(map, limits.map, MORE) || '(empty)'),
     '\n## Recent conversations\n' + (recent || '(none yet)'),
   ].join('\n')
 }

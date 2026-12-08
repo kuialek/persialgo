@@ -38,3 +38,10 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Why: rewrites from an old copy erase other conversations' changes; Claude Code's own check was racy across processes.
 - Critic questions: a write waiting on a permission prompt holds the lock (others wait 5 s, then go ahead); shell writes aren't covered (matching Bash would turn off its live output); weaker models may still give up after repeated refusals, so small edits matter most.
 - Status notes: approved in chat 2026-12-08 (R3). Lock in tool.run was tried first: it ran after the check, so it couldn't make check + write one step.
+
+## P-005 · limits per project · done · 2026-12-08
+- Source: user (power users may want to load more)
+- Change: persi/settings.json with limits (state, map, recent; 500 to 30,000 characters) and recentAtStart; in the template.
+- Why: the right size depends on the project and on how many tokens the user wants to spend per conversation.
+- Critic questions: higher limits cost tokens in every conversation and dilute attention; the 30,000 cap keeps the load under the 100,000 characters Claude reads of an attachment in full; projects from before 0.2.2 need the file copied in.
+- Status notes: approved in chat 2026-12-08 (R4).

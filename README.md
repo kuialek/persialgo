@@ -110,6 +110,7 @@ Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiA
 | Where | What it says | What it means |
 |---|---|---|
 | Above the message box | **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project** | PersiAlgo is installed but not on in this folder yet |
+| Above the message box, before your first message | **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None** | You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies |
 | Below the message box | **PersiAlgo on · 3 since reset · 18% full** | It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is |
 | At the end of a reply | **↻ Good reset point: type /clear.** | A good moment to start a fresh conversation |
 | At the end of a reply | **PersiAlgo proposal: … Approve?** | Claude has an idea for improving PersiAlgo itself. Say yes or no |
@@ -125,6 +126,8 @@ Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiA
 3. **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
 
 Keep one folder per project. Each one gets its own notebook.
+
+You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
 
 ### Commands
 You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
@@ -142,12 +145,13 @@ You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, yo
 ### What's in the persi folder
 | File | What it is | Can you edit it? |
 |---|---|---|
-| `state.md` | One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude rewrites it as work moves on | Yes. If something's wrong, fix it, or tell Claude |
+| `state.md` | One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on | Yes. If something's wrong, fix it, or tell Claude |
 | `CONTEXT-MAP.md` | Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time | Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"* |
 | `decisions.md` | A diary of decisions and why they were made. Only ever added to | Add if you like; don't rewrite old lines |
 | `friction-log.md` | Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it | Add if you like |
-| `thread.md` | Your last three exchanges, written automatically | Leave it: PersiAlgo writes it |
-| `log/` | A word-for-word diary of every exchange, one file per day | Leave it: PersiAlgo writes it |
+| `thread.md` | The newest three exchanges across your conversations here, written automatically | Leave it: PersiAlgo writes it |
+| `log/` | A word-for-word diary of every exchange, one file per conversation and day | Leave it: PersiAlgo writes it |
+| `settings.json` | How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation | Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude |
 | `PRIVATE.md` | Optional. If it exists, PersiAlgo never offers to share anything from this project | Create or delete it |
 | `OBSIDIAN.md` | Optional. Switches on the Obsidian edition | Create or delete it |
 
@@ -252,11 +256,12 @@ claude plugin test plugins/persialgo
 persi/
   state.md          where things stand (always loaded)
   CONTEXT-MAP.md    gates: if X → open Y (always loaded)
-  thread.md         last 3 exchanges (written by the mod, always loaded, git-ignored)
+  thread.md         newest 3 exchanges across conversations (written by the mod, git-ignored)
+  settings.json     limits for what loads at start, and recentAtStart (auto | all | none)
   decisions.md      append-only
   friction-log.md   append-only, fuel for improvement
-  log/              full history by day (written by the mod, git-ignored)
-  .runtime/         counters (git-ignored)
+  log/              full history, one file per conversation and day (written by the mod, git-ignored)
+  .runtime/         one file per conversation (count, newest exchanges) and the state.md lock (git-ignored)
   OBSIDIAN.md       optional switch: Obsidian edition (map.canvas, git-ignored)
   PRIVATE.md        optional switch: never offer to share from this project
 ```

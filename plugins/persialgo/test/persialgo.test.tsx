@@ -14,6 +14,7 @@ import {
   normalize,
   parseGates,
   privateWords,
+  readSettings,
   recentText,
   relative,
   shouldHint,
@@ -269,6 +270,14 @@ describe('lib', () => {
     expect(one.text.length).toBeLessThan(1000)
   })
 
+  test('settings are read leniently and limits kept between 500 and 30,000', () => {
+    expect(readSettings('')).toEqual({ limits: { state: 3200, map: 2200, recent: 2600 }, recentAtStart: 'auto' })
+    expect(readSettings('not json').limits.state).toBe(3200)
+    const s = readSettings(JSON.stringify({ limits: { state: 9000, map: 10, recent: 1e9 }, recentAtStart: 'all' }))
+    expect(s).toEqual({ limits: { state: 9000, map: 500, recent: 30000 }, recentAtStart: 'all' })
+    expect(readSettings(JSON.stringify({ limits: { state: 'big' }, recentAtStart: 'everything' }))).toEqual(readSettings(''))
+  })
+
   test('a new conversation gets the one it continues and a list of the others', () => {
     const conv = (id: string, last: string, you: string) => ({
       id, last, first: `${you} first`, total: 4, exchanges: [{ at: last, you, claude: 'answer' }],
@@ -463,7 +472,7 @@ describe('mod', () => {
     engine(on, files, live)
     await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
     const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
-    expect((await ui.find({ type: 'Button', key: 'recent-auto' }))?.text).toBe('✓ Default')
+    expect((await ui.find({ type: 'Button', key: 'recent-auto' }))?.text).toBe('✓ Standard')
     await ui.press({ key: 'recent-all' })
     expect((await ui.find({ type: 'Button', key: 'recent-all' }))?.text).toBe('✓ All recent')
 
@@ -487,6 +496,26 @@ describe('mod', () => {
     const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
     expect(context).toContain('· bbbbbbbb · "refactor the parser" · 4 exchanges')
     expect(context).not.toContain('parser question')
+  })
+
+  test("a project's settings set its limits and what loads at start", async ($, on) => {
+    const files = enabledProject()
+    files.set(`${ROOT}/persi/state.md`, `# State\n${'s'.repeat(800)}`)
+    files.set(`${ROOT}/persi/settings.json`, JSON.stringify({ limits: { state: 600 }, recentAtStart: 'all' }))
+    files.set(`${ROOT}/persi/.runtime/conversations/bbbbbbbb-x.json`, JSON.stringify({
+      id: 'bbbbbbbb-x', first: 'parser', last: '2026-12-07 08:00', total: 1,
+      exchanges: [{ at: '2026-12-07 08:00', you: 'parser question', claude: 'parser answer' }],
+    }))
+    engine(on, files, { id: 'aaaaaaaa-new' })
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ plugin: 'persialgo', component: 'AbovePrompt', surface: 'desktop', props: {} as never })
+    expect((await ui.find({ type: 'Button', key: 'recent-all' }))?.text).toBe('✓ All recent')
+    await ui.unmount()
+    const sent = await $.prompt.submit({ text: 'hello' })
+    const context = 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    expect(context).toContain('state.md is over its 600-character limit')
+    expect(context).toContain('clipped 208 chars')
+    expect(context).toContain('**You:** parser question')
   })
 
   test('with no other conversation there is no start band', async ($, on) => {

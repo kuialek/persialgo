@@ -24,7 +24,6 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import {
-  BUDGET,
   EARLIER,
   ISSUE_URL_MAX,
   KEEP_CONVERSATIONS,
@@ -50,6 +49,7 @@ import {
   parseGates,
   parseJson,
   privateWords,
+  readSettings,
   recentText,
   resolve,
   LOCK_POLL_MS,
@@ -71,6 +71,7 @@ import {
   type Conversation,
   type Exchange,
   type RecentMode,
+  type Settings,
 } from './lib'
 
 type Engine = EngineInterface
@@ -88,6 +89,8 @@ const isDismissed = atom({ plugin: 'persialgo', key: 'isDismissed' } as const, f
 // The start band: how many other conversations it offers, 0 when hidden; and the choice made.
 const startBand = atom({ plugin: 'persialgo', key: 'startBand' } as const, 0)
 const recentPick = atom({ plugin: 'persialgo', key: 'recentPick' } as const, null)
+// What the project loads when nothing is picked (persi/settings.json, recentAtStart).
+const recentDefault = atom({ plugin: 'persialgo', key: 'recentDefault' } as const, 'auto')
 
 async function guard(work: () => Promise<unknown>): Promise<void> {
   try {
@@ -235,7 +238,8 @@ async function startCounter($: Engine, persi: string, restart: boolean): Promise
 
 async function loadText($: Engine, persi: string): Promise<string> {
   const engine = normalize($.plugin.root)
-  const mode: RecentMode = (await read($, recentPick)) ?? 'auto'
+  const settings = await readProjectSettings($, persi)
+  const mode: RecentMode = (await read($, recentPick)) ?? settings.recentAtStart
   return contextText({
     engine,
     persi,
@@ -247,9 +251,14 @@ async function loadText($: Engine, persi: string): Promise<string> {
       current: await convKey($),
       continues,
       mode,
-      budget: BUDGET.thread,
+      budget: settings.limits.recent,
     }),
+    limits: settings.limits,
   })
+}
+
+async function readProjectSettings($: Engine, persi: string): Promise<Settings> {
+  return readSettings(await readText($, join(persi, 'settings.json')))
 }
 
 // This conversation's log for the day, with room left: YYYY-MM-DD-<id8>.md, then -2, -3 ...
@@ -462,7 +471,9 @@ async function isStateFile($: Engine, persi: string, path: unknown): Promise<boo
 async function showStartBand($: Engine, persi: string): Promise<void> {
   const id = await convKey($)
   const others = (await readConversations($, persi)).filter(c => c.id !== id).length
+  const { recentAtStart } = await readProjectSettings($, persi)
   await update($, recentPick, () => null)
+  await update($, recentDefault, () => recentAtStart)
   await update($, startBand, () => others)
 }
 
@@ -674,14 +685,14 @@ export const register: Register = on => {
       // Before the first message: what to load of the other conversations. Ignored, the default stands.
       const n = await read($, startBand)
       if (!n || e.props.hasSurvey) return next(e)
-      const chosen: RecentMode = (await read($, recentPick)) ?? 'auto'
+      const chosen: RecentMode = (await read($, recentPick)) ?? (await read($, recentDefault))
       const { Box, Button, Text } = $.ui.resolve(e)
       const label = (m: RecentMode, text: string) => (chosen === m ? `✓ ${text}` : text)
       const choose = (m: RecentMode) => () => guard(() => update($, recentPick, () => m))
       return (
         <Box>
           <Text>{`PersiAlgo · ${n} recent conversation${n === 1 ? '' : 's'} here. Load at start: `}</Text>
-          <Button key="recent-auto" label={label('auto', 'Default')} onPress={choose('auto')} />
+          <Button key="recent-auto" label={label('auto', 'Standard')} onPress={choose('auto')} />
           <Text> </Text>
           <Button key="recent-all" label={label('all', 'All recent')} onPress={choose('all')} />
           <Text> </Text>

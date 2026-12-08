@@ -1,0 +1,9 @@
+{
+  "_about": "PersiAlgo settings for this project. limits: how many characters of each part the start of every conversation loads (500 to 30,000; higher costs more tokens in every conversation). recentAtStart: what a new conversation loads of the others: auto (the conversation it continues, and a list of the others), all (the newest exchanges of every conversation), or none.",
+  "limits": {
+    "state": 3200,
+    "map": 2200,
+    "recent": 2600
+  },
+  "recentAtStart": "auto"
+}
