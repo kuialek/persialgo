@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Magyar (hu)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+Az angol README-ből fordítva, MI segítségével. A gombok és a képernyőn megjelenő üzenetek angolul maradtak, ahogy látni fogod őket. Az angol változat az irányadó, és frissebb is lehet.
+@@ meta.check
+**Anyanyelvi ellenőrzésre vár.** Ezt a fordítást még egyetlen anyanyelvi beszélő sem ellenőrizte. Ha valami furcsán hangzik, nyiss egy issue-t vagy pull requestet.
+@@ meta.translated_for
+A PersiAlgo {version} verziójához fordítva.
+@@ meta.stale
+A legutóbbi változások miatt még angolul szereplő részek: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude felejt. A PersiAlgo ad neki egy jegyzetfüzetet.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+A hosszú beszélgetések Claude-dal lelassulnak és összekuszálódnak, egy új beszélgetés pedig nulláról indul. A PersiAlgo minden projekthez rövid jegyzetfüzetet vezet egy mappában a gépeden: min dolgozol, mit döntöttél el, mi jön ezután. Minden új beszélgetés azzal kezdődik, hogy elolvassa. Így bármilyen gyakran kezdhetsz újra, és soha többé nem kell mindent elölről elmagyaráznod.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+A PersiAlgóban minden egyetlen szabályt követ: **semmit ne veszíts el, ami számít, semmit ne tölts be, ami nem.** Minden szó, amit Claude elolvas, időbe és tokenbe kerül, és ugyanígy minden perc, amit az újbóli magyarázkodással töltesz. A PersiAlgo egyik beszélgetésből a másikba folytonosan viszi a munkádat, és összhangban tartja, ha egyszerre több is nyitva van, miközben Claude a lehető legkevesebbet olvas. ([Mit spórol meg neked](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+Azt is észreveszi, mi megy félre, és javaslatokat tesz arra, hogyan fejlesztheti önmagát. A beleegyezésed nélkül semmi sem változik.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+0.2-es verzió, még tesztelés alatt. Változásokra számíts.
+@@ 7a150285
+EN> **Where do you want to start?**
+**Hol szeretnéd kezdeni?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Csak kíváncsi vagyok: mi ez?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Ki akarom próbálni (kb. 5 perc)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [A projektjeimben használom](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Saját PersiAlgo-változatot szeretnék](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Fejlesztő vagyok](#for-developers)
+@@ ca032b58
+EN> What it does
+Mit csinál
+@@ b625409a
+EN> Without PersiAlgo
+PersiAlgo nélkül
+@@ e9026524
+EN> With PersiAlgo
+PersiAlgóval
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Egy órán át dolgozol Claude-dal valamin. A beszélgetés hosszúra nyúlik, Claude kezdi elveszíteni a fonalat, és minden válasz többe kerül, mert Claude minden alkalommal újraolvassa az egész beszélgetést. Új beszélgetést kezdesz, és Claude-nak fogalma sincs, min dolgoztál.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Miközben dolgozol, Claude egyoldalas összefoglalót vezet arról, hol tartanak a dolgok, és mellé egy döntésnaplót. Amikor egy feladat elkészül, Claude azt mondja: <b>"↻ Good reset point"</b>. Új beszélgetést kezdesz, és Claude ott folytatja, ahol abbahagytad, mert a jegyzetfüzetből indul, nem a régi beszélgetésből.
+@@ 1dd6a17c
+EN> How it works
+Hogyan működik
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Beszélgetsz Claude-dal
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude menet közben<br/>naprakészen tartja a füzetet
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Kész a feladat, vagy<br/>túl hosszú a beszélgetés?
+@@ 3a230353
+EN> not yet
+még nem
+@@ fb360f9c
+EN> yes
+igen
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>beírod: /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Egy új beszélgetés elolvassa<br/>a füzetet és az utolsó<br/>három váltásodat
+@@ 862975d4
+EN> What it saves you
+Mit spórol meg neked
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Az újbóli magyarázkodást.** Az új beszélgetés a jegyzetfüzetből indul, így nem kell újra elmesélned a projektet, és Claude sem az első válaszait tölti azzal, hogy kiderítse, hol tartanak a dolgok.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**A felfúvódott beszélgetéseket.** Claude minden válasz előtt újraolvassa az egész beszélgetést, így egy hosszú beszélgetés minden alkalommal többe kerül, és összezavarodik. A PersiAlgo szól, mikor érdemes újrakezdeni, és ilyenkor semmi fontos nem vész el.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**Amit a tömörítés kidob.** Amikor egy beszélgetés megtelik, a Claude Code tömöríti: saját összefoglalót ír az addigiakról, és a szükséges részletek elveszhetnek. A PersiAlgóval ehelyett jó pillanatban kezdesz újra, és ami átkerül, azt szándékosan írták le, olyan helyre, ahol elolvashatod és kijavíthatod. Ha a tömörítés mégis megtörténik, Claude a következő üzeneteddel újra elolvassa a jegyzetfüzetet.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**A túl sok olvasást.** Claude néhány kis fájllal kezd, és mást csak akkor nyit meg, ha a kérdésed megkívánja. A naplóban keres, ahelyett hogy végigolvasná.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Az elcsúszó beszélgetéseket.** Egy projektben nyitott több beszélgetés egy közös jegyzetfüzetet használ, felváltva frissítik, és látják egymás legfrissebb munkáját, így mind ugyanott tartanak.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+Mindkét oldalt mérlegeli: megéri pár tokent elkölteni, ha megkímél egy újabb magyarázattól, és semmi sem töltődik be „biztos, ami biztos” alapon.
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Miben más ez, mint Claude saját memóriája?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude már most is megjegyez néhány dolgot. A PersiAlgo más munkát végez, és a többiek mellett működik. Semmit sem kell kikapcsolnod.
+@@ c93a7080
+EN> Claude app memory (Chat)
+A Claude alkalmazás memóriája (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+A Claude Code saját memóriája
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Mire készült**
+@@ 1233042a
+EN> Chatting in the Claude app
+Csevegésre a Claude alkalmazásban
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, az összes projektedben
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, egyszerre egy projekt
+@@ 0edd5e67
+EN> **What it keeps**
+**Mit őriz meg**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Rólad szóló témákat: a szerepedet, a beállításaidat, a folyamatban lévő munkádat
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+A Claude-nak írt szabályaidat (CLAUDE.md), és a jegyzeteket, amelyeket Claude rólad és a projektjeidről vezet
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Hol tart most ez a projekt, a döntéseket és az okaikat, mi ment félre, és minden váltás szó szerinti naplóját
+@@ c9f456f0
+EN> **Where it's kept**
+**Hol tárolódik**
+@@ 61bb976d
+EN> In your Claude account
+A Claude-fiókodban
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+A CLAUDE.md a projektedben van. Claude saját jegyzetei a saját mappád egy rejtett mappájában vannak
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Egy `persi` mappa a projekteden belül, közvetlenül a munkád mellett
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Egy új beszélgetés ezzel indul**
+@@ 14d3e08f
+EN> What it remembers about you
+Amit rólad megjegyzett
+@@ 9f844df4
+EN> Your rules and Claude's notes
+A szabályaid és Claude jegyzetei
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+A projekt jelenlegi állapota, plusz az utolsó három váltásod
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Szól, mikor kezdj újra**
+@@ 7980a88e
+EN> ❌ No
+❌ Nem
+@@ df551d07
+EN> ✅ Yes
+✅ Igen
+@@ 47eec441
+EN> **Improves itself**
+**Fejleszti önmagát**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Változtatásokat javasol önmagán, és te mindegyiket külön jóváhagyod
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Röviden: Claude memóriája **rólad** szól. A PersiAlgo **a projektről**: hol tart ma, mit döntöttek el, és mi jön ezután.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+És miben más, mint a többi memóriaeszköz?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Sokféle módot kitaláltak már arra, hogy az MI-asszisztenseknek memóriát adjanak. A legtöbb négy fajta valamelyikébe tartozik.
+@@ 4fc3ace4
+EN> Compare the four kinds
+A négy fajta összehasonlítása
+@@ e00ac23f
+EN> Kind
+Fajta
+@@ eb01bf04
+EN> Examples
+Példák
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+A PersiAlgóhoz képest
+@@ bd9e0d28
+EN> **Rules files you write**
+**Szabályfájlok, amelyeket te írsz**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, Cursor-szabályok
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+Egy utasításokat tartalmazó szövegfájl, amelyet az asszisztens az elején elolvas
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Kiváló tartós szabályokhoz, például "always reply in British English". Nem követi, hol tart a munkád, hacsak magad át nem írod. A PersiAlgo egy sort ad hozzá a CLAUDE.md-hez, a változó részt pedig a `persi` mappában tartja
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**Jegyzetfüzet-fájlok, amelyeket frissíttetsz**
+@@ 028b8c36
+EN> Cline's Memory Bank
+A Cline Memory Bankje
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Néhány szövegfájl. Azt mondod: "update memory bank", amikor frissíteni szeretnéd őket
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+A PersiAlgo legközelebbi rokona: egyszerű fájlok, amelyeket elolvashatsz. A különbség: a PersiAlgo kérés nélkül, menet közben frissíti a jegyzetfüzetét, maga vezeti a naplót, és szól, mikor kezdj újra
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Jegyzetek, amelyeket az asszisztens magától vezet**
+@@ e270aed7
+EN> Claude Code's auto memory
+A Claude Code automatikus memóriája
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Az asszisztens dönti el, mit ment, egy rejtett mappába a projekteden kívül
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Semmi karbantartás, de szem elől rejtve. A PersiAlgo jegyzetfüzete a projektben van, ahol láthatod, szerkesztheted és magaddal viheted
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Memória-adatbázisok**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+A claude-mem bővítmény. Alkalmazásokat építő fejlesztőknek: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Adatbázisba rögzíti, ami történik, és később visszahozza a releváns részeket
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Erős és automatikus, de nem tudod csak úgy megnyitni és kijavítani egy sorát, és némelyikhez háttérben futó extra szoftver kell. A PersiAlgo csak egyszerű szövegfájl, semmi más
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+A PersiAlgót a kombináció teszi különlegessé: egy olvasható jegyzetfüzet, amelyet helyetted naprakészen tartanak, csak a lényeget tölti be, szól, mikor kezdj újra, és a jóváhagyásoddal egyre jobb lesz.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Használhatom a többiekkel együtt?** Szabályfájlok és Claude saját memóriája: igen, a PersiAlgo úgy készült, hogy mellettük működjön. Azt mondja Claude-nak, hogy a projektjegyzeteket a `persi` mappában, a rólad szóló tényeket pedig Claude saját memóriájában tartsa, így semmi sem mentődik kétszer. Egy másik memóriabővítmény is lehetséges, de akkor két rendszer tölt be jegyzeteket minden beszélgetés elején, ami több olvasást jelent Claude-nak, és talán ugyanaz a jegyzet két helyen lesz. Egyszerre egyet próbálj ki.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Biztonságos? Mennyibe kerül?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **A jegyzetfüzeted a gépeden marad.** Egyszerű szövegfájlok a projektmappádban. Nyisd meg, olvasd, szerkeszd őket.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **A PersiAlgo soha nem küld magától semmit sehova.** Csak egy olyan fejlesztési ötlet hagyhatja el a gépedet, amelyet te választasz megosztásra. Előbb látod a pontos szöveget, és a beleegyezésed nélkül semmi sem megy el.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Ingyenes és nyílt forráskódú** (AGPL licenc). Claude Code kell hozzá, amely a fizetős Claude-csomagokkal jár (Pro és afölött). Az ingyenes csomag nem tartalmazza.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Könnyű.** Minden beszélgetés elején Claude legfeljebb 10 000 karakternyi jegyzetfüzetet olvas, nagyjából három oldalt. A napló vezetése semmibe sem kerül, mert a PersiAlgo úgy írja, hogy nem kéri meg rá Claude-ot.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Könnyű visszacsinálni.** Töröld a `persi` mappát, és a projekt olyan lesz, mint régen.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Vissza az elejére
+@@ a382319a
+EN> Try it in 5 minutes
+Próbáld ki 5 perc alatt
+@@ f92a011f
+EN> What you need
+Amire szükséged van
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+A **Claude asztali alkalmazás** Macre vagy Windowsra ([letöltés](https://claude.com/download)), bejelentkezve.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+Egy **fizetős Claude-csomag** (Pro vagy magasabb). A Claude Code nem része az ingyenes csomagnak.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Az alkalmazás **Code** lapja. Ez a Claude Code: a Claude-nak az a része, amely a géped egy mappájában lévő fájlokkal dolgozik.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Csak Claude Code-ban.** A PersiAlgo egy Claude Code-bővítmény, így a Claude asztali alkalmazás Code lapján és a terminálban futó Claude Code-ban működik. Az alkalmazás Chat részében és a claude.ai-on nem működik, mert ott nem futnak Claude Code-bővítmények.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Telepítsd (egyszer)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+A Code lapon kattints az üzenetmező melletti **+** gombra, majd a **Plugins** elemre.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Válaszd az **Add marketplace** lehetőséget, és írd be: `kuialek/persialgo`. (A marketplace bővítmények listája; ez tartalmazza a PersiAlgót.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Telepítsd a **persialgo** bővítményt.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Saját magadnak telepítsd.** Nyomd meg magát az **Install** gombot, vagy válaszd a menüjéből az **Install for me** lehetőséget, hogy a PersiAlgo az összes projektedben ott legyen. A másik két lehetőség, az **Install for project (shared)** és az **Install for project (personal)**, csak egyetlen mappába teszi a PersiAlgót, és a bekapcsoló sáv máshol sosem jelenik meg.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+A másik bővítményt, az **appbuildalgo**-t egyelőre kihagyhatod ([mi ez](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Terminálban használod a Claude Code-ot?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Készíts egy gyakorlóprojektet
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+A projekt egyszerűen egy mappa. Hozz létre egy üres mappát, például `trip-planner` néven a Dokumentumok között. Aztán indíts új munkamenetet a Code lapon: kattints a projektmappa-választóra a környezetválasztó mellett, és válaszd ki a mappádat. (Ott válaszd ki, az alkalmazásban. Ha beírod egy mappa útvonalát egy terminálba, attól még nem nyílik meg.) Magát a `trip-planner` mappát válaszd, ne a Dokumentumokat: [miért fontos ez](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Kapcsold be a PersiAlgót
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Az üzenetmező fölötti sávon ez áll: **PersiAlgo isn't on in this project**. Nyomd meg a **Turn on** gombot.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Ha semmi sem történik:** írd be, hogy `/persialgo:init`, és nyomj Entert. (Ez a 0.2.0-s verzióban fordult elő, a 0.2.1-ben javítva.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude megkérdezi, hogy a **Lite** vagy az **Obsidian** kiadást szeretnéd. Mondd, hogy Lite ([mi a különbség?](#lite-or-obsidian)). Utána legfeljebb három rövid kérdést tesz fel: miről szól a projekt, mit csinálsz most, és mit nem szabad soha megtennie. Mindegyikre elég egy mondat.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Nézd, ahogy emlékszik
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Mondj Claude-nak valamit, például: *"Négy napot tervezek Lisszabonban májusban. A keret 800 €. Nem szeretem a múzeumokat."* Beszélgessetek erről egy kicsit.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Írd be, hogy `/clear`, és nyomj Entert. Ezzel új beszélgetés indul: a régi eltűnik Claude szeme elől.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Kérdezd meg: *"Hol tartottunk?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude a jegyzetfüzetből válaszol: Lisszabon, május, 800 €, múzeumok nélkül. Így dolgozik a PersiAlgo. 🎉
+@@ cda688a9
+EN> What you'll see
+Amit látni fogsz
+@@ 525f61b6
+EN> Where
+Hol
+@@ 4d1860c5
+EN> What it says
+Mi áll ott
+@@ 57e2a7ce
+EN> What it means
+Mit jelent
+@@ 6b924ce2
+EN> Above the message box
+Az üzenetmező fölött
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** két gombbal: **Turn on** és **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+A PersiAlgo telepítve van, de ebben a mappában még nincs bekapcsolva
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Az üzenetmező fölött, az első üzeneted előtt
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** a **Standard**, **All recent** és **None** lehetőségekkel
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+Más beszélgetéseid is vannak ebben a projektben. A Standard egy rövid listát tölt be róluk (és `/clear` után a törölt beszélgetés végét); az All recent a legfrissebb váltásaikat tölti be; a None semmit. Ha nem foglalkozol vele, a Standard érvényes
+@@ c17dfc6f
+EN> Below the message box
+Az üzenetmező alatt
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Be van kapcsolva. Az első szám a legutóbbi újrakezdés óta lezajlott váltásaidat számolja; a második azt mutatja, mennyire telt meg ez a beszélgetés
+@@ 05f2b971
+EN> At the end of a reply
+Egy válasz végén
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Jó pillanat egy új beszélgetés indítására
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude-nak van egy ötlete magának a PersiAlgónak a fejlesztésére. Mondj igent vagy nemet
+@@ 8106c4f9
+EN> In your project folder
+A projektmappádban
+@@ f0978acd
+EN> A new **persi** folder
+Egy új **persi** mappa
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+A jegyzetfüzet ([mi van benne](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Mindennapi használat
+@@ 9e890bfc
+EN> The rhythm
+A ritmus
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Nyisd meg a projekted mappáját** a Code lapon, és beszélgess a szokásos módon.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Amikor Claude azt mondja, ↻ Good reset point, írd be: `/clear`.** Claude akkor mondja ezt, amikor egy feladat elkészült, amikor témát váltasz, vagy amikor a beszélgetés hosszúra nyúlt (a PersiAlgo 12 váltás után, vagy amikor a beszélgetés félig megtelt, emlékezteti erre). Semmi fontos nem vész el.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Térj vissza bármikor,** holnap vagy jövő hónapban, és kérdezd meg: *"Hol tartottunk?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Projektenként egy mappát használj. Mindegyik saját jegyzetfüzetet kap.
+@@ d02a796c
+EN> Open the project's own folder
+A projekt saját mappáját nyisd meg
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+A PersiAlgo abban a mappában dolgozik, amellyel a munkamenetet megnyitották, és a jegyzetfüzetet (`persi`) közvetlenül abban tartja. Ezért mindig a projekt saját mappáját nyisd meg, például `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+ne a fölötte lévő mappát
+@@ 01c4efd8
+EN> open this one
+ezt nyisd meg
+@@ 260abb98
+EN> the notebook lives here
+itt lakik a jegyzetfüzet
+@@ dac3f2e1
+EN> not a folder inside it
+és ne egy benne lévő mappát
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Ne a fölötte lévő mappát** (`~/Documents`). A PersiAlgo egyetlen jegyzetfüzetet vezetne mindenről, ami a Dokumentumokban van, összekeverné a projektjeidet, és nem látná a `trip-planner` mappában lévő jegyzetfüzetet.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**És ne egy benne lévő mappát** (`~/Documents/trip-planner/photos`). A PersiAlgo a `photos` mappában keresi a jegyzetfüzetet, nem találja, és felajánlja, hogy ott kapcsol be, amivel egy második jegyzetfüzet indulna. Ha a **PersiAlgo isn't on in this project** üzenetet egy olyan mappában látod, ahol biztosan be van kapcsolva, valószínűleg rossz mappát nyitottál meg.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+Egy projektben egyszerre több beszélgetés is nyitva lehet. Mindegyik saját naplót és számlálót vezet, a jegyzetfüzetet pedig közösen használják: felváltva módosítják a `state.md` fájlt, és Claude értesül, ha egy másik beszélgetés módosította.
+@@ 45e5f3f7
+EN> Commands
+Parancsok
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Nem kell megjegyezned őket. A `/clear` és a `/persialgo:scout` kivételével egyszerű szavakkal is kérheted, például *"kapcsold be itt a PersiAlgót"* vagy *"küldd el ezt az ötletet a PersiAlgo projektnek"*.
+@@ 3e580198
+EN> Type this
+Ezt írd be
+@@ 729788c9
+EN> When to use it
+Mikor használd
+@@ 52712562
+EN> Who can start it
+Ki indíthatja
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+**Turn on** gomb, vagy `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Létrehozza a `persi` jegyzetfüzetet ebben a mappában, és feltesz néhány kérdést, hogy kitöltse
+@@ 6e45d337
+EN> Once per project
+Projektenként egyszer
+@@ f175f22d
+EN> You, or Claude when you ask
+Te, vagy Claude, ha megkéred
+@@ ad0caf6c
+EN> **Not in this project** button
+**Not in this project** gomb
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Végleg elrejti a bekapcsoló sávot ebben a mappában
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Olyan mappákhoz, amelyeknek nem kell jegyzetfüzet. Később ott is beírhatod a `/persialgo:init` parancsot
+@@ 905cb326
+EN> You
+Te
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Új beszélgetést indít. A jegyzetfüzet megmarad
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Amikor Claude azt mondja, ↻ Good reset point, vagy amikor valami újba kezdesz
+@@ d3b4512e
+EN> **Only you**
+**Csak te**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+A félresikerült dolgokból javaslatokat készít a PersiAlgo fejlesztésére, vagy végrehajt egy általad jóváhagyott javaslatot
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+Miután igent mondtál egy **PersiAlgo proposal** javaslatra, vagy időnként, hogy átnézd, mi ment félre
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Te, vagy Claude, ha igent mondasz
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Egy fejlesztési ötletet elküld a PersiAlgo projektnek a GitHubon, adatvédelmi ellenőrzés és a beleegyezésed után ([részletek](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Ha szeretnéd, hogy mindenki PersiAlgója is jobb legyen
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Az MI-eszközök újdonságai után kutat a weben, és megbeszéli veled, hogyan használhatná őket a PersiAlgo. Csak javasol; soha semmit nem változtat
+@@ 01f8ce19
+EN> Now and then, say once a month
+Időnként, mondjuk havonta egyszer
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Csak te**: írd be magad
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *mit kell megépíteni*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Lépésről lépésre épít meg egy funkciót, menet közbeni ellenőrzésekkel ([kiegészítő](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Nagyobb építési munkákhoz, ha telepítetted a kiegészítőt
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Mi van a persi mappában
+@@ 2c3cafa4
+EN> File
+Fájl
+@@ f8c94a3b
+EN> What it is
+Mi ez
+@@ 0c37e93b
+EN> Can you edit it?
+Szerkesztheted?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Egy oldal: miről szól a projekt, mi történik most, mi jön ezután, nyitott kérdések, kerülendő dolgok. Claude a munka haladtával frissíti
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Igen. Ha valami nem stimmel, javítsd ki, vagy szólj Claude-nak
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Útjelző táblák Claude-nak: "ha X-ről beszélünk, nézd meg Y-t". Claude csak akkor nyit meg egy fájlt, ha az útjelzője illik, így nem olvas el mindent minden alkalommal
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Igen. Vagy mondd azt: *"adj hozzá egy útjelzőt: ha a költségvetésről beszélünk, nézd meg a budget.md-t"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+A döntések és okaik naplója. Csak hozzáírni lehet
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Írj hozzá, ha szeretnél; a régi sorokat ne írd át
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+Ami félresikerült, például ha Claude félreértett valamit, vagy újra elvégzett egy munkát. A PersiAlgo tanul belőle
+@@ a74c6d6c
+EN> Add if you like
+Írj hozzá, ha szeretnél
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Az itteni beszélgetéseid legfrissebb három váltása, automatikusan írva
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Hagyd: a PersiAlgo írja
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Minden váltás szó szerinti naplója, beszélgetésenként és naponként egy fájl
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+Mennyit tölt be a PersiAlgo minden beszélgetés elején (`limits`, karakterben, 500 és 30 000 között), és mit tölt be a többi beszélgetésedből (`recentAtStart`: `auto`, `all` vagy `none`). A magasabb korlátok minden beszélgetésben több tokenbe kerülnek
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Igen. A 0.2.2 előtt indított projektekben nincs ilyen: másold át a sablonból, vagy kérd meg Claude-ot
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Nem kötelező. Ha létezik, a PersiAlgo soha nem ajánlja fel, hogy bármit megosszon ebből a projektből
+@@ 83f68034
+EN> Create or delete it
+Hozd létre vagy töröld
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Nem kötelező. Bekapcsolja az Obsidian kiadást
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite vagy Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (alapértelmezett): egyszerű szövegfájlok. Bármelyik alkalmazásban megnyílnak, és a GitHub is szépen megjeleníti őket.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: ugyanezek a fájlok, plusz az útjelzőid gondolattérképe (`persi/map.canvas`) az [Obsidian](https://obsidian.md) jegyzetalkalmazáshoz. A PersiAlgo minden válasz után újrarajzolja. Váltáshoz add hozzá vagy töröld a `persi/OBSIDIAN.md` fájlt.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Mindkét kiadás ugyanazt a jegyzetfüzetet használja, így minden fejlesztés mindkettőnek jót tesz.
+@@ 47a49c81
+EN> Private projects
+Privát projektek
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+Maga a PersiAlgo soha nem küldi sehova a jegyzetfüzetedet.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Ha a projekted gitben van, és valahová pusholod, a `state.md`, a `decisions.md` és a jegyzetfüzet többi oldala is vele megy, mert a projekt részei. A szó szerinti napló (`log/`, `thread.md`) alapértelmezés szerint a gépeden marad.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Soha nem szeretnéd, hogy egy projektből való megosztásról kérdezzenek? Amikor rákérdez, válaszold azt, hogy **Never from this project**, vagy hozd létre a `persi/PRIVATE.md` fájlt.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Kiegészítő: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Alkalmazások vagy kód építéséhez. Leírod, mit szeretnél, és négy segítő váltja egymást:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Kritikus<br/>ellenőrzi a tervet,<br/>rákérdez, ami nem világos
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Építő<br/>megépíti
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Ellenőr<br/>teszteli
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+elbukik (legfeljebb 3 kör)
+@@ 3132c207
+EN> passes
+átmegy
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Dokumentáló<br/>leírja, mi készült el
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Kockázatos lépések előtt rákérdez, egy általad kezelt lista alapján a `persi/APPROVALS.md` fájlban. Kell hozzá, hogy a PersiAlgo be legyen kapcsolva a projektben. Telepítsd az **appbuildalgo** bővítményt ugyanabból a marketplace-ből, majd írd be: `/appbuildalgo:build`, és mondd meg, mit szeretnél megépíteni.
+@@ 493dcd1a
+EN> Turning it off
+Kikapcsolás
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**Egy projektben:** töröld vagy nevezd át a `persi` mappát. A PersiAlgo egy sort is hozzáadott a `CLAUDE.md` fájlhoz, amely a jegyzetfüzetre mutat; azt is törölheted.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Mindenhol:** kattints a **+** → **Plugins** → **Manage plugins** elemekre, keresd meg a persialgo bővítményt, és távolítsd el. Az alkalmazás megkérdezi: **Remove plugin?**, mielőtt bármit eltávolítana. A **persialgo** marketplace eltávolítása egy lépésben ugyanezt teszi, mert egy marketplace eltávolításával a bővítményei is törlődnek. Terminálban: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Ha valami nem stimmel
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**A Turn on nem csinált semmit:** írd be, hogy `/persialgo:init`, és nyomj Entert. A PersiAlgo 0.2.1-es vagy újabb verzióra frissítése megjavítja a gombot.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Nincs "PersiAlgo on" sor az üzenetmező alatt:** csak olyan mappákban jelenik meg, ahol a PersiAlgo be van kapcsolva. Írd be, hogy `/clear`, és nézd meg újra Claude következő válasza után.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**A PersiAlgo nem jelenik meg a többi projektemben:** valószínűleg csak egy projekthez telepítették. Távolítsd el, majd telepítsd újra az **Install** vagy az **Install for me** lehetőséggel.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Úgy tűnik, Claude elfelejtett valamit:** kérdezd meg: *"Mi áll a persi/state.md fájlban?"* Ha Claude a fájl megnyitása nélkül válaszol, a PersiAlgo működik, és az oldal csak elavult. Mondd azt: *"frissítsd a state.md-t azzal, hol tartunk"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Még mindig elakadtál?** Kérdezd meg Claude-ot: *"Be van töltve a PersiAlgo ebben a beszélgetésben?"* Látja, hogy megérkezett-e a PersiAlgo jegyzetfüzete.
+@@ 54135155
+EN> Make it yours
+Tedd a sajátoddá
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Három lépés van, és bármelyiknél megállhatsz.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Formáld menet közben (beállítás nélkül)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Válaszolj a javaslatokra.** Minden **PersiAlgo proposal: … Approve?** valamiből fakad, ami nálad félrement. Ha igent mondasz, Claude lefuttatja a `/persialgo:improve` parancsot. A telepített PersiAlgo minden frissítéskor lecserélődik, így önmagát nem tudja megváltoztatni. Ehelyett Claude felajánlja, hogy elküldi az ötletet a projektnek (2. lépés). Ha már van saját példányod (3. lépés), egy igen közvetlenül a példányodat változtatja meg.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Adj hozzá útjelzőket** a `CONTEXT-MAP.md` fájlhoz azokhoz a fájlokhoz, amelyekhez újra meg újra visszatérsz.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Futtasd időnként a `/persialgo:scout` parancsot**, hogy megtudd, milyen újdonságok segíthetnek az MI-eszközök világából.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Oszd meg az ötleteidet
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Amikor jóváhagysz egy javaslatot, a PersiAlgo nyilvános ötletként (GitHub „issue”-ként) elküldheti a projektnek, amelyet bárki elolvashat. Így minden példány segít jobbá tenni a PersiAlgót.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude előbb rákérdez, és megmutatja a pontos szöveget, mielőtt bármi elmenne. Minden igen egy ötletre vonatkozik.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+A szöveg csak általánosságban írja le a problémát. Egy beépített ellenőrzés kiszűri a fájlútvonalakat, a projekt- és személyneveket, az e-mail-címeket, a linkeket és a kulcsokat, és ezeket eltávolítja, mielőtt téged megkérdezne.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Te magad küldöd el: Claude ad egy linket egy kitöltött GitHub-oldalra, és semmi sem megy el, amíg meg nem nyomod a **Submit** gombot. Ingyenes GitHub-fiók kell hozzá. (Ha a GitHub parancssori eszközét használod, Claude a beleegyezésed után el is küldheti helyetted.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Legyen saját példányod
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Saját példánnyal egy javaslatra mondott igen azonnal megváltoztatja a PersiAlgódat, te döntöd el, mi kerül bele, és megoszthatod a változatodat másokkal.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Miért kell példány a gépeden, nem csak a GitHubon:** amikor telepítesz egy bővítményt, az alkalmazás saját példányt tart belőle, és minden frissítéskor lecseréli, így a PersiAlgo azt a példányt nem tudja megváltoztatni. Ahhoz, hogy fejlessze önmagát, a PersiAlgónak olyan példány kell, amelyet az alkalmazás közvetlenül egy saját mappádból tölt be. A GitHubon lévő forkod az a hely, ahol ez a példány biztonsági mentésként tárolódik, és ahonnan megosztod.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**A licenc egyszerűen:** használhatod, módosíthatod és megoszthatod a PersiAlgót. Ha módosított változatot osztasz meg, ugyanazzal a licenccel (AGPL-3.0-or-later) és a forráskóddal együtt tedd. Ha módosított változatot futtatsz mások számára hálózaton keresztül, például egy online szolgáltatásban, nekik is ajánld fel a forráskódot.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Szükséged lesz** egy ingyenes GitHub-fiókra.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Készítsd el a példányodat a GitHubon.** Nyisd meg a [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) oldalt, és nyomd meg a **Fork** gombot. Most már van egy `github.com/YOUR-NAME/persialgo` tárolód.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Hagyd, hogy Claude beállítsa.** Nyisd meg a Code lapot bármelyik mappában, és mondd:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Forkoltam a PersiAlgót ide: github.com/YOUR-NAME/persialgo. Töltsd le egy persialgo nevű mappába a saját mappámban, és állíts be mindent úgy, hogy a Claude alkalmazás a telepített helyett az én példányomat töltse be. Mielőtt bármit megtennél, magyarázd el az egyes lépéseket.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude letölti a példányodat, és a bővítménymappáját a `~/.claude/skills/` alá linkeli, ahonnan az alkalmazás minden új munkamenetben betölti a személyes bővítményeket. A telepített PersiAlgót is eltávolítja: amíg az telepítve van, elsőbbséget élvez, és a te példányodat figyelmen kívül hagyja.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Ellenőrizd, hogy működik-e.** Indíts egy új beszélgetést, és kérdezd meg: *"Melyik PersiAlgo-példány van betöltve?"* Claude látja, melyik mappából töltötték be. A példányodon végzett módosítások a következő új beszélgetéstől érvényesek.
+@@ c3153c64
+EN> **From then on:**
+**Innentől:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Amikor igent mondasz egy javaslatra, Claude módosítja a példányodat, és visszavonható lépésként menti. A következő beszélgetésed már az új változatot használja.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Hogy a módosításaid a GitHubon is meglegyenek, mondd: *"pushold a PersiAlgo-módosításaimat a forkomba"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Ha módosítást szeretnél felajánlani az eredeti projektnek, mondd: *"nyiss egy pull requestet ehhez a módosításhoz"*. Ugyanazok az adatvédelmi szabályok érvényesek, mint a megosztásnál.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Az eredeti legfrissebb változásainak behúzásához mondd: *"hozd be a kuialek/persialgo legújabb módosításait, és mondd el, mi változott"*.
+@@ b9e3611c
+EN> Sharing your version with others
+A változatod megosztása másokkal
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Hozzáadják a `YOUR-NAME/persialgo` tárolót marketplace-ként, és onnan telepítik a **persialgo** bővítményt, pont úgy, mint a [Telepítsd](#1-install-it-once) részben. Terminálban ez egyetlen sor: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Ha már van PersiAlgójuk, előbb eltávolítják a **persialgo** marketplace-t, ahogy a [Kikapcsolás](#turning-it-off) részben (vagy terminálban: `/plugin marketplace remove persialgo`). A te marketplace-ed neve ugyanaz, mint az eredetié, és a Claude Code nem ad hozzá második marketplace-t egy már foglalt néven. Az eltávolítás törli a PersiAlgót, de a projektjeik megtartják a `persi` mappájukat, így a jegyzeteik megmaradnak. Ha később vissza akarnak térni az eredetihez, ugyanezt teszik a `kuialek/persialgo` tárolóval.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Minden módosításhoz új verziószám kell, különben akik a te változatodat telepítették, nem kapják meg.
+@@ f18d0d18
+EN> For developers
+Fejlesztőknek
+@@ 972ad8d8
+EN> Layout
+Felépítés
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Hogyan működik, és a sarkcsillag, amelyhez minden változtatást mérnek: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Amit Claude minden körben megkap: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Szabályok, amelyekhez az önfejlesztés sosem nyúlhat: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Futtatás klónból
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+A `--plugin-dir` egy csak egy munkamenetre szóló terminálkapcsoló. Az asztali alkalmazásban inkább linkeld a bővítménymappát a `~/.claude/skills/` alá: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Minden új munkamenetben `persialgo@skills-dir` néven töltődik be, az alkalmazásban és a terminálban egyaránt. Mindkét esetben először távolítsd el a marketplace-ből telepített példányt: az azonos nevű telepített bővítmény élvez elsőbbséget, a másik példány kimarad. Klónban a `/persialgo:improve` a jóváhagyott javaslatokból commitokat készít, CHANGELOG-bejegyzéssel és a javítási verziószám növelésével.
+@@ 39fdec11
+EN> Tests
+Tesztek
+@@ 6f6926d2
+EN> Releasing
+Kiadás
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+A `plugin.json` megad egy verziót, amelyhez a telepített példányok rögzülnek: egy változtatás csak akkor jut el a felhasználókhoz, ha a verzió nő. A külső marketplace-ek alapértelmezés szerint nem frissülnek maguktól, ezért a felhasználók maguk frissítik (az alkalmazás Plugins képernyőjén vagy a `claude plugin update persialgo@persialgo` paranccsal), majd lefuttatják a `/reload-plugins` parancsot vagy újraindítanak.
+@@ 4ee354d0
+EN> Project memory layout
+A projektmemória felépítése
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Mit csinál a <code>persi/</code> egyes fájljai, és melyeket hagyja figyelmen kívül a git
+@@ eefea826
+EN> Troubleshooting (technical)
+Hibaelhárítás (technikai)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+A v0.2 óta a PersiAlgo modként fut a Claude Code-on belül, és nincs szüksége Node.js-re, így egy "node not found" hiba nem származhat tőle.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+Terminálos munkamenetben a `/clear` utáni `/context` megmutatja, milyen kicsi az újratöltött memória, a `claude --debug` pedig naplózza a PersiAlgo minden sikertelen hookját.
+@@ 8ad8302d
+EN> Translations
+Fordítások
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+Az angol README az irányadó. Az [`i18n/`](i18n) mappában lévő fordítások szakaszról szakaszra követik, és a parancsokat, fájlneveket és linkeket pontosan úgy tartják meg, ahogy ott vannak. Lemaradhatnak: ha eltérnek, az angolnak van igaza. Hibát találtál a nyelveden? Nyiss egy issue-t vagy pull requestet.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Hol tartanak az egyes fordítások, és hogyan lehet ellenőrizni vagy frissíteni őket: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Közreműködés
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+Lásd: [CONTRIBUTING.md](CONTRIBUTING.md). A hozzájárulások ugyanazzal a licenccel érkeznek, minden pull request megnevezi, milyen súrlódást szüntet meg, az új viselkedést a sarkcsillaghoz mérik (semmit ne veszíts el, ami számít, semmit ne tölts be, ami nem), és semmi sem mehet szembe vele, az issue-k pedig a nyilvános javaslatlistát alkotják.
+@@ 3229609e
+EN> License
+Licenc
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, 3-as vagy bármely későbbi verzió). Lásd: [LICENSE](LICENSE). A 0.2.2-ig terjedő verziók GPL-3.0-or-later licenccel jelentek meg, és ezalatt is maradnak.

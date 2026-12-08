@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Kiswahili (sw)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+low-confidence
+@@ meta.note
+Imetafsiriwa kutoka README ya Kiingereza kwa msaada wa AI. Vitufe na jumbe za kwenye skrini zimeachwa kwa Kiingereza, kama utakavyoziona. Toleo la Kiingereza ndilo rejea, na huenda likawa jipya zaidi.
+@@ meta.check
+**Uhakika mdogo: inahitaji kukaguliwa na mzungumzaji asilia.** AI haikuwa na uhakika na lugha hii kama ilivyo kwa lugha nyingine, kwa hivyo tarajia makosa zaidi. Kwa jambo lolote muhimu, tegemea toleo la Kiingereza hadi mzungumzaji asilia atakapoikagua tafsiri hii.
+@@ meta.translated_for
+Imetafsiriwa kwa ajili ya PersiAlgo {version}.
+@@ meta.stale
+Sehemu ambazo bado ziko kwa Kiingereza kutokana na mabadiliko ya karibuni: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude husahau. PersiAlgo humpa daftari.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Mazungumzo marefu na Claude huwa ya polepole na yenye mkanganyiko, na mazungumzo mapya huanza sifuri. PersiAlgo huweka daftari fupi kwa kila mradi, kwenye folda katika kompyuta yako: unachokifanyia kazi, ulichoamua, na kinachofuata. Kila mazungumzo mapya huanza kwa kulisoma. Kwa hiyo unaweza kuanza upya mara nyingi upendavyo, na hutalazimika kueleza kila kitu tena.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+Kila kitu katika PersiAlgo hufuata kanuni moja: **usipoteze chochote muhimu, usipakie chochote kisicho muhimu.** Kila neno analosoma Claude hugharimu muda na tokeni, na vivyo hivyo kila dakika unayotumia kueleza mambo upya. PersiAlgo huifanya kazi yako iendelee bila kukatika kutoka mazungumzo moja hadi jingine, na kwenda sambamba pale mengi yanapokuwa wazi kwa wakati mmoja, huku Claude akisoma kidogo kadiri iwezekanavyo. ([Kinachokuokolea](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+Pia hutambua kinachoharibika na hupendekeza njia za kujiboresha. Hakuna kinachobadilika bila idhini yako.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+Toleo 0.2, bado linajaribiwa. Tarajia mabadiliko.
+@@ 7a150285
+EN> **Where do you want to start?**
+**Ungependa kuanzia wapi?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Nina hamu tu: hiki ni nini?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Nataka kukijaribu (takriban dakika 5)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [Ninakitumia kwenye miradi yangu](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Nataka toleo langu mwenyewe la PersiAlgo](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Mimi ni msanidi programu](#for-developers)
+@@ ca032b58
+EN> What it does
+Kinachofanya
+@@ b625409a
+EN> Without PersiAlgo
+Bila PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+Na PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Unafanya kazi na Claude juu ya jambo fulani kwa saa moja. Mazungumzo yanarefuka, Claude anaanza kupoteza mwelekeo, na kila jibu linagharimu zaidi kwa sababu Claude husoma upya mazungumzo yote kila mara. Unaanzisha mazungumzo mapya, na Claude hajui kabisa ulichokuwa ukifanya.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Unapofanya kazi, Claude huweka muhtasari wa ukurasa mmoja wa hali ya mambo, pamoja na shajara ya maamuzi. Kazi inapokamilika, Claude husema <b>"↻ Good reset point"</b>. Unaanzisha mazungumzo mapya, na Claude anaendelea pale ulipoishia, kwa sababu anaanzia kwenye daftari badala ya mazungumzo ya zamani.
+@@ 1dd6a17c
+EN> How it works
+Jinsi kinavyofanya kazi
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Unazungumza na Claude
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude husasisha daftari<br/>kadiri unavyoendelea
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Kazi imekamilika, au<br/>mazungumzo yamerefuka?
+@@ 3a230353
+EN> not yet
+bado
+@@ fb360f9c
+EN> yes
+ndiyo
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>unaandika /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Mazungumzo mapya husoma<br/>daftari na mabadilishano yako<br/>matatu ya mwisho
+@@ 862975d4
+EN> What it saves you
+Kinachokuokolea
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Kueleza upya.** Mazungumzo mapya huanzia kwenye daftari, kwa hiyo husimulii mradi tena, na Claude hatumii majibu yake ya kwanza kutafuta hali ya mambo ilivyo.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**Mazungumzo yaliyovimba.** Claude husoma upya mazungumzo yote kabla ya kila jibu, kwa hiyo mazungumzo marefu hugharimu zaidi kila mara na huchanganyikiwa. PersiAlgo hukuambia wakati wa kuanza upya, na hakuna kitu muhimu kinachopotea unapofanya hivyo.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**Kile ambacho ubanaji hutupa.** Mazungumzo yanapojaa, Claude Code huyabana: huandika muhtasari wake wa yaliyotangulia, na maelezo uliyoyahitaji yanaweza kupotea. Ukiwa na PersiAlgo badala yake unaanza upya wakati mzuri, na kinachohamishwa kiliandikwa kwa makusudi, mahali unapoweza kukisoma na kukirekebisha. Ubanaji ukitokea hata hivyo, Claude husoma daftari tena pamoja na ujumbe wako unaofuata.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**Kusoma kupita kiasi.** Claude huanza na faili chache ndogo na hufungua kitu kingine tu pale swali lako linapokihitaji. Hutafuta ndani ya shajara badala ya kuisoma yote.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Mazungumzo yasiyolingana.** Mazungumzo kadhaa yaliyo wazi kwenye mradi mmoja hushiriki daftari moja, hupokezana kulisasisha na huona kazi mpya ya kila mmoja, kwa hiyo yote huwa na habari sawa.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+Hupima pande zote mbili: tokeni chache zinastahili kutumika zikikuokoa na kueleza jambo upya, na hakuna kinachopakiwa "endapo tu".
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Hii inatofautianaje na kumbukumbu ya Claude mwenyewe?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude tayari hukumbuka baadhi ya mambo. PersiAlgo hufanya kazi tofauti, na hufanya kazi pamoja na hizo nyingine. Huhitaji kuzima chochote.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Kumbukumbu ya programu ya Claude (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Kumbukumbu ya Claude Code yenyewe
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Imeundwa kwa ajili ya**
+@@ 1233042a
+EN> Chatting in the Claude app
+Kuzungumza kwenye programu ya Claude
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, katika miradi yako yote
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, mradi mmoja kwa wakati
+@@ 0edd5e67
+EN> **What it keeps**
+**Inachohifadhi**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Mada kukuhusu: nafasi yako, mapendeleo yako, kazi yako inayoendelea
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+Kanuni unazomwandikia Claude (CLAUDE.md), na maelezo ambayo Claude huweka kukuhusu wewe na miradi yako
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Mahali mradi huu ulipo sasa hivi, maamuzi na sababu zake, kilichoharibika, na shajara ya neno kwa neno ya kila mabadilishano
+@@ c9f456f0
+EN> **Where it's kept**
+**Inapohifadhiwa**
+@@ 61bb976d
+EN> In your Claude account
+Kwenye akaunti yako ya Claude
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md iko kwenye mradi wako. Maelezo ya Claude mwenyewe yako kwenye folda iliyofichwa ndani ya folda yako ya nyumbani
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Folda ya `persi` ndani ya mradi wako, kando ya kazi yako
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Mazungumzo mapya huanza na**
+@@ 14d3e08f
+EN> What it remembers about you
+Inachokumbuka kukuhusu
+@@ 9f844df4
+EN> Your rules and Claude's notes
+Kanuni zako na maelezo ya Claude
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+Hali ya sasa ya mradi, pamoja na mabadilishano yako matatu ya mwisho
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Hukuambia wakati wa kuanza upya**
+@@ 7980a88e
+EN> ❌ No
+❌ Hapana
+@@ df551d07
+EN> ✅ Yes
+✅ Ndiyo
+@@ 47eec441
+EN> **Improves itself**
+**Hujiboresha**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Hupendekeza mabadiliko kwake yenyewe, nawe unaidhinisha kila moja
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Kwa ufupi: kumbukumbu ya Claude ni kuhusu **wewe**. PersiAlgo ni kuhusu **mradi**: ulipo leo, kilichoamuliwa na kinachofuata.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+Na inatofautianaje na zana nyingine za kumbukumbu?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Watu wamebuni njia nyingi za kuwapa wasaidizi wa AI kumbukumbu. Nyingi ziko katika mojawapo ya aina nne.
+@@ 4fc3ace4
+EN> Compare the four kinds
+Linganisha aina nne
+@@ e00ac23f
+EN> Kind
+Aina
+@@ eb01bf04
+EN> Examples
+Mifano
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+Ikilinganishwa na PersiAlgo
+@@ bd9e0d28
+EN> **Rules files you write**
+**Faili za kanuni unazoandika**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, kanuni za Cursor
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+Faili la maandishi lenye maagizo ambalo msaidizi husoma mwanzoni
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Nzuri sana kwa kanuni za kudumu kama "always reply in British English". Haifuatilii kazi yako imefika wapi, isipokuwa uiandike upya mwenyewe. PersiAlgo huongeza mstari mmoja kwenye CLAUDE.md na huweka sehemu inayobadilika ndani ya `persi`
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**Faili za daftari unazoiomba isasishe**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Memory Bank ya Cline
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Faili chache za maandishi. Unasema "update memory bank" unapotaka zionyeshwe upya
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+Ndugu wa karibu zaidi wa PersiAlgo: faili za kawaida unazoweza kusoma. Tofauti ni: PersiAlgo husasisha daftari lake unapoendelea bila kuombwa, huandika shajara yenyewe, na hukuambia wakati wa kuanza upya
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Maelezo ambayo msaidizi huweka mwenyewe**
+@@ e270aed7
+EN> Claude Code's auto memory
+Kumbukumbu ya kiotomatiki ya Claude Code
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Msaidizi huamua cha kuhifadhi, kwenye folda iliyofichwa nje ya mradi wako
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Hakuna utunzaji kabisa, lakini haionekani. Daftari la PersiAlgo liko ndani ya mradi, mahali unapoweza kuliona, kulihariri na kuondoka nalo
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Hifadhidata za kumbukumbu**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+Programu-jalizi ya claude-mem. Kwa wasanidi wanaojenga programu: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Hunasa kinachotokea kwenye hifadhidata na baadaye hurudisha vipande vinavyohusika
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Zenye nguvu na za kiotomatiki, lakini huwezi kuzifungua tu na kurekebisha mstari, na baadhi zinahitaji programu ya ziada inayoendeshwa chinichini. PersiAlgo ni faili za maandishi ya kawaida tu, hakuna kingine
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+Kinachoitofautisha PersiAlgo ni mchanganyiko huu: daftari unaloweza kusoma, linalosasishwa kwa ajili yako, linalopakia kinachohusika tu, linalokuambia wakati wa kuanza upya, na linaloboreka kwa idhini yako.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Naweza kuitumia pamoja na nyingine?** Faili za kanuni na kumbukumbu ya Claude mwenyewe: ndiyo, PersiAlgo imeundwa kufanya kazi kando yake. Humwambia Claude aweke maelezo ya mradi ndani ya `persi` na ukweli kukuhusu kwenye kumbukumbu ya Claude mwenyewe, kwa hiyo hakuna kinachohifadhiwa mara mbili. Programu-jalizi nyingine ya kumbukumbu inawezekana, lakini hapo mifumo miwili hupakia maelezo mwanzoni mwa kila mazungumzo, yaani Claude husoma zaidi na huenda dokezo lilelile likawa mahali pawili. Jaribu moja baada ya jingine.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Je, ni salama? Inagharimu kiasi gani?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **Daftari lako hubaki kwenye kompyuta yako.** Ni faili za maandishi ya kawaida kwenye folda ya mradi wako. Zifungue, zisome, zihariri.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo haitumi chochote popote yenyewe.** Kitu pekee kinachoweza kutoka kwenye kompyuta yako ni wazo la uboreshaji unalochagua kushiriki. Unaona maandishi kamili kwanza, na hakuna kinachoondoka bila idhini yako.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Ni bure na chanzo huria** (leseni ya AGPL). Unahitaji Claude Code, inayokuja na mipango ya kulipia ya Claude (Pro na zaidi). Mpango wa bure hauijumuishi.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Ni nyepesi.** Mwanzoni mwa kila mazungumzo, Claude husoma herufi 10,000 tu za daftari kwa upeo, takriban kurasa tatu. Kuandika shajara hakugharimu chochote, kwa sababu PersiAlgo huiandika bila kumwomba Claude.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Ni rahisi kuiondoa.** Futa folda ya `persi` na mradi unarudi kama ulivyokuwa.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Rudi juu
+@@ a382319a
+EN> Try it in 5 minutes
+Ijaribu kwa dakika 5
+@@ f92a011f
+EN> What you need
+Unachohitaji
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+**Programu ya Claude ya kompyuta** kwa Mac au Windows ([pakua](https://claude.com/download)), ukiwa umeingia kwenye akaunti.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+**Mpango wa Claude wa kulipia** (Pro au zaidi). Claude Code si sehemu ya mpango wa bure.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Kichupo cha **Code** kwenye programu hiyo. Hiyo ndiyo Claude Code: sehemu ya Claude inayofanya kazi na faili zilizo kwenye folda katika kompyuta yako.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Claude Code pekee.** PersiAlgo ni programu-jalizi ya Claude Code, kwa hiyo hufanya kazi kwenye kichupo cha Code cha programu ya Claude ya kompyuta na kwenye Claude Code ndani ya terminal. Haifanyi kazi kwenye Chat ya programu wala kwenye claude.ai, ambazo haziendeshi programu-jalizi za Claude Code.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Isakinishe (mara moja)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+Kwenye kichupo cha Code, bofya **+** kando ya kisanduku cha ujumbe, kisha **Plugins**.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Chagua **Add marketplace** na uandike `kuialek/persialgo`. (Marketplace ni orodha ya programu-jalizi; hii ina PersiAlgo.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Sakinisha programu-jalizi ya **persialgo**.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Isakinishe kwa ajili yako mwenyewe.** Bonyeza **Install** yenyewe, au chagua **Install for me** kwenye menyu yake, ili PersiAlgo iwe kwenye miradi yako yote. Chaguo nyingine mbili, **Install for project (shared)** na **Install for project (personal)**, huweka PersiAlgo kwenye folda moja tu, na upau wa kuiwasha hautaonekana mahali pengine popote.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+Unaweza kuruka programu-jalizi nyingine, **appbuildalgo**, kwa sasa ([ni nini](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Unatumia Claude Code kwenye terminal?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Tengeneza mradi wa mazoezi
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+Mradi ni folda tu. Tengeneza folda tupu, kwa mfano `trip-planner` ndani ya Documents yako. Kisha anzisha kipindi kipya kwenye kichupo cha Code: bofya kidhibiti cha folda ya mradi, kando ya kichagua mazingira, na uchague folda yako. (Ichague hapo kwenye programu. Kuandika njia ya folda kwenye terminal hakuifungui.) Chagua `trip-planner` yenyewe, si Documents: [kwa nini ni muhimu](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Washa PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Upau ulio juu ya kisanduku cha ujumbe unasema **PersiAlgo isn't on in this project**. Bonyeza **Turn on**.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Kama hakuna kinachotokea:** andika `/persialgo:init` na ubonyeze Enter. (Hili lilitokea kwenye toleo 0.2.0 na limerekebishwa kwenye 0.2.1.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude atakuuliza kama unataka toleo la **Lite** au **Obsidian**. Sema Lite ([tofauti ni nini?](#lite-or-obsidian)). Kisha atauliza maswali mafupi yasiyozidi matatu: mradi ni nini, unafanya nini sasa, na chochote asichopaswa kufanya kamwe. Sentensi moja kwa kila swali inatosha.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Mtazame akikumbuka
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Mwambie Claude jambo fulani, kwa mfano: *"Ninapanga siku nne Lisbon mwezi Mei. Bajeti €800. Sipendi makumbusho."* Zungumzeni kuhusu hilo kidogo.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Andika `/clear` na ubonyeze Enter. Hii huanzisha mazungumzo mapya: yale ya zamani yanatoweka machoni mwa Claude.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Uliza: *"Tulikuwa tumefika wapi?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude anajibu kutoka kwenye daftari: Lisbon, Mei, €800, hakuna makumbusho. Hiyo ndiyo PersiAlgo ikifanya kazi. 🎉
+@@ cda688a9
+EN> What you'll see
+Utakachoona
+@@ 525f61b6
+EN> Where
+Wapi
+@@ 4d1860c5
+EN> What it says
+Kinachosema
+@@ 57e2a7ce
+EN> What it means
+Maana yake
+@@ 6b924ce2
+EN> Above the message box
+Juu ya kisanduku cha ujumbe
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** pamoja na vitufe viwili, **Turn on** na **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo imesakinishwa lakini bado haijawashwa kwenye folda hii
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Juu ya kisanduku cha ujumbe, kabla ya ujumbe wako wa kwanza
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** pamoja na **Standard**, **All recent** na **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+Una mazungumzo mengine kwenye mradi huu. Standard hupakia orodha fupi yake (na, baada ya `/clear`, mwisho wa yale uliyoyafuta); All recent hupakia mabadilishano yake mapya zaidi; None haipakii chochote. Ukiipuuza, Standard ndiyo hutumika
+@@ c17dfc6f
+EN> Below the message box
+Chini ya kisanduku cha ujumbe
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Imewashwa. Namba ya kwanza huhesabu mabadilishano yako tangu ulipoanza upya mara ya mwisho; ya pili inaonyesha mazungumzo haya yamejaa kiasi gani
+@@ 05f2b971
+EN> At the end of a reply
+Mwishoni mwa jibu
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Wakati mzuri wa kuanzisha mazungumzo mapya
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude ana wazo la kuboresha PersiAlgo yenyewe. Sema ndiyo au hapana
+@@ 8106c4f9
+EN> In your project folder
+Kwenye folda ya mradi wako
+@@ f0978acd
+EN> A new **persi** folder
+Folda mpya ya **persi**
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+Daftari ([kilicho ndani](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Matumizi ya kila siku
+@@ 9e890bfc
+EN> The rhythm
+Mdundo
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Fungua folda ya mradi wako** kwenye kichupo cha Code na uzungumze kama kawaida.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Claude akisema ↻ Good reset point, andika `/clear`.** Claude husema hivyo kazi inapokamilika, unapobadilisha mada, au mazungumzo yanaporefuka (PersiAlgo humkumbusha baada ya mabadilishano 12, au mazungumzo yanapojaa nusu). Hakuna kitu muhimu kinachopotea.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Rudi wakati wowote,** kesho au mwezi ujao, na uulize *"Tulikuwa tumefika wapi?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Weka folda moja kwa kila mradi. Kila moja hupata daftari lake.
+@@ d02a796c
+EN> Open the project's own folder
+Fungua folda ya mradi wenyewe
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo hufanya kazi kwenye folda ambayo kipindi chako kilifunguliwa nayo, na huweka daftari (`persi`) ndani yake moja kwa moja. Kwa hiyo fungua daima folda ya mradi wenyewe, kwa mfano `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+si folda iliyo juu yake
+@@ 01c4efd8
+EN> open this one
+fungua hii
+@@ 260abb98
+EN> the notebook lives here
+daftari linaishi hapa
+@@ dac3f2e1
+EN> not a folder inside it
+si folda iliyo ndani yake
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Si folda iliyo juu yake** (`~/Documents`). PersiAlgo ingeweka daftari moja kwa kila kitu kilicho ndani ya Documents, ikichanganya miradi yako, na isingeona daftari lililo ndani ya `trip-planner`.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**Si folda iliyo ndani yake** (`~/Documents/trip-planner/photos`). PersiAlgo hutafuta daftari ndani ya `photos`, hailioni, na hujitolea kuwashwa hapo, jambo ambalo lingeanzisha daftari la pili. Ukiona **PersiAlgo isn't on in this project** kwenye folda unayojua imewashwa, huenda umefungua folda isiyo sahihi.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+Unaweza kuwa na mazungumzo kadhaa yaliyo wazi kwenye mradi mmoja kwa wakati mmoja. Kila moja huweka shajara yake na hesabu yake, na hushiriki daftari: hupokezana kubadilisha `state.md`, na Claude huarifiwa mazungumzo mengine yanapolibadilisha.
+@@ 45e5f3f7
+EN> Commands
+Amri
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Huhitaji kuzikariri. Isipokuwa `/clear` na `/persialgo:scout`, unaweza pia kuomba kwa maneno ya kawaida, kama *"washa PersiAlgo hapa"* au *"tuma wazo hilo kwa mradi wa PersiAlgo"*.
+@@ 3e580198
+EN> Type this
+Andika hiki
+@@ 729788c9
+EN> When to use it
+Wakati wa kukitumia
+@@ 52712562
+EN> Who can start it
+Nani anaweza kukianzisha
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+Kitufe cha **Turn on**, au `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Huunda daftari la `persi` kwenye folda hii na huuliza maswali machache ili kulijaza
+@@ 6e45d337
+EN> Once per project
+Mara moja kwa kila mradi
+@@ f175f22d
+EN> You, or Claude when you ask
+Wewe, au Claude unapomwomba
+@@ ad0caf6c
+EN> **Not in this project** button
+Kitufe cha **Not in this project**
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Huficha upau wa kuwasha kwenye folda hii kabisa
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Kwa folda zisizohitaji daftari. Bado unaweza kuandika `/persialgo:init` hapo baadaye
+@@ 905cb326
+EN> You
+Wewe
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Huanzisha mazungumzo mapya. Daftari hubaki
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Claude anaposema ↻ Good reset point, au unapohamia jambo jipya
+@@ d3b4512e
+EN> **Only you**
+**Wewe tu**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+Hugeuza kilichoharibika kuwa mapendekezo ya kuboresha PersiAlgo, au hutekeleza pendekezo ulilolidhinisha
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+Baada ya kusema ndiyo kwa **PersiAlgo proposal**, au mara kwa mara kukagua kilichoharibika
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Wewe, au Claude unaposema ndiyo
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Hutuma wazo moja la uboreshaji kwa mradi wa PersiAlgo kwenye GitHub, baada ya ukaguzi wa faragha na idhini yako ([maelezo](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Unapotaka PersiAlgo ya kila mtu nayo iboreke
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Hutafuta mtandaoni yaliyo mapya kwenye zana za AI na hujadili jinsi PersiAlgo ingeweza kuyatumia. Hupendekeza tu; haibadilishi chochote kamwe
+@@ 01f8ce19
+EN> Now and then, say once a month
+Mara kwa mara, tuseme mara moja kwa mwezi
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Wewe tu**: iandike mwenyewe
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *cha kujenga*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Hujenga kipengele hatua kwa hatua, na ukaguzi njiani ([nyongeza](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Kazi kubwa zaidi za ujenzi, kama umesakinisha nyongeza
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Kilichomo kwenye folda ya persi
+@@ 2c3cafa4
+EN> File
+Faili
+@@ f8c94a3b
+EN> What it is
+Ni nini
+@@ 0c37e93b
+EN> Can you edit it?
+Unaweza kuihariri?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Ukurasa mmoja: mradi ni nini, kinachoendelea sasa, kinachofuata, maswali yaliyo wazi, mambo ya kuepuka. Claude huusasisha kadiri kazi inavyosonga mbele
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Ndiyo. Kama kuna kosa, lirekebishe, au mwambie Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Vibao vya mwelekeo kwa Claude: "tukizungumza kuhusu X, angalia Y". Claude hufungua faili tu kibao chake kinapolingana, kwa hiyo hasomi kila kitu kila mara
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Ndiyo. Au sema *"ongeza kibao: tukizungumza kuhusu bajeti, angalia budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+Shajara ya maamuzi na sababu zake. Huongezewa tu
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Ongeza ukipenda; usiandike upya mistari ya zamani
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+Mambo yaliyoharibika, kama Claude kuelewa vibaya au kurudia kazi. PersiAlgo hujifunza kutoka kwayo
+@@ a74c6d6c
+EN> Add if you like
+Ongeza ukipenda
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Mabadilishano matatu mapya zaidi katika mazungumzo yako hapa, huandikwa kiotomatiki
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Iache: PersiAlgo huiandika
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Shajara ya neno kwa neno ya kila mabadilishano, faili moja kwa kila mazungumzo na kila siku
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+Kiasi ambacho PersiAlgo hupakia mwanzoni mwa kila mazungumzo (`limits`, kwa herufi, 500 hadi 30,000), na inachopakia kutoka mazungumzo yako mengine (`recentAtStart`: `auto`, `all` au `none`). Mipaka ya juu zaidi hugharimu tokeni zaidi katika kila mazungumzo
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Ndiyo. Miradi iliyoanzishwa kabla ya 0.2.2 haina faili hili: linakili kutoka kwenye kiolezo, au umwombe Claude
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Hiari. Likiwepo, PersiAlgo haitajitolea kamwe kushiriki chochote kutoka kwenye mradi huu
+@@ 83f68034
+EN> Create or delete it
+Liunde au ulifute
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Hiari. Huwasha toleo la Obsidian
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite au Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (chaguo-msingi): faili za maandishi ya kawaida. Hufunguka kwenye programu yoyote, na GitHub huzionyesha vizuri.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: faili zilezile, pamoja na ramani ya mawazo ya vibao vyako (`persi/map.canvas`) kwa ajili ya programu ya kumbukumbu [Obsidian](https://obsidian.md). PersiAlgo huichora upya baada ya kila jibu. Kubadilisha, ongeza au futa `persi/OBSIDIAN.md`.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Matoleo yote mawili hutumia daftari moja, kwa hiyo kila uboreshaji husaidia yote mawili.
+@@ 47a49c81
+EN> Private projects
+Miradi binafsi
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+PersiAlgo yenyewe haitumi daftari lako popote kamwe.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Ikiwa mradi wako uko kwenye git na unausukuma (push) mahali fulani, `state.md`, `decisions.md` na kurasa nyingine za daftari huenda nao, kwa sababu ni sehemu ya mradi. Shajara ya neno kwa neno (`log/`, `thread.md`) hubaki kwenye kompyuta yako kwa chaguo-msingi.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Hutaki kamwe kuulizwa kuhusu kushiriki kutoka kwenye mradi fulani? Jibu **Never from this project** unapoulizwa, au unda `persi/PRIVATE.md`.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Nyongeza: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Kwa kujenga programu au msimbo. Unaeleza unachotaka, na wasaidizi wanne hupokezana:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Mkosoaji<br/>hukagua mpango,<br/>hukuuliza kisichoeleweka
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Mjenzi<br/>hukijenga
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Mthibitishaji<br/>hukijaribu
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+kinashindwa (hadi mizunguko 3)
+@@ 3132c207
+EN> passes
+kinapita
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Mwandishi<br/>huandika kilichofanyika
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Kabla ya hatua zenye hatari hukuuliza, akitumia orodha unayoidhibiti ndani ya `persi/APPROVALS.md`. Inahitaji PersiAlgo iwe imewashwa kwenye mradi. Sakinisha **appbuildalgo** kutoka marketplace hiyohiyo, kisha andika `/appbuildalgo:build` na useme unachotaka kijengwe.
+@@ 493dcd1a
+EN> Turning it off
+Kuizima
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**Kwenye mradi mmoja:** futa au ubadilishe jina la folda ya `persi`. PersiAlgo pia iliongeza mstari mmoja kwenye `CLAUDE.md` unaoelekeza kwenye daftari; unaweza kuufuta mstari huo pia.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Kila mahali:** bofya **+** → **Plugins** → **Manage plugins**, tafuta persialgo na uiondoe. Programu huuliza **Remove plugin?** kabla ya kuondoa chochote. Kuondoa marketplace ya **persialgo** hufanya hivyohivyo kwa hatua moja, kwa sababu kuondoa marketplace huondoa pia programu-jalizi zake. Kwenye terminal: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Kama kuna kitu kisicho sawa
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Turn on haikufanya chochote:** andika `/persialgo:init` na ubonyeze Enter. Kusasisha PersiAlgo hadi 0.2.1 au zaidi hurekebisha kitufe.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Hakuna mstari wa "PersiAlgo on" chini ya kisanduku cha ujumbe:** huonekana tu kwenye folda ambazo PersiAlgo imewashwa. Andika `/clear` na uangalie tena baada ya jibu linalofuata la Claude.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo haionekani kwenye miradi yangu mingine:** huenda ilisakinishwa kwa mradi mmoja tu. Iondoe, kisha uisakinishe tena kwa **Install** au **Install for me**.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Claude anaonekana kusahau kitu:** uliza *"persi/state.md inasema nini?"* Claude akijibu bila kufungua faili, PersiAlgo inafanya kazi na ukurasa umepitwa na wakati tu. Sema *"sasisha state.md kwa tulipofika"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Bado umekwama?** Muulize Claude *"Je, PersiAlgo imepakiwa kwenye mazungumzo haya?"* Anaweza kuona kama daftari la PersiAlgo limefika.
+@@ 54135155
+EN> Make it yours
+Ifanye iwe yako
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Kuna hatua tatu, na unaweza kusimama kwenye yoyote.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Iunde unapoendelea (bila usanidi)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Jibu mapendekezo.** Kila **PersiAlgo proposal: … Approve?** hutokana na kitu kilichoharibika kwako. Ukisema ndiyo, Claude huendesha `/persialgo:improve`. PersiAlgo iliyosakinishwa hubadilishwa kila inaposasishwa, kwa hiyo haiwezi kujibadilisha yenyewe. Badala yake, Claude hujitolea kutuma wazo kwa mradi (hatua ya 2). Ukishapata nakala yako mwenyewe (hatua ya 3), ndiyo moja hubadilisha nakala yako moja kwa moja.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Ongeza vibao** kwenye `CONTEXT-MAP.md` kwa faili unazorudia mara kwa mara.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Endesha `/persialgo:scout`** mara kwa mara usikie yaliyo mapya kwenye zana za AI yanayoweza kusaidia.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Rudisha mawazo
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Unapoidhinisha pendekezo, PersiAlgo inaweza kulituma kwa mradi kama wazo la umma ("issue" ya GitHub) ambalo mtu yeyote anaweza kusoma. Kwa njia hiyo kila nakala husaidia kuboresha PersiAlgo.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude huuliza kwanza, na hukuonyesha maandishi kamili kabla chochote hakijaondoka. Kila ndiyo inahusu wazo moja.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+Maandishi huelezea tatizo kwa maneno ya jumla tu. Ukaguzi uliojengewa ndani hunasa njia za faili, majina ya miradi na ya watu, anwani za barua pepe, viungo na funguo, na huziondoa kabla hujaulizwa.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Unaituma wewe mwenyewe: Claude hukupa kiungo cha ukurasa wa GitHub uliojazwa tayari, na hakuna kinachotumwa hadi ubonyeze **Submit**. Unahitaji akaunti ya bure ya GitHub. (Ukitumia zana ya mstari wa amri ya GitHub, Claude anaweza kukutumia baada ya ndiyo yako.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Pata nakala yako mwenyewe
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Kuwa na nakala yako mwenyewe kunamaanisha ndiyo kwa pendekezo hubadilisha PersiAlgo yako papo hapo, unaamua kinachoingia, na unaweza kushiriki toleo lako na wengine.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Kwa nini nakala kwenye kompyuta yako, si kwenye GitHub tu:** unaposakinisha programu-jalizi, programu huweka nakala yake na kuibadilisha kila inaposasishwa, kwa hiyo PersiAlgo haiwezi kubadilisha nakala hiyo. Ili kujiboresha, PersiAlgo inahitaji nakala ambayo programu huipakia moja kwa moja kutoka kwenye folda yako. Fork yako kwenye GitHub ndipo nakala hiyo huhifadhiwa na kushirikiwa.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**Leseni kwa maneno rahisi:** unaweza kutumia PersiAlgo, kuibadilisha na kuishiriki. Ukishiriki toleo lililobadilishwa, lishiriki chini ya leseni ileile (AGPL-3.0-or-later), pamoja na msimbo wake wa chanzo. Ukiendesha toleo lililobadilishwa kwa ajili ya watu wengine kupitia mtandao, kwa mfano ndani ya huduma ya mtandaoni, wape msimbo wake wa chanzo pia.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Utahitaji** akaunti ya bure ya GitHub.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Tengeneza nakala yako kwenye GitHub.** Fungua [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) na ubonyeze **Fork**. Sasa una `github.com/YOUR-NAME/persialgo`.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Mwache Claude aisanidi.** Fungua kichupo cha Code kwenye folda yoyote na useme:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Nimefanya fork ya PersiAlgo kwenye github.com/YOUR-NAME/persialgo. Ipakue kwenye folda iitwayo persialgo ndani ya folda yangu ya nyumbani, na uweke mambo ili programu ya Claude ipakie nakala yangu badala ya ile iliyosakinishwa. Eleza kila hatua kabla ya kuifanya.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude atapakua nakala yako na kuunganisha folda yake ya programu-jalizi ndani ya `~/.claude/skills/`, ambapo programu huchukua programu-jalizi binafsi katika kila kipindi kipya. Pia ataondoa PersiAlgo iliyosakinishwa: maadamu hiyo imesakinishwa, inapewa kipaumbele na nakala yako hupuuzwa.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Hakikisha imefanya kazi.** Anzisha mazungumzo mapya na uulize *"Ni nakala ipi ya PersiAlgo imepakiwa?"* Claude anaweza kuona folda ilikopakiwa kutoka. Mabadiliko kwenye nakala yako huanza kutumika kuanzia mazungumzo yako mapya yanayofuata.
+@@ c3153c64
+EN> **From then on:**
+**Kuanzia hapo:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Unaposema ndiyo kwa pendekezo, Claude hubadilisha nakala yako na kuihifadhi kama hatua unayoweza kutendua. Mazungumzo yako yanayofuata hutumia toleo jipya.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Ili kuhifadhi mabadiliko yako kwenye GitHub, sema *"sukuma mabadiliko yangu ya PersiAlgo kwenye fork yangu"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Ili kupendekeza badiliko kwa mradi asilia, sema *"fungua pull request kwa badiliko hilo"*. Kanuni zilezile za faragha za kushiriki zinatumika.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Ili kupata mapya kutoka kwa asilia, sema *"leta mabadiliko mapya kutoka kuialek/persialgo na uniambie kilichobadilika"*.
+@@ b9e3611c
+EN> Sharing your version with others
+Kushiriki toleo lako na wengine
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Wanaongeza `YOUR-NAME/persialgo` kama marketplace na kusakinisha **persialgo** kutoka humo, sawa kabisa na kwenye [Isakinishe](#1-install-it-once). Kwenye terminal, ni mstari mmoja: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Kama tayari wana PersiAlgo, kwanza wanaondoa marketplace ya **persialgo**, kama kwenye [Kuizima](#turning-it-off) (au `/plugin marketplace remove persialgo` kwenye terminal). Marketplace yako ina jina sawa na la asilia, na Claude Code haitaongeza marketplace ya pili kwa jina ambalo tayari limechukuliwa. Kuiondoa huondoa PersiAlgo, lakini miradi yao hubaki na folda zao za `persi`, kwa hiyo maelezo yao hubaki. Ili kurudi kwenye asilia baadaye, wanafanya hivyohivyo na `kuialek/persialgo`.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Kila badiliko linahitaji namba mpya ya toleo, la sivyo waliosakinisha toleo lako hawatalipata.
+@@ f18d0d18
+EN> For developers
+Kwa wasanidi programu
+@@ 972ad8d8
+EN> Layout
+Mpangilio
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Jinsi inavyofanya kazi, na nyota ya kaskazini inayotumika kupima kila badiliko: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Anachoambiwa Claude kila zamu: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Kanuni ambazo kujiboresha hakuwezi kuzigusa kamwe: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Kuendesha kutoka kwenye clone
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` ni bendera ya terminal kwa kipindi kimoja tu. Kwenye programu ya kompyuta, badala yake unganisha folda ya programu-jalizi ndani ya `~/.claude/skills/`: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Hupakiwa kama `persialgo@skills-dir` katika kila kipindi kipya, kwenye programu na terminal pia. Kwa njia yoyote, ondoa kwanza nakala ya marketplace: programu-jalizi iliyosakinishwa yenye jina lilelile hupewa kipaumbele, na nakala nyingine hurukwa. Ndani ya clone, `/persialgo:improve` hugeuza mapendekezo yaliyoidhinishwa kuwa commits zenye kipengele cha CHANGELOG na kuongezwa kwa toleo la kiraka.
+@@ 39fdec11
+EN> Tests
+Majaribio
+@@ 6f6926d2
+EN> Releasing
+Kutoa matoleo
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` huweka toleo, linalobana nakala zilizosakinishwa kwenye toleo hilo: badiliko hufika kwa watumiaji tu toleo linapopanda. Marketplace za wahusika wengine hazijisasishi zenyewe kwa chaguo-msingi, kwa hiyo watumiaji huisasisha wenyewe (kwenye skrini ya Plugins ya programu, au `claude plugin update persialgo@persialgo`), kisha huendesha `/reload-plugins` au huwasha upya.
+@@ 4ee354d0
+EN> Project memory layout
+Mpangilio wa kumbukumbu ya mradi
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Kila faili ndani ya <code>persi/</code> hufanya nini, na zipi git huzipuuza
+@@ eefea826
+EN> Troubleshooting (technical)
+Utatuzi wa matatizo (kiufundi)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+Tangu v0.2 PersiAlgo huendeshwa ndani ya Claude Code kama mod na haihitaji Node.js, kwa hiyo hitilafu ya "node not found" haiwezi kutoka kwake.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+Kwenye kipindi cha terminal, `/context` baada ya `/clear` huonyesha jinsi kumbukumbu iliyopakiwa upya ilivyo ndogo, na `claude --debug` hurekodi hook yoyote ya PersiAlgo iliyoshindwa.
+@@ 8ad8302d
+EN> Translations
+Tafsiri
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+README ya Kiingereza ndiyo rejea. Tafsiri zilizo kwenye [`i18n/`](i18n) hufuata sehemu zake moja baada ya nyingine, na huhifadhi amri, majina ya faili na viungo kama vilivyo huko. Zinaweza kuchelewa: zikitofautiana, Kiingereza ndicho sahihi. Umeona kosa katika lugha yako? Fungua issue au pull request.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Hali ya kila tafsiri, na jinsi ya kuikagua au kuisasisha: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Kuchangia
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+Tazama [CONTRIBUTING.md](CONTRIBUTING.md). Michango huingia chini ya leseni ileile, kila pull request hutaja tatizo inalorekebisha, tabia mpya hupimwa kwa nyota ya kaskazini (usipoteze chochote muhimu, usipakie chochote kisicho muhimu), na hakuna kinachoruhusiwa kwenda kinyume nayo, na issues ndizo orodha ya umma ya mapendekezo.
+@@ 3229609e
+EN> License
+Leseni
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, toleo la 3 au toleo lolote la baadaye). Tazama [LICENSE](LICENSE). Matoleo hadi 0.2.2 yalitolewa chini ya GPL-3.0-or-later, na yanabaki chini yake.

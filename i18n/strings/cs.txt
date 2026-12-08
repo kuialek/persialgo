@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Čeština (cs)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+Přeloženo z anglického README s pomocí AI. Tlačítka a hlášky na obrazovce zůstávají anglicky, tak jak je uvidíte. Rozhodující je anglická verze a může být novější.
+@@ meta.check
+**Potřebuje kontrolu rodilým mluvčím.** Tento překlad zatím nezkontroloval žádný rodilý mluvčí. Pokud něco zní špatně, otevřete issue nebo pull request.
+@@ meta.translated_for
+Přeloženo pro PersiAlgo {version}.
+@@ meta.stale
+Pasáže, které jsou kvůli nedávným změnám stále anglicky: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude zapomíná. PersiAlgo mu dává zápisník.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Dlouhé konverzace s Claude se zpomalují a zamotávají a nová konverzace začíná od nuly. PersiAlgo vede pro každý projekt krátký zápisník ve složce na vašem počítači: na čem pracujete, co jste rozhodli, co přijde dál. Každá nová konverzace začíná tím, že si ho přečte. Takže můžete začínat znovu, jak často chcete, a už nikdy nemusíte všechno vysvětlovat od začátku.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+Všechno v PersiAlgo se řídí jedním pravidlem: **neztratit nic, na čem záleží, nenačítat nic, na čem nezáleží.** Každé slovo, které Claude čte, stojí čas a tokeny, stejně jako každá minuta, kterou strávíte opakovaným vysvětlováním. PersiAlgo udržuje vaši práci souvislou z jedné konverzace do další a sladěnou, když je jich otevřeno víc najednou, zatímco Claude čte co nejméně. ([Co vám ušetří](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+Také si všímá, co se pokazilo, a navrhuje, jak se zlepšit. Bez vašeho souhlasu se nic nezmění.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+Verze 0.2, stále se testuje. Počítejte se změnami.
+@@ 7a150285
+EN> **Where do you want to start?**
+**Kde chcete začít?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Jen jsem zvědavý: co to je?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Chci to vyzkoušet (asi 5 minut)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [Používám to na svých projektech](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Chci vlastní verzi PersiAlgo](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Jsem vývojář](#for-developers)
+@@ ca032b58
+EN> What it does
+Co to dělá
+@@ b625409a
+EN> Without PersiAlgo
+Bez PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+S PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Hodinu s Claude na něčem pracujete. Konverzace se prodlužuje, Claude začíná ztrácet nit a každá odpověď stojí víc, protože Claude pokaždé znovu čte celou konverzaci. Začnete novou konverzaci a Claude netuší, co jste dělali.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Zatímco pracujete, Claude vede jednostránkové shrnutí toho, jak věci stojí, a k tomu deník rozhodnutí. Když je úkol hotový, Claude řekne <b>"↻ Good reset point"</b>. Začnete novou konverzaci a Claude naváže tam, kde jste skončili, protože začíná ze zápisníku, ne ze staré konverzace.
+@@ 1dd6a17c
+EN> How it works
+Jak to funguje
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Píšete si s Claude
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude průběžně<br/>aktualizuje zápisník
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Úkol hotový, nebo se<br/>konverzace protahuje?
+@@ 3a230353
+EN> not yet
+ještě ne
+@@ fb360f9c
+EN> yes
+ano
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>napíšete /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Nová konverzace si přečte<br/>zápisník a vaše poslední<br/>tři výměny
+@@ 862975d4
+EN> What it saves you
+Co vám ušetří
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Opakované vysvětlování.** Nová konverzace začíná ze zápisníku, takže projekt nevyprávíte znovu a Claude nestráví první odpovědi zjišťováním, jak věci stojí.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**Nafouknuté konverzace.** Claude před každou odpovědí znovu čte celou konverzaci, takže dlouhá konverzace stojí pokaždé víc a zamotává se. PersiAlgo vám řekne, kdy začít znovu, a nic důležitého se přitom neztratí.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**Co zahodí kompaktování.** Když se konverzace zaplní, Claude Code ji zkompaktuje: napíše vlastní shrnutí toho, co bylo předtím, a podrobnosti, které jste potřebovali, mohou zmizet. S PersiAlgo místo toho začnete znovu ve vhodnou chvíli a to, co se přenáší, bylo zapsáno záměrně, tam, kde to můžete číst a opravit. Pokud ke kompaktování přesto dojde, Claude si zápisník přečte znovu s vaší další zprávou.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**Čtení příliš mnoha věcí.** Claude začíná od několika malých souborů a cokoli dalšího otevře, jen když to vaše otázka potřebuje. V deníku vyhledává, místo aby ho četl celý.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Konverzace, které si nerozumí.** Několik konverzací otevřených v jednom projektu sdílí jeden zápisník, střídavě ho aktualizují a vidí nejnovější práci těch ostatních, takže jsou všechny ve stejném obraze.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+Váží obě strany: pár tokenů se vyplatí utratit, když vám ušetří opakované vysvětlování, a nic se nenačítá „pro jistotu“.
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Čím se to liší od vlastní paměti Claude?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude si některé věci už pamatuje. PersiAlgo dělá jinou práci a funguje vedle ostatních. Nic nemusíte vypínat.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Paměť aplikace Claude (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Vlastní paměť Claude Code
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Určeno pro**
+@@ 1233042a
+EN> Chatting in the Claude app
+Chatování v aplikaci Claude
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, napříč všemi vašimi projekty
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, jeden projekt najednou
+@@ 0edd5e67
+EN> **What it keeps**
+**Co si uchovává**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Témata o vás: vaši roli, vaše preference, vaši rozdělanou práci
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+Pravidla, která pro Claude píšete (CLAUDE.md), a poznámky, které si Claude vede o vás a vašich projektech
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Kde tento projekt právě teď stojí, rozhodnutí a jejich důvody, co se pokazilo, a doslovný deník každé výměny
+@@ c9f456f0
+EN> **Where it's kept**
+**Kde je uložena**
+@@ 61bb976d
+EN> In your Claude account
+Ve vašem účtu Claude
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md je ve vašem projektu. Vlastní poznámky Claude jsou ve skryté složce ve vaší domovské složce
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Složka `persi` ve vašem projektu, hned vedle vaší práce
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Nová konverzace začíná s**
+@@ 14d3e08f
+EN> What it remembers about you
+Tím, co si o vás pamatuje
+@@ 9f844df4
+EN> Your rules and Claude's notes
+Vašimi pravidly a poznámkami Claude
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+Aktuálním stavem projektu a vašimi posledními třemi výměnami
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Řekne vám, kdy začít znovu**
+@@ 7980a88e
+EN> ❌ No
+❌ Ne
+@@ df551d07
+EN> ✅ Yes
+✅ Ano
+@@ 47eec441
+EN> **Improves itself**
+**Sama se zlepšuje**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Navrhuje změny sám sebe a vy schvalujete každou zvlášť
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Zkrátka: paměť Claude je o **vás**. PersiAlgo je o **projektu**: kde dnes stojí, co se rozhodlo a co přijde dál.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+A čím se liší od jiných nástrojů pro paměť?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Lidé vymysleli mnoho způsobů, jak dát asistentům AI paměť. Většina spadá do jednoho ze čtyř druhů.
+@@ 4fc3ace4
+EN> Compare the four kinds
+Porovnat čtyři druhy
+@@ e00ac23f
+EN> Kind
+Druh
+@@ eb01bf04
+EN> Examples
+Příklady
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+V porovnání s PersiAlgo
+@@ bd9e0d28
+EN> **Rules files you write**
+**Soubory s pravidly, které píšete vy**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, pravidla Cursoru
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+Textový soubor s pokyny, který asistent čte na začátku
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Skvělé pro trvalá pravidla jako "always reply in British English". Nesleduje, kde vaše práce stojí, pokud ho sami nepřepíšete. PersiAlgo přidá do CLAUDE.md jeden řádek a měnící se část drží v `persi`
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**Soubory zápisníku, které necháváte aktualizovat**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Memory Bank v Cline
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Hrstka textových souborů. Řeknete "update memory bank", když je chcete obnovit
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+Nejbližší příbuzný PersiAlgo: obyčejné soubory, které si můžete přečíst. Rozdíl: PersiAlgo aktualizuje svůj zápisník průběžně, aniž by ho někdo žádal, sám vede deník a řekne vám, kdy začít znovu
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Poznámky, které si asistent vede sám**
+@@ e270aed7
+EN> Claude Code's auto memory
+Automatická paměť Claude Code
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Asistent rozhoduje, co si uloží, do skryté složky mimo váš projekt
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Žádná údržba, ale mimo dohled. Zápisník PersiAlgo je v projektu, kde ho vidíte, můžete upravit a vzít s sebou
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Paměťové databáze**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+Plugin claude-mem. Pro vývojáře, kteří stavějí aplikace: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Zachycuje, co se děje, do databáze a později vrací příslušné kousky
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Výkonné a automatické, ale nemůžete je prostě otevřít a opravit řádek a některé potřebují další software běžící na pozadí. PersiAlgo jsou obyčejné textové soubory a nic víc
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+PersiAlgo odlišuje ta kombinace: zápisník, který si můžete přečíst, udržovaný za vás, který načítá jen to podstatné, řekne vám, kdy začít znovu, a s vaším souhlasem se zlepšuje.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Můžu ho používat spolu s ostatními?** Soubory s pravidly a vlastní paměť Claude: ano, PersiAlgo je stavěný tak, aby fungoval vedle nich. Říká Claude, aby poznámky k projektu ukládal do `persi` a fakta o vás do vlastní paměti Claude, takže se nic neukládá dvakrát. Jiný paměťový plugin je možný, ale pak na začátku každé konverzace načítají poznámky dva systémy, což znamená víc čtení pro Claude a možná stejnou poznámku na dvou místech. Zkoušejte jeden po druhém.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Je to bezpečné? Kolik to stojí?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **Váš zápisník zůstává na vašem počítači.** Jsou to obyčejné textové soubory ve složce projektu. Otevřete je, čtěte, upravujte.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo nikdy sám nic nikam neposílá.** Jediné, co může opustit váš počítač, je nápad na vylepšení, který se rozhodnete sdílet. Nejdřív uvidíte přesný text a bez vašeho souhlasu nic neodejde.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Je zdarma a open source** (licence AGPL). Potřebujete Claude Code, který je součástí placených tarifů Claude (Pro a vyšší). Bezplatný tarif ho nezahrnuje.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Je lehký.** Na začátku každé konverzace Claude přečte nejvýš 10 000 znaků zápisníku, zhruba tři stránky. Vedení deníku nestojí nic, protože ho PersiAlgo píše, aniž by o to žádal Claude.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Snadno se vrací zpět.** Smažte složku `persi` a projekt je zase jako dřív.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Zpět nahoru
+@@ a382319a
+EN> Try it in 5 minutes
+Vyzkoušejte za 5 minut
+@@ f92a011f
+EN> What you need
+Co potřebujete
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+**Desktopovou aplikaci Claude** pro Mac nebo Windows ([stáhnout](https://claude.com/download)), přihlášenou.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+**Placený tarif Claude** (Pro nebo vyšší). Claude Code není součástí bezplatného tarifu.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Kartu **Code** v této aplikaci. To je Claude Code: část Claude, která pracuje se soubory ve složce na vašem počítači.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Jen Claude Code.** PersiAlgo je plugin pro Claude Code, takže funguje na kartě Code v desktopové aplikaci Claude a v Claude Code v terminálu. Nefunguje v Chatu aplikace ani na claude.ai, protože tam pluginy Claude Code neběží.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Nainstalujte (jednou)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+Na kartě Code klikněte na **+** vedle pole pro zprávu a pak na **Plugins**.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Zvolte **Add marketplace** a napište `kuialek/persialgo`. (Marketplace je seznam pluginů; tento obsahuje PersiAlgo.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Nainstalujte plugin **persialgo**.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Nainstalujte ho pro sebe.** Stiskněte přímo **Install**, nebo v jeho nabídce zvolte **Install for me**, aby byl PersiAlgo ve všech vašich projektech. Další dvě možnosti, **Install for project (shared)** a **Install for project (personal)**, dají PersiAlgo jen do jedné složky a lišta pro zapnutí se nikde jinde neobjeví.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+Druhý plugin, **appbuildalgo**, zatím můžete přeskočit ([co to je](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Používáte Claude Code v terminálu?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Vytvořte cvičný projekt
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+Projekt je prostě složka. Vytvořte prázdnou složku, třeba `trip-planner` ve složce Dokumenty. Pak spusťte novou relaci na kartě Code: klikněte na volbu složky projektu vedle volby prostředí a vyberte svou složku. (Vyberte ji tam, v aplikaci. Napsání cesty ke složce do terminálu ji neotevře.) Vyberte přímo `trip-planner`, ne Dokumenty: [proč na tom záleží](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Zapněte PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Lišta nad polem pro zprávu hlásí **PersiAlgo isn't on in this project**. Stiskněte **Turn on**.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Když se nic nestane:** napište `/persialgo:init` a stiskněte Enter. (Stávalo se to ve verzi 0.2.0 a ve 0.2.1 je to opravené.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude se zeptá, jestli chcete edici **Lite**, nebo **Obsidian**. Řekněte Lite ([jaký je rozdíl?](#lite-or-obsidian)). Pak položí nejvýš tři krátké otázky: o čem projekt je, co právě děláte a co nikdy nesmí dělat. Na každou stačí jedna věta.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Sledujte, jak si pamatuje
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Řekněte Claude něco, třeba: *"Plánuju čtyři dny v Lisabonu v květnu. Rozpočet 800 €. Nemám rád muzea."* Chvíli si o tom povídejte.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Napište `/clear` a stiskněte Enter. Tím začne nová konverzace: ta stará Claude zmizí z očí.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Zeptejte se: *"Kde jsme skončili?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude odpoví ze zápisníku: Lisabon, květen, 800 €, žádná muzea. Tak pracuje PersiAlgo. 🎉
+@@ cda688a9
+EN> What you'll see
+Co uvidíte
+@@ 525f61b6
+EN> Where
+Kde
+@@ 4d1860c5
+EN> What it says
+Co tam stojí
+@@ 57e2a7ce
+EN> What it means
+Co to znamená
+@@ 6b924ce2
+EN> Above the message box
+Nad polem pro zprávu
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** se dvěma tlačítky, **Turn on** a **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo je nainstalovaný, ale v této složce ještě není zapnutý
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Nad polem pro zprávu, před vaší první zprávou
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** s možnostmi **Standard**, **All recent** a **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+V tomto projektu máte další konverzace. Standard načte jejich krátký seznam (a po `/clear` konec té, kterou jste vymazali); All recent načte jejich nejnovější výměny; None nenačte nic. Když to přejdete, platí Standard
+@@ c17dfc6f
+EN> Below the message box
+Pod polem pro zprávu
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Je zapnutý. První číslo počítá vaše výměny od posledního nového začátku; druhé říká, jak plná je tato konverzace
+@@ 05f2b971
+EN> At the end of a reply
+Na konci odpovědi
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Dobrá chvíle začít novou konverzaci
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude má nápad, jak vylepšit samotný PersiAlgo. Řekněte ano, nebo ne
+@@ 8106c4f9
+EN> In your project folder
+Ve složce projektu
+@@ f0978acd
+EN> A new **persi** folder
+Nová složka **persi**
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+Zápisník ([co je uvnitř](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Každodenní používání
+@@ 9e890bfc
+EN> The rhythm
+Rytmus
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Otevřete složku svého projektu** na kartě Code a pište si jako obvykle.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Když Claude řekne ↻ Good reset point, napište `/clear`.** Claude to říká, když je úkol hotový, když změníte téma nebo když se konverzace protáhla (PersiAlgo mu to připomene po 12 výměnách nebo jakmile je konverzace z poloviny plná). Nic důležitého se neztratí.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Vraťte se kdykoli,** zítra nebo příští měsíc, a zeptejte se *"Kde jsme skončili?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Mějte jednu složku na projekt. Každá dostane vlastní zápisník.
+@@ d02a796c
+EN> Open the project's own folder
+Otevřete vlastní složku projektu
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo pracuje ve složce, se kterou byla relace otevřena, a zápisník (`persi`) drží přímo v ní. Proto vždy otevírejte vlastní složku projektu, například `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+ne složku nad ní
+@@ 01c4efd8
+EN> open this one
+otevřete tuhle
+@@ 260abb98
+EN> the notebook lives here
+tady bydlí zápisník
+@@ dac3f2e1
+EN> not a folder inside it
+ani složku uvnitř
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Ne složku nad ní** (`~/Documents`). PersiAlgo by vedl jeden zápisník pro všechno v Dokumentech, míchal by vaše projekty a zápisník uvnitř `trip-planner` by neviděl.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**Ani složku uvnitř** (`~/Documents/trip-planner/photos`). PersiAlgo hledá zápisník v `photos`, nenajde ho a nabídne zapnutí tam, čímž by vznikl druhý zápisník. Pokud vidíte **PersiAlgo isn't on in this project** ve složce, kde víte, že je zapnutý, nejspíš jste otevřeli špatnou složku.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+V jednom projektu můžete mít otevřených několik konverzací najednou. Každá si vede vlastní deník a počítadlo a zápisník sdílejí: `state.md` mění postupně a Claude se dozví, když ho změnila jiná konverzace.
+@@ 45e5f3f7
+EN> Commands
+Příkazy
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Nemusíte si je pamatovat. Kromě `/clear` a `/persialgo:scout` můžete také požádat vlastními slovy, třeba *"zapni tady PersiAlgo"* nebo *"pošli ten nápad do projektu PersiAlgo"*.
+@@ 3e580198
+EN> Type this
+Napište tohle
+@@ 729788c9
+EN> When to use it
+Kdy použít
+@@ 52712562
+EN> Who can start it
+Kdo to může spustit
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+Tlačítko **Turn on**, nebo `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Vytvoří v této složce zápisník `persi` a položí pár otázek, aby ho naplnil
+@@ 6e45d337
+EN> Once per project
+Jednou na projekt
+@@ f175f22d
+EN> You, or Claude when you ask
+Vy, nebo Claude, když ho požádáte
+@@ ad0caf6c
+EN> **Not in this project** button
+Tlačítko **Not in this project**
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Natrvalo skryje lištu pro zapnutí v této složce
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Pro složky, které zápisník nepotřebují. Později tam stejně můžete napsat `/persialgo:init`
+@@ 905cb326
+EN> You
+Vy
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Začne novou konverzaci. Zápisník zůstává
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Když Claude řekne ↻ Good reset point, nebo když přecházíte k něčemu novému
+@@ d3b4512e
+EN> **Only you**
+**Jen vy**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+Promění to, co se pokazilo, v návrhy na vylepšení PersiAlgo, nebo provede návrh, který jste schválili
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+Poté, co řeknete ano na **PersiAlgo proposal**, nebo občas, abyste prošli, co se pokazilo
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Vy, nebo Claude, když řeknete ano
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Pošle jeden nápad na vylepšení do projektu PersiAlgo na GitHubu, po kontrole soukromí a vašem souhlasu ([podrobnosti](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Když chcete, aby se zlepšil i PersiAlgo všech ostatních
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Hledá na webu novinky v nástrojích AI a probírá s vámi, jak by je PersiAlgo mohl využít. Jen navrhuje; nikdy nic nemění
+@@ 01f8ce19
+EN> Now and then, say once a month
+Občas, řekněme jednou za měsíc
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Jen vy**: napište ho sami
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *co postavit*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Staví funkci krok za krokem, s kontrolami po cestě ([doplněk](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Větší stavební práce, pokud máte doplněk nainstalovaný
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Co je ve složce persi
+@@ 2c3cafa4
+EN> File
+Soubor
+@@ f8c94a3b
+EN> What it is
+Co to je
+@@ 0c37e93b
+EN> Can you edit it?
+Smíte ho upravovat?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Jedna stránka: o čem projekt je, co se právě děje, co přijde dál, otevřené otázky, čemu se vyhnout. Claude ji aktualizuje, jak práce postupuje
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Ano. Pokud je něco špatně, opravte to, nebo to řekněte Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Rozcestníky pro Claude: "když mluvíme o X, podívej se do Y". Claude otevře soubor, jen když jeho rozcestník sedí, takže nečte pokaždé všechno
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Ano. Nebo řekněte *"přidej rozcestník: když mluvíme o rozpočtu, podívej se do budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+Deník rozhodnutí a jejich důvodů. Jen se do něj přidává
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Přidávejte, chcete-li; staré řádky nepřepisujte
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+Věci, které se pokazily, například když Claude něco špatně pochopil nebo dělal práci znovu. PersiAlgo se z toho učí
+@@ a74c6d6c
+EN> Add if you like
+Přidávejte, chcete-li
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Nejnovější tři výměny ze všech vašich konverzací tady, zapisované automaticky
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Nechte ho být: píše ho PersiAlgo
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Doslovný deník každé výměny, jeden soubor na konverzaci a den
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+Kolik PersiAlgo načte na začátku každé konverzace (`limits`, ve znacích, od 500 do 30 000) a co načte z vašich ostatních konverzací (`recentAtStart`: `auto`, `all` nebo `none`). Vyšší limity stojí v každé konverzaci víc tokenů
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Ano. Projekty založené před verzí 0.2.2 ho nemají: zkopírujte ho ze šablony, nebo požádejte Claude
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Volitelný. Pokud existuje, PersiAlgo nikdy nenabídne sdílení čehokoli z tohoto projektu
+@@ 83f68034
+EN> Create or delete it
+Vytvořte ho, nebo smažte
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Volitelný. Zapne edici Obsidian
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite, nebo Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (výchozí): obyčejné textové soubory. Otevřou se v jakékoli aplikaci a GitHub je hezky zobrazí.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: tytéž soubory a k tomu myšlenková mapa vašich rozcestníků (`persi/map.canvas`) pro poznámkovou aplikaci [Obsidian](https://obsidian.md). PersiAlgo ji po každé odpovědi překreslí. Pro přepnutí přidejte nebo smažte `persi/OBSIDIAN.md`.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Obě edice používají stejný zápisník, takže každé vylepšení pomáhá oběma.
+@@ 47a49c81
+EN> Private projects
+Soukromé projekty
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+PersiAlgo sám váš zápisník nikdy nikam neposílá.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Pokud je váš projekt v gitu a někam ho pushnete, `state.md`, `decisions.md` a další stránky zápisníku jdou s ním, protože jsou součástí projektu. Doslovný deník (`log/`, `thread.md`) ve výchozím stavu zůstává na vašem počítači.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Nechcete se nikdy dočkat otázky na sdílení z určitého projektu? Když se zeptá, odpovězte **Never from this project**, nebo vytvořte `persi/PRIVATE.md`.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Doplněk: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Pro stavbu aplikací nebo kódu. Popíšete, co chcete, a čtyři pomocníci se střídají:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Kritik<br/>zkontroluje plán,<br/>zeptá se na nejasnosti
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Stavitel<br/>to postaví
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Ověřovatel<br/>to otestuje
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+neprojde (až 3 kola)
+@@ 3132c207
+EN> passes
+projde
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Dokumentarista<br/>sepíše, co se udělalo
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Před riskantními kroky se vás zeptá podle seznamu, který řídíte v `persi/APPROVALS.md`. Potřebuje mít v projektu zapnutý PersiAlgo. Nainstalujte **appbuildalgo** ze stejného marketplace, pak napište `/appbuildalgo:build` a řekněte, co chcete postavit.
+@@ 493dcd1a
+EN> Turning it off
+Vypnutí
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**V jednom projektu:** smažte nebo přejmenujte složku `persi`. PersiAlgo také přidal do `CLAUDE.md` jeden řádek, který ukazuje na zápisník; ten můžete smazat také.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Všude:** klikněte na **+** → **Plugins** → **Manage plugins**, najděte persialgo a odeberte ho. Aplikace se před odinstalováním čehokoli zeptá **Remove plugin?**. Odebrání marketplace **persialgo** udělá totéž v jednom kroku, protože odebrání marketplace odinstaluje i jeho pluginy. V terminálu: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Když něco nesedí
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Turn on nic neudělalo:** napište `/persialgo:init` a stiskněte Enter. Aktualizace PersiAlgo na 0.2.1 nebo novější tlačítko opraví.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Pod polem pro zprávu chybí řádek "PersiAlgo on":** zobrazuje se jen ve složkách, kde je PersiAlgo zapnutý. Napište `/clear` a podívejte se znovu po další odpovědi Claude.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo se neukazuje v mých dalších projektech:** nejspíš byl nainstalován jen pro jeden projekt. Odeberte ho a nainstalujte znovu přes **Install** nebo **Install for me**.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Zdá se, že Claude něco zapomněl:** zeptejte se *"Co stojí v persi/state.md?"* Pokud Claude odpoví bez otevření souboru, PersiAlgo funguje a stránka je jen zastaralá. Řekněte *"aktualizuj state.md podle toho, kde jsme"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Pořád to nejde?** Zeptejte se Claude *"Je v této konverzaci načtený PersiAlgo?"* Vidí, jestli zápisník PersiAlgo dorazil.
+@@ 54135155
+EN> Make it yours
+Přizpůsobte si ho
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Jsou tři kroky a můžete se zastavit u kteréhokoli z nich.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Tvarujte ho za pochodu (bez nastavování)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Odpovídejte na návrhy.** Každý **PersiAlgo proposal: … Approve?** vychází z něčeho, co se vám pokazilo. Když řeknete ano, Claude spustí `/persialgo:improve`. Nainstalovaný PersiAlgo se při každé aktualizaci nahrazuje, takže sám sebe změnit nemůže. Místo toho Claude nabídne poslat nápad do projektu (krok 2). Jakmile máte vlastní kopii (krok 3), ano změní přímo vaši kopii.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Přidávejte rozcestníky** do `CONTEXT-MAP.md` pro soubory, ke kterým se pořád vracíte.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Občas spusťte `/persialgo:scout`**, abyste slyšeli, co nového v nástrojích AI by mohlo pomoct.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Sdílejte nápady zpátky
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Když schválíte návrh, PersiAlgo ho může poslat do projektu jako veřejný nápad (GitHub „issue“), který si může přečíst kdokoli. Tak každá kopie pomáhá PersiAlgo zlepšovat.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude se nejdřív zeptá a ukáže vám přesný text, než cokoli odejde. Každé ano platí pro jeden nápad.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+Text popisuje problém jen obecně. Vestavěná kontrola zachytí cesty k souborům, názvy projektů a jména lidí, e-mailové adresy, odkazy a klíče a odstraní je dřív, než se vás zeptá.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Odesíláte to sami: Claude vám dá odkaz na předvyplněnou stránku GitHubu a nic se neodešle, dokud nestisknete **Submit**. Potřebujete bezplatný účet na GitHubu. (Pokud používáte nástroj GitHubu pro příkazovou řádku, Claude to po vašem ano může odeslat za vás.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Mějte vlastní kopii
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Vlastní kopie znamená, že ano na návrh změní váš PersiAlgo hned, vy rozhodujete, co do něj přijde, a svou verzi můžete sdílet s ostatními.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Proč kopie na počítači, ne jen na GitHubu:** když nainstalujete plugin, aplikace si drží vlastní kopii a při každé aktualizaci ji nahradí, takže PersiAlgo tuto kopii změnit nemůže. Aby se mohl zlepšovat, potřebuje PersiAlgo kopii, kterou aplikace načítá přímo z vaší složky. Váš fork na GitHubu je místo, kde se tato kopie zálohuje a sdílí.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**Licence jednoduše:** PersiAlgo smíte používat, měnit a sdílet. Pokud sdílíte upravenou verzi, sdílejte ji pod stejnou licencí (AGPL-3.0-or-later) a se zdrojovým kódem. Pokud upravenou verzi provozujete pro jiné lidi přes síť, třeba v online službě, nabídněte i jim její zdrojový kód.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Budete potřebovat** bezplatný účet na GitHubu.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Vytvořte si kopii na GitHubu.** Otevřete [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) a stiskněte **Fork**. Teď máte `github.com/YOUR-NAME/persialgo`.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Nechte Claude, ať ji nastaví.** Otevřete kartu Code v libovolné složce a řekněte:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Udělal jsem fork PersiAlgo na github.com/YOUR-NAME/persialgo. Stáhni ho do složky persialgo v mé domovské složce a nastav to tak, aby aplikace Claude načítala moji kopii místo nainstalované. Každý krok mi vysvětli, než ho uděláš.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude stáhne vaši kopii a nalinkuje její složku pluginu do `~/.claude/skills/`, odkud si aplikace při každé nové relaci bere osobní pluginy. Také odinstaluje nainstalovaný PersiAlgo: dokud je nainstalovaný, má přednost a vaše kopie se ignoruje.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Ověřte, že to funguje.** Začněte novou konverzaci a zeptejte se *"Která kopie PersiAlgo je načtená?"* Claude vidí složku, ze které je načtený. Změny ve vaší kopii platí od vaší příští nové konverzace.
+@@ c3153c64
+EN> **From then on:**
+**Od té doby:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Když řeknete ano na návrh, Claude změní vaši kopii a uloží to jako krok, který můžete vrátit. Vaše další konverzace použije novou verzi.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Chcete-li změny uchovat na GitHubu, řekněte *"pushni moje změny PersiAlgo do mého forku"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Chcete-li nabídnout změnu původnímu projektu, řekněte *"otevři pull request pro tu změnu"*. Platí stejná pravidla soukromí jako při sdílení.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Chcete-li získat novinky z originálu, řekněte *"stáhni nejnovější změny z kuialek/persialgo a řekni mi, co se změnilo"*.
+@@ b9e3611c
+EN> Sharing your version with others
+Sdílení vaší verze s ostatními
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Přidají `YOUR-NAME/persialgo` jako marketplace a nainstalují z něj **persialgo**, stejně jako v [Nainstalujte](#1-install-it-once). V terminálu je to jeden řádek: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Pokud už PersiAlgo mají, nejdřív odeberou marketplace **persialgo**, jako ve [Vypnutí](#turning-it-off) (nebo `/plugin marketplace remove persialgo` v terminálu). Váš marketplace má stejný název jako originál a Claude Code nepřidá druhý marketplace pod názvem, který je už obsazený. Odebrání odinstaluje PersiAlgo, ale jejich projekty si ponechají složky `persi`, takže jejich poznámky zůstanou. Chtějí-li se později vrátit k originálu, udělají totéž s `kuialek/persialgo`.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Každá změna potřebuje nové číslo verze, jinak ji ti, kdo si nainstalovali vaši verzi, nedostanou.
+@@ f18d0d18
+EN> For developers
+Pro vývojáře
+@@ 972ad8d8
+EN> Layout
+Struktura
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Jak to funguje a polárka, podle které se posuzuje každá změna: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Co se Claude říká v každém tahu: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Pravidla, na která sebezlepšování nikdy nesmí sáhnout: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Spuštění z klonu
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` je volba terminálu jen pro jednu relaci. V desktopové aplikaci místo toho nalinkujte složku pluginu do `~/.claude/skills/`: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Načte se jako `persialgo@skills-dir` v každé nové relaci, v aplikaci i v terminálu. V obou případech nejdřív odinstalujte kopii z marketplace: nainstalovaný plugin se stejným názvem má přednost a druhá kopie se přeskočí. V klonu `/persialgo:improve` promění schválené návrhy v commity se záznamem v CHANGELOG a zvýšením opravné verze.
+@@ 39fdec11
+EN> Tests
+Testy
+@@ 6f6926d2
+EN> Releasing
+Vydávání
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` nastavuje verzi, ke které připne nainstalované kopie: změna se k uživatelům dostane, jen když se verze zvýší. Marketplace třetích stran se ve výchozím stavu samy neaktualizují, takže uživatelé aktualizují sami (na obrazovce Plugins v aplikaci nebo přes `claude plugin update persialgo@persialgo`) a pak spustí `/reload-plugins` nebo restartují.
+@@ 4ee354d0
+EN> Project memory layout
+Struktura paměti projektu
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Co dělá každý soubor v <code>persi/</code> a které git ignoruje
+@@ eefea826
+EN> Troubleshooting (technical)
+Řešení potíží (technické)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+Od verze v0.2 běží PersiAlgo uvnitř Claude Code jako mod a nepotřebuje Node.js, takže chyba "node not found" od něj pocházet nemůže.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+V terminálové relaci `/context` po `/clear` ukáže, jak malá je znovu načtená paměť, a `claude --debug` zaznamená každý hook PersiAlgo, který selhal.
+@@ 8ad8302d
+EN> Translations
+Překlady
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+Rozhodující je anglické README. Překlady v [`i18n/`](i18n) sledují jeho oddíly jeden po druhém a zachovávají příkazy, názvy souborů a odkazy přesně tak, jak jsou tam. Mohou zaostávat: když se liší, platí angličtina. Našli jste chybu ve svém jazyce? Otevřete issue nebo pull request.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Stav jednotlivých překladů a jak je zkontrolovat nebo aktualizovat: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Přispívání
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+Viz [CONTRIBUTING.md](CONTRIBUTING.md). Příspěvky se přijímají pod stejnou licencí, každý pull request uvádí, jaké tření odstraňuje, nové chování se posuzuje podle polárky (neztratit nic, na čem záleží, nenačítat nic, na čem nezáleží), nic proti ní nesmí jít a issues jsou veřejný seznam návrhů.
+@@ 3229609e
+EN> License
+Licence
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, verze 3 nebo jakákoli pozdější). Viz [LICENSE](LICENSE). Verze do 0.2.2 byly vydány pod GPL-3.0-or-later a pod ní zůstávají.

@@ -1,0 +1,872 @@
+# PersiAlgo README translation: 简体中文 (zh-CN)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+本文由英文 README 在 AI 帮助下翻译而成。按钮和屏幕上的提示保留英文,与你实际看到的一致。以英文版为准,英文版可能更新。
+@@ meta.check
+**需要母语者审校。** 本译文尚未经过母语者审校。如果有读起来不对的地方，请开一个 issue 或 pull request。
+@@ meta.translated_for
+按 PersiAlgo {version} 翻译。
+@@ meta.stale
+因近期改动仍显示为英文的段落：{count}。
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude 会忘记。PersiAlgo 给它一本笔记本。
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+和 Claude 的长对话会变得又慢又乱,而新对话又得从零开始。PersiAlgo 为每个项目记一本简短的笔记,放在你电脑上的一个文件夹里:你在做什么、你决定了什么、下一步是什么。每个新对话都会先读它。所以你想重新开始多少次都行,再也不用把一切从头解释一遍。
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+PersiAlgo 的一切都遵循一条规则:**重要的一点不丢,无关的一点不读。** Claude 读的每个字都要花时间和 token,你重新解释的每一分钟也一样。PersiAlgo 让你的工作在对话之间保持连贯,同时开着几个对话时也能保持同步,而 Claude 读得越少越好。([它帮你省下什么](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+它还会注意到哪里出了问题,并提出改进自己的建议。没有你的同意,什么都不会改变。
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+版本 0.2,仍在测试中。之后还会有改动。
+@@ 7a150285
+EN> **Where do you want to start?**
+**你想从哪里开始?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [只是好奇:这是什么?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [我想试试(大约 5 分钟)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [我在自己的项目里用它](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [我想要自己版本的 PersiAlgo](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [我是开发者](#for-developers)
+@@ ca032b58
+EN> What it does
+它能做什么
+@@ b625409a
+EN> Without PersiAlgo
+没有 PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+有了 PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+你和 Claude 一起做一件事,做了一个小时。对话越来越长,Claude 开始理不清头绪,每次回复都更贵,因为 Claude 每次都要把整个对话重读一遍。你开了个新对话,Claude 完全不知道你之前在做什么。
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+你工作的时候,Claude 会维护一页进展摘要,外加一本决策日记。一项任务完成时,Claude 会说 <b>"↻ Good reset point"</b>。你开一个新对话,Claude 就从你停下的地方接着来,因为它是从笔记本开始,而不是从旧对话开始。
+@@ 1dd6a17c
+EN> How it works
+工作原理
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 你和 Claude 聊天
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude 随着进展<br/>不断更新笔记本
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+任务完成了,或者<br/>对话太长了?
+@@ 3a230353
+EN> not yet
+还没有
+@@ fb360f9c
+EN> yes
+是
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>你输入 /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ 新对话读取<br/>笔记本和你最近的<br/>三轮对话
+@@ 862975d4
+EN> What it saves you
+它帮你省下什么
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**重新解释。** 新对话从笔记本开始,所以你不用重讲项目,Claude 也不用把头几次回复花在弄清现状上。
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**臃肿的对话。** Claude 每次回复前都要重读整个对话,所以长对话每次都更贵,也会越来越乱。PersiAlgo 会告诉你什么时候该重新开始,而重新开始时不会丢掉任何重要的东西。
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**压缩时丢掉的东西。** 对话快满时,Claude Code 会压缩它:自己写一份之前内容的摘要,你需要的细节可能就丢了。用 PersiAlgo,你会在合适的时机重新开始,带过去的内容是有意写下来的,放在你能读到、能修改的地方。如果还是发生了压缩,Claude 会在你下一条消息时重新读笔记本。
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**读得太多。** Claude 从几个小文件开始,只在你的问题需要时才打开别的东西。它会搜索日记,而不是整本读完。
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**不同步的对话。** 在同一个项目里开着的几个对话共用一本笔记本,轮流更新它,也能看到彼此的最新工作,所以大家始终步调一致。
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+它会两头权衡:如果能省掉你重新解释,花几个 token 是值得的;而"以防万一"的东西一概不读。
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+这和 Claude 自己的记忆有什么不同?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude 本来就会记住一些事。PersiAlgo 做的是另一份工作,而且能和其他记忆一起用。你不需要关掉任何东西。
+@@ c93a7080
+EN> Claude app memory (Chat)
+Claude 应用记忆(Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Claude Code 自己的记忆
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**用于**
+@@ 1233042a
+EN> Chatting in the Claude app
+在 Claude 应用里聊天
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code,跨你的所有项目
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code,一次一个项目
+@@ 0edd5e67
+EN> **What it keeps**
+**记住什么**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+关于你的话题:你的角色、你的偏好、你正在做的事
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+你为 Claude 写的规则(CLAUDE.md),以及 Claude 记下的关于你和你项目的笔记
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+这个项目此刻的进展、做了哪些决定及原因、哪里出了问题,以及每一轮对话的逐字日记
+@@ c9f456f0
+EN> **Where it's kept**
+**存放在哪里**
+@@ 61bb976d
+EN> In your Claude account
+你的 Claude 账户里
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md 在你的项目里。Claude 自己的笔记在你主文件夹中的一个隐藏文件夹里
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+项目里的一个 `persi` 文件夹,就在你的工作旁边
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**新对话开始时带着**
+@@ 14d3e08f
+EN> What it remembers about you
+它记得的关于你的事
+@@ 9f844df4
+EN> Your rules and Claude's notes
+你的规则和 Claude 的笔记
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+项目的当前状态,加上你最近的三轮对话
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**提醒你何时重新开始**
+@@ 7980a88e
+EN> ❌ No
+❌ 否
+@@ df551d07
+EN> ✅ Yes
+✅ 是
+@@ 47eec441
+EN> **Improves itself**
+**自我改进**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ 它会提出对自身的修改,由你逐条批准
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+简单说:Claude 的记忆关于**你**。PersiAlgo 关于**项目**:它今天进展到哪、决定了什么、接下来是什么。
+@@ 1171f527
+EN> And how is it different from other memory tools?
+那它和其他记忆工具又有什么不同?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+人们想出了很多办法给 AI 助手加上记忆。大多数属于以下四类之一。
+@@ 4fc3ace4
+EN> Compare the four kinds
+比较这四类
+@@ e00ac23f
+EN> Kind
+类型
+@@ eb01bf04
+EN> Examples
+例子
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+与 PersiAlgo 相比
+@@ bd9e0d28
+EN> **Rules files you write**
+**你自己写的规则文件**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md、AGENTS.md、Cursor 规则
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+一个写着指令的文本文件,助手在开始时读取
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+很适合长期规则,比如"always reply in British English"。但除非你自己改写,它不会跟踪你的工作进展。PersiAlgo 在 CLAUDE.md 里加一行,把变化的部分放在 `persi` 里
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**你让它更新的笔记文件**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Cline 的 Memory Bank
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+几个文本文件。想刷新时,你说"update memory bank"
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+PersiAlgo 最近的亲戚:你能读的普通文件。区别在于:PersiAlgo 不用你开口就会随时更新笔记本,自己记日记,还会告诉你什么时候该重新开始
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**助手自己记的笔记**
+@@ e270aed7
+EN> Claude Code's auto memory
+Claude Code 的自动记忆
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+由助手决定保存什么,放在项目之外的隐藏文件夹里
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+完全不用维护,但看不见。PersiAlgo 的笔记本就在项目里,你能看到、能编辑、能随身带走
+@@ 3ed4c7e3
+EN> **Memory databases**
+**记忆数据库**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+claude-mem 插件。面向构建应用的开发者:Mem0、Zep、Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+把发生的事记录到数据库,之后再取回相关片段
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+强大又自动,但你没法直接打开改一行,有些还需要在后台运行额外的软件。PersiAlgo 只是纯文本文件,别无其他
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+PersiAlgo 的独特之处在于这个组合:一本你能读的笔记本,有人替你保持最新,只加载相关内容,提醒你何时重新开始,并在你的批准下不断变好。
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**能和其他工具一起用吗?** 规则文件和 Claude 自己的记忆:可以,PersiAlgo 就是为和它们并存而设计的。它让 Claude 把项目笔记放在 `persi` 里,把关于你的事实放在 Claude 自己的记忆里,所以不会重复保存。也可以再加一个记忆插件,但那样每次对话开始时会有两套系统加载笔记,Claude 要读得更多,同一条笔记也可能出现在两个地方。一次试一个吧。
+@@ b22737d2
+EN> Is it safe? What does it cost?
+安全吗?要花多少钱?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **你的笔记本留在你的电脑上。** 它们是项目文件夹里的纯文本文件。打开、阅读、编辑都行。
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo 从不擅自往任何地方发送任何东西。** 唯一可能离开你电脑的,是你选择分享的改进想法。你会先看到确切的文本,没有你的同意什么都不会发出。
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **免费且开源**(AGPL 许可证)。你需要 Claude Code,它包含在 Claude 付费套餐里(Pro 及以上)。免费套餐不包含它。
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **很轻量。** 每次对话开始时,Claude 最多读 10,000 个字符的笔记,大约三页。记日记不花任何成本,因为 PersiAlgo 不需要 Claude 动手就能写好。
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **很容易撤销。** 删掉 `persi` 文件夹,项目就恢复原样。
+@@ d6fc9021
+EN> ↑ Back to top
+↑ 回到顶部
+@@ a382319a
+EN> Try it in 5 minutes
+5 分钟上手
+@@ f92a011f
+EN> What you need
+你需要
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+适用于 Mac 或 Windows 的 **Claude 桌面应用**([下载](https://claude.com/download)),并已登录。
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+一个 **Claude 付费套餐**(Pro 或更高)。Claude Code 不包含在免费套餐里。
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+该应用里的 **Code** 标签页。那就是 Claude Code:Claude 中负责处理你电脑上某个文件夹里文件的部分。
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**仅限 Claude Code。** PersiAlgo 是一个 Claude Code 插件,所以它在 Claude 桌面应用的 Code 标签页和终端里的 Claude Code 中可用。它在应用的 Chat 或 claude.ai 上不可用,那里不运行 Claude Code 插件。
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. 安装(只需一次)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+在 Code 标签页里,点击消息框旁的 **+**,然后点 **Plugins**。
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+选择 **Add marketplace**,输入 `kuialek/persialgo`。(marketplace 是一个插件列表;这个列表里有 PersiAlgo。)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+安装 **persialgo** 插件。
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**为你自己安装。** 直接按 **Install**,或者从它的菜单里选 **Install for me**,这样 PersiAlgo 会出现在你所有的项目里。另外两个选项,**Install for project (shared)** 和 **Install for project (personal)**,只会把 PersiAlgo 装在一个文件夹里,开启它的提示栏在别处都不会出现。
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+另一个插件 **appbuildalgo** 现在可以先跳过([它是什么](#add-on-appbuildalgo))。
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+在终端里用 Claude Code?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. 建一个练习项目
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+项目就是一个文件夹。新建一个空文件夹,比如在"文稿"里建 `trip-planner`。然后在 Code 标签页里开始一个新会话:点击环境选择器旁边的项目文件夹控件,选中你的文件夹。(要在应用里那里选。在终端里输入文件夹路径并不会打开它。)选 `trip-planner` 本身,不要选"文稿":[为什么这很重要](#open-the-projects-own-folder)。
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. 开启 PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+消息框上方的提示栏写着 **PersiAlgo isn't on in this project**。按 **Turn on**。
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**如果没反应:** 输入 `/persialgo:init` 并按回车。(这个问题出现在 0.2.0 版本,已在 0.2.1 修复。)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude 会问你要 **Lite** 版还是 **Obsidian** 版。选 Lite([有什么区别?](#lite-or-obsidian))。然后它最多问三个简短的问题:项目是什么、你现在在做什么、有什么事它绝不能做。每个一句话就够了。
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. 看它记住
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+告诉 Claude 一些事,比如:*"我计划五月去里斯本玩四天。预算 800 欧元。我不喜欢博物馆。"* 聊一会儿。
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+输入 `/clear` 并按回车。这会开始一个新对话:旧对话从 Claude 的视野里消失了。
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+问它:*"我们聊到哪了?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude 根据笔记本回答:里斯本、五月、800 欧元、不去博物馆。这就是 PersiAlgo 在工作。🎉
+@@ cda688a9
+EN> What you'll see
+你会看到什么
+@@ 525f61b6
+EN> Where
+位置
+@@ 4d1860c5
+EN> What it says
+显示内容
+@@ 57e2a7ce
+EN> What it means
+含义
+@@ 6b924ce2
+EN> Above the message box
+消息框上方
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project**,带两个按钮:**Turn on** 和 **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo 已安装,但在这个文件夹里还没开启
+@@ 4a41dde4
+EN> Above the message box, before your first message
+消息框上方,发第一条消息之前
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:**,带 **Standard**、**All recent** 和 **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+这个项目里还有其他对话。Standard 加载它们的简短列表(在 `/clear` 之后,还会加载你清除的那个对话的结尾);All recent 加载它们最新的几轮对话;None 什么都不加载。不理它就按 Standard 处理
+@@ c17dfc6f
+EN> Below the message box
+消息框下方
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+已开启。第一个数字是你上次重新开始以来的对话轮数;第二个表示这个对话有多满
+@@ 05f2b971
+EN> At the end of a reply
+回复的末尾
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+开始新对话的好时机
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude 有一个改进 PersiAlgo 本身的想法。回答是或否
+@@ 8106c4f9
+EN> In your project folder
+你的项目文件夹里
+@@ f0978acd
+EN> A new **persi** folder
+一个新的 **persi** 文件夹
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+就是笔记本([里面有什么](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+日常使用
+@@ 9e890bfc
+EN> The rhythm
+节奏
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+在 Code 标签页里**打开你的项目文件夹**,照常聊天。
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**当 Claude 说 ↻ Good reset point 时,输入 `/clear`。** Claude 会在任务完成、你换话题,或对话太长时这么说(PersiAlgo 会在 12 轮对话之后,或对话用掉一半时提醒它)。不会丢失任何重要的东西。
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**随时回来,** 明天或下个月都行,问一句 *"我们聊到哪了?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+一个项目一个文件夹。每个文件夹都有自己的笔记本。
+@@ d02a796c
+EN> Open the project's own folder
+打开项目自己的文件夹
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo 在你打开会话的那个文件夹里工作,并把笔记本(`persi`)放在它里面。所以一定要打开项目自己的文件夹,比如 `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+不是上一层的文件夹
+@@ 01c4efd8
+EN> open this one
+打开这个
+@@ 260abb98
+EN> the notebook lives here
+笔记本就在这里
+@@ dac3f2e1
+EN> not a folder inside it
+也不是里面的文件夹
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**不是上一层的文件夹**(`~/Documents`)。PersiAlgo 会为"文稿"里的所有东西只记一本笔记,把你的项目混在一起,而且看不到 `trip-planner` 里的那本笔记。
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**也不是里面的文件夹**(`~/Documents/trip-planner/photos`)。PersiAlgo 会在 `photos` 里找笔记本,找不到,就提议在那里开启,这会开出第二本笔记本。如果在你确定已开启的文件夹里看到 **PersiAlgo isn't on in this project**,你多半是打开错文件夹了。
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+你可以在同一个项目里同时开几个对话。每个对话都有自己的日记和计数,它们共用笔记本:轮流修改 `state.md`,而当另一个对话改了它时,Claude 会收到通知。
+@@ 45e5f3f7
+EN> Commands
+命令
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+不用背。除了 `/clear` 和 `/persialgo:scout`,你也可以直接用大白话说,比如 *"在这里开启 PersiAlgo"* 或 *"把这个想法发给 PersiAlgo 项目"*。
+@@ 3e580198
+EN> Type this
+输入这个
+@@ 729788c9
+EN> When to use it
+何时使用
+@@ 52712562
+EN> Who can start it
+谁能发起
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+**Turn on** 按钮,或 `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+在这个文件夹里建立 `persi` 笔记本,并问几个问题来填写它
+@@ 6e45d337
+EN> Once per project
+每个项目一次
+@@ f175f22d
+EN> You, or Claude when you ask
+你,或在你要求时由 Claude 发起
+@@ ad0caf6c
+EN> **Not in this project** button
+**Not in this project** 按钮
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+在这个文件夹里永久隐藏开启提示栏
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+用于不需要笔记本的文件夹。以后你仍可在那里输入 `/persialgo:init`
+@@ 905cb326
+EN> You
+你
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+开始一个新对话。笔记本保留
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+当 Claude 说 ↻ Good reset point,或你转去做别的事时
+@@ d3b4512e
+EN> **Only you**
+**只有你**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+把出过的问题变成改进 PersiAlgo 的建议,或执行你批准的某条建议
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+在你同意一条 **PersiAlgo proposal** 之后,或时不时回顾一下出过的问题
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+你,或在你同意后由 Claude 发起
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+经过隐私检查和你的同意后,把一条改进想法发送到 GitHub 上的 PersiAlgo 项目([详情](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+当你希望大家的 PersiAlgo 也变得更好时
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+在网上搜索 AI 工具的新动向,并和你讨论 PersiAlgo 可以怎么用上它们。它只提建议,从不修改任何东西
+@@ 01f8ce19
+EN> Now and then, say once a month
+时不时用一下,比如每月一次
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**只有你**:得你自己输入
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *要构建的东西*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+一步步构建一个功能,沿途做检查([附加组件](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+较大的构建任务,前提是你装了附加组件
+@@ 6b4b7d6a
+EN> What's in the persi folder
+persi 文件夹里有什么
+@@ 2c3cafa4
+EN> File
+文件
+@@ f8c94a3b
+EN> What it is
+它是什么
+@@ 0c37e93b
+EN> Can you edit it?
+你能编辑吗?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+一页纸:项目是什么、现在在发生什么、下一步是什么、悬而未决的问题、要避免的事。Claude 会随着工作推进更新它
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+能。如果有错,改掉它,或者告诉 Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+给 Claude 的路标:"聊到 X 时,看 Y"。只有路标匹配时 Claude 才会打开对应文件,所以不会每次都把所有东西读一遍
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+能。或者说 *"加一个路标:聊到预算时,看 budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+记录决定及其原因的日记。只增不改
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+想加就加;不要改写旧的行
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+出过的问题,比如 Claude 理解错了或返工。PersiAlgo 会从中学习
+@@ a74c6d6c
+EN> Add if you like
+想加就加
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+你在这里所有对话中最新的三轮对话,自动写入
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+别动它:由 PersiAlgo 写入
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+每一轮对话的逐字日记,每个对话每天一个文件
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+每次对话开始时 PersiAlgo 加载多少(`limits`,按字符计,500 到 30,000),以及从你的其他对话里加载什么(`recentAtStart`:`auto`、`all` 或 `none`)。上限越高,每次对话花的 token 越多
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+能。0.2.2 之前开始的项目没有这个文件:从模板复制一份,或者让 Claude 来做
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+可选。如果存在,PersiAlgo 永远不会提议分享这个项目里的任何东西
+@@ 83f68034
+EN> Create or delete it
+创建或删除它
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+可选。开启 Obsidian 版
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite 还是 Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite**(默认):纯文本文件。任何应用都能打开,GitHub 也能显示得很好看。
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**:同样的文件,外加一张路标思维导图(`persi/map.canvas`),供笔记应用 [Obsidian](https://obsidian.md) 使用。PersiAlgo 会在每次回复后重画它。要切换,添加或删除 `persi/OBSIDIAN.md`。
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+两个版本用的是同一本笔记本,所以每项改进对两者都有用。
+@@ 47a49c81
+EN> Private projects
+私密项目
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+PersiAlgo 本身从不把你的笔记本发到任何地方。
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+如果你的项目在 git 里,而你把它推送到了某处,`state.md`、`decisions.md` 和笔记本的其他页面也会一起过去,因为它们是项目的一部分。逐字日记(`log/`、`thread.md`)默认留在你的电脑上。
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+永远不想被问到是否分享某个项目的内容?被问时回答 **Never from this project**,或者创建 `persi/PRIVATE.md`。
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+附加组件:appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+用于构建应用或代码。你描述你想要什么,四个助手轮流上场:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 评审员<br/>检查计划,<br/>有不清楚的就问你
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 构建者<br/>把它做出来
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 验证员<br/>测试它
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+未通过(最多 3 轮)
+@@ 3132c207
+EN> passes
+通过
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 记录员<br/>写下做了什么
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+在有风险的步骤之前,它会根据你在 `persi/APPROVALS.md` 里掌控的清单来征求你的同意。它需要项目里已开启 PersiAlgo。从同一个 marketplace 安装 **appbuildalgo**,然后输入 `/appbuildalgo:build`,说出你想构建什么。
+@@ 493dcd1a
+EN> Turning it off
+关闭它
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**在单个项目里:** 删除或重命名 `persi` 文件夹。PersiAlgo 还在 `CLAUDE.md` 里加了一行指向笔记本;那一行你也可以删掉。
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**在所有地方:** 点击 **+** → **Plugins** → **Manage plugins**,找到 persialgo 并移除它。应用在卸载任何东西之前会问 **Remove plugin?**。移除 **persialgo** marketplace 可以一步做到同样的事,因为移除 marketplace 也会卸载它的插件。在终端里:`claude plugin uninstall persialgo@persialgo`。
+@@ 6f632867
+EN> If something seems off
+如果感觉哪里不对
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**按了 Turn on 没反应:** 输入 `/persialgo:init` 并按回车。把 PersiAlgo 更新到 0.2.1 或更高版本即可修好这个按钮。
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**消息框下方没有 "PersiAlgo on" 这一行:** 它只在开启了 PersiAlgo 的文件夹里显示。输入 `/clear`,等 Claude 下一次回复后再看。
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo 没出现在我的其他项目里:** 它很可能只装在了一个项目里。移除它,然后用 **Install** 或 **Install for me** 重新安装。
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Claude 好像忘了什么:** 问它 *"persi/state.md 里写了什么?"* 如果 Claude 没打开文件就回答了,说明 PersiAlgo 在工作,只是那一页过时了。说 *"用我们现在的进展更新 state.md"*。
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**还是不行:** 问 Claude *"这个对话里加载了 PersiAlgo 吗?"* 它能看到 PersiAlgo 的笔记本有没有送到。
+@@ 54135155
+EN> Make it yours
+打造你自己的版本
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+一共三步,你可以在任意一步停下。
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. 边用边塑造(无需设置)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**回应建议。** 每条 **PersiAlgo proposal: … Approve?** 都源于你遇到的某个问题。如果你同意,Claude 会运行 `/persialgo:improve`。已安装的 PersiAlgo 每次更新都会被替换,所以它没法修改自己。于是 Claude 会提议把这个想法发给项目(第 2 步)。等你有了自己的副本(第 3 步),一句同意就会直接修改你的副本。
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+为你经常回头看的文件,往 `CONTEXT-MAP.md` 里**加路标**。
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+时不时**运行 `/persialgo:scout`**,听听 AI 工具里有哪些可能有用的新东西。
+@@ 0de54142
+EN> 2. Share ideas back
+2. 把想法分享回来
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+当你批准一条建议时,PersiAlgo 可以把它作为一个公开的想法(GitHub 上的 "issue")发给项目,任何人都能看到。这样每一份副本都在帮助改进 PersiAlgo。
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude 会先问你,并在发出任何东西之前给你看确切的文本。每次同意只针对一个想法。
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+文本只用笼统的说法描述问题。内置的检查会找出文件路径、项目名和人名、电子邮件地址、链接和密钥,并在问你之前把它们去掉。
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+由你自己发送:Claude 给你一个已填好的 GitHub 页面链接,在你按下 **Submit** 之前什么都不会发出。你需要一个免费的 GitHub 账户。(如果你用 GitHub 的命令行工具,Claude 可以在你同意后替你发送。)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. 拥有你自己的副本
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+有了自己的副本,同意一条建议就会立刻修改你的 PersiAlgo,由你决定加入什么,还能把你的版本分享给别人。
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**为什么要在你电脑上有副本,而不只是在 GitHub 上:** 安装插件时,应用会保留自己的一份副本,并在每次更新时替换它,所以 PersiAlgo 改不了那份副本。要改进自己,PersiAlgo 需要一份由应用直接从你的文件夹加载的副本。你在 GitHub 上的 fork 是这份副本备份和分享的地方。
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**用大白话说许可证:** 你可以使用、修改和分享 PersiAlgo。如果你分享修改过的版本,请用同样的许可证(AGPL-3.0-or-later)并附上源代码。如果你通过网络为别人运行修改过的版本,比如放在某个在线服务里,也要向他们提供源代码。
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**你需要**一个免费的 GitHub 账户。
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**在 GitHub 上建你的副本。** 打开 [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo),按 **Fork**。现在你就有了 `github.com/YOUR-NAME/persialgo`。
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**让 Claude 来设置。** 在任意文件夹里打开 Code 标签页,然后说:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*我把 PersiAlgo fork 到了 github.com/YOUR-NAME/persialgo。把它下载到我主文件夹里一个叫 persialgo 的文件夹,并设置好,让 Claude 应用加载我的副本,而不是已安装的那个。每一步之前先给我解释。*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude 会下载你的副本,并把它的插件文件夹链接到 `~/.claude/skills/`,应用在每次新会话时都会从那里载入个人插件。它还会卸载已安装的 PersiAlgo:只要那一份还装着,它就优先,你的副本会被忽略。
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**检查是否成功。** 开一个新对话,问 *"加载的是哪一份 PersiAlgo?"* Claude 能看到它是从哪个文件夹加载的。对你副本的修改从你下一次新对话开始生效。
+@@ c3153c64
+EN> **From then on:**
+**从那以后:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+当你同意一条建议时,Claude 会修改你的副本,并把它保存为一个可以撤销的步骤。你的下一次对话就会用上新版本。
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+要把你的修改保存到 GitHub,说 *"把我的 PersiAlgo 修改推送到我的 fork"*。
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+要向原项目提交修改,说 *"为这个修改开一个 pull request"*。适用与分享相同的隐私规则。
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+要获取原项目的最新内容,说 *"把 kuialek/persialgo 的最新修改拉进来,并告诉我改了什么"*。
+@@ b9e3611c
+EN> Sharing your version with others
+把你的版本分享给别人
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+他们把 `YOUR-NAME/persialgo` 添加为 marketplace,并从中安装 **persialgo**,就像[安装](#1-install-it-once)那样。在终端里只需一行:`/plugin install persialgo --marketplace YOUR-NAME/persialgo`。
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+如果他们已经装了 PersiAlgo,要先移除 **persialgo** marketplace,就像[关闭它](#turning-it-off)里那样(或在终端里用 `/plugin marketplace remove persialgo`)。你的 marketplace 和原版同名,而 Claude Code 不会用一个已被占用的名字再添加第二个 marketplace。移除它会卸载 PersiAlgo,但他们的项目会保留各自的 `persi` 文件夹,所以笔记还在。以后想换回原版,用 `kuialek/persialgo` 做同样的操作即可。
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+每次修改都需要一个新的版本号,否则装了你版本的人收不到。
+@@ f18d0d18
+EN> For developers
+给开发者
+@@ 972ad8d8
+EN> Layout
+目录结构
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+工作原理,以及评判每个改动的北极星:[ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md)。每一轮告诉 Claude 的内容:[PROTOCOL.md](plugins/persialgo/PROTOCOL.md)。自我改进永远碰不得的规则:[SAFETY.md](plugins/persialgo/SAFETY.md)。
+@@ d0ecb2d5
+EN> Run from a clone
+从克隆运行
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` 是只对一次会话有效的终端参数。在桌面应用里,改为把插件文件夹链接到 `~/.claude/skills/`:`ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`。它会在每次新会话中以 `persialgo@skills-dir` 的身份加载,应用和终端都一样。无论哪种方式,都先卸载 marketplace 里的副本:同名的已安装插件优先,另一份会被跳过。在克隆里,`/persialgo:improve` 会把批准的建议变成提交,并附上 CHANGELOG 条目和补丁版本号的提升。
+@@ 39fdec11
+EN> Tests
+测试
+@@ 6f6926d2
+EN> Releasing
+发布
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` 设定一个版本号,把已安装的副本固定在这个版本:只有版本号上升,改动才会到达用户。第三方 marketplace 默认不自动更新,所以用户需要自己更新(在应用的 Plugins 界面,或用 `claude plugin update persialgo@persialgo`),然后运行 `/reload-plugins` 或重启。
+@@ 4ee354d0
+EN> Project memory layout
+项目记忆的结构
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+<code>persi/</code> 里每个文件的作用,以及哪些被 git 忽略
+@@ eefea826
+EN> Troubleshooting (technical)
+故障排除(技术)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+从 v0.2 起,PersiAlgo 作为 mod 运行在 Claude Code 内部,不需要 Node.js,所以 "node not found" 错误不可能来自它。
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+在终端会话里,在 `/clear` 之后运行 `/context` 可以看到重新加载的记忆有多小,而 `claude --debug` 会记录任何运行失败的 PersiAlgo hook。
+@@ 8ad8302d
+EN> Translations
+翻译
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+英文 README 是基准。[`i18n/`](i18n) 里的翻译逐节对应英文版,命令、文件名和链接与英文版完全一致。翻译可能会落后:两者不一致时,以英文版为准。发现你的语言版本有错?请开一个 issue 或 pull request。
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+各语言译文的状态，以及如何审校或更新：[i18n/README.md](i18n/README.md)。
+@@ 2d82a4b2
+EN> Contributing
+贡献
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+参见 [CONTRIBUTING.md](CONTRIBUTING.md)。贡献按同样的许可证接收,每个 pull request 都要写明它解决了哪个摩擦,新行为要用北极星(重要的一点不丢,无关的一点不读)来评判,任何东西都不能与之相悖,而 issue 就是公开的建议列表。
+@@ 3229609e
+EN> License
+许可证
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later(GNU Affero 通用公共许可证,第 3 版或任何更高版本)。参见 [LICENSE](LICENSE)。0.2.2 及之前的版本以 GPL-3.0-or-later 发布,并继续适用该许可证。

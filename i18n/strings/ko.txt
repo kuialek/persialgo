@@ -1,0 +1,872 @@
+# PersiAlgo README translation: 한국어 (ko)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+영어 README를 AI의 도움을 받아 번역했습니다. 버튼과 화면 메시지는 실제로 보이는 그대로 영어로 두었습니다. 기준은 영어판이며, 영어판이 더 최신일 수 있습니다.
+@@ meta.check
+**원어민 검토가 필요합니다.** 아직 원어민이 이 번역을 검토하지 않았습니다. 어색한 부분이 있으면 issue나 pull request를 열어 주세요.
+@@ meta.translated_for
+PersiAlgo {version} 기준 번역입니다.
+@@ meta.stale
+최근 변경으로 아직 영어로 표시되는 부분: {count}개.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude는 잊어버립니다. PersiAlgo는 Claude에게 노트를 줍니다.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Claude와의 긴 대화는 점점 느려지고 뒤죽박죽이 되며, 새 대화는 처음부터 시작합니다. PersiAlgo는 프로젝트마다 짧은 노트를 컴퓨터의 한 폴더에 적어 둡니다. 지금 무엇을 하고 있는지, 무엇을 결정했는지, 다음은 무엇인지. 모든 새 대화는 이 노트를 읽는 것으로 시작합니다. 그래서 원하는 만큼 자주 새로 시작할 수 있고, 모든 것을 다시 설명할 필요가 없습니다.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+PersiAlgo의 모든 것은 한 가지 규칙을 따릅니다. **중요한 것은 하나도 잃지 않고, 필요 없는 것은 하나도 불러오지 않는다.** Claude가 읽는 단어 하나하나가 시간과 토큰을 쓰고, 당신이 다시 설명하는 데 쓰는 1분 1분도 마찬가지입니다. PersiAlgo는 한 대화에서 다음 대화로 작업을 이어 주고, 여러 대화가 동시에 열려 있을 때도 보조를 맞추게 하며, 그동안 Claude는 최대한 적게 읽습니다. ([무엇을 아껴 주나요](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+또한 무엇이 잘못됐는지 알아차리고 스스로를 개선할 방법을 제안합니다. 당신이 허락하지 않으면 아무것도 바뀌지 않습니다.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+버전 0.2, 아직 테스트 중입니다. 변경이 있을 수 있습니다.
+@@ 7a150285
+EN> **Where do you want to start?**
+**어디서부터 시작할까요?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [그냥 궁금해요: 이게 뭔가요?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [써 보고 싶어요 (약 5분)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [제 프로젝트에서 쓰고 있어요](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [나만의 PersiAlgo를 갖고 싶어요](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [개발자예요](#for-developers)
+@@ ca032b58
+EN> What it does
+무엇을 하나요
+@@ b625409a
+EN> Without PersiAlgo
+PersiAlgo 없이
+@@ e9026524
+EN> With PersiAlgo
+PersiAlgo와 함께
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Claude와 한 시간 동안 무언가를 작업합니다. 대화가 길어지고, Claude가 흐름을 놓치기 시작하며, 답변마다 비용이 늘어납니다. Claude가 매번 대화 전체를 다시 읽기 때문입니다. 새 대화를 시작하면 Claude는 당신이 무엇을 하고 있었는지 전혀 모릅니다.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+작업하는 동안 Claude는 현재 상황을 한 페이지로 정리한 요약과 결정 일지를 함께 적어 둡니다. 작업이 끝나면 Claude는 <b>"↻ Good reset point"</b>라고 말합니다. 새 대화를 시작하면 Claude는 멈춘 곳에서 이어 갑니다. 옛 대화가 아니라 노트에서 시작하기 때문입니다.
+@@ 1dd6a17c
+EN> How it works
+작동 방식
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Claude와 대화합니다
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude가 작업하면서<br/>노트를 최신으로 유지합니다
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+작업이 끝났나요, 아니면<br/>대화가 길어졌나요?
+@@ 3a230353
+EN> not yet
+아직
+@@ fb360f9c
+EN> yes
+네
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>/clear를 입력합니다
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ 새 대화가 노트와<br/>최근 세 번의<br/>주고받기를 읽습니다
+@@ 862975d4
+EN> What it saves you
+무엇을 아껴 주나요
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**다시 설명하기.** 새 대화는 노트에서 시작하므로 프로젝트를 다시 이야기할 필요가 없고, Claude도 첫 답변들을 상황 파악에 쓰지 않습니다.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**부풀어 오른 대화.** Claude는 답변할 때마다 대화 전체를 다시 읽기 때문에, 긴 대화는 매번 비용이 늘고 뒤죽박죽이 됩니다. PersiAlgo는 언제 새로 시작할지 알려 주고, 새로 시작해도 중요한 것은 잃지 않습니다.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**압축이 버리는 것.** 대화가 가득 차면 Claude Code는 대화를 압축합니다. 앞의 내용을 스스로 요약하는데, 이때 필요했던 세부 사항이 사라질 수 있습니다. PersiAlgo를 쓰면 그 대신 좋은 때에 새로 시작하고, 이어지는 내용은 일부러 적어 둔 것이라 당신이 읽고 고칠 수 있는 곳에 있습니다. 그래도 압축이 일어나면 Claude는 다음 메시지와 함께 노트를 다시 읽습니다.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**너무 많이 읽기.** Claude는 작은 파일 몇 개로 시작하고, 질문에 필요할 때만 다른 것을 엽니다. 일지는 통째로 읽지 않고 검색합니다.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**어긋나는 대화.** 한 프로젝트에 열린 여러 대화는 노트 하나를 공유하고, 번갈아 업데이트하며, 서로의 최신 작업을 봅니다. 그래서 모두 같은 상황을 알고 있습니다.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+양쪽을 저울질합니다. 다시 설명하는 수고를 덜어 준다면 토큰 몇 개는 쓸 가치가 있고, "혹시 몰라서" 불러오는 것은 없습니다.
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Claude 자체의 메모리와는 무엇이 다른가요?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude는 이미 몇 가지를 기억합니다. PersiAlgo는 다른 일을 하며, 다른 것들과 나란히 작동합니다. 아무것도 끌 필요가 없습니다.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Claude 앱 메모리 (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Claude Code 자체 메모리
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**용도**
+@@ 1233042a
+EN> Chatting in the Claude app
+Claude 앱에서 채팅하기
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, 모든 프로젝트 공통
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, 한 번에 한 프로젝트
+@@ 0edd5e67
+EN> **What it keeps**
+**무엇을 저장하나**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+당신에 관한 주제: 역할, 선호, 진행 중인 일
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+당신이 Claude를 위해 쓰는 규칙(CLAUDE.md)과, Claude가 당신과 당신의 프로젝트에 대해 남기는 메모
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+이 프로젝트가 지금 어디까지 왔는지, 결정과 그 이유, 잘못된 점, 그리고 모든 주고받기를 그대로 기록한 일지
+@@ c9f456f0
+EN> **Where it's kept**
+**어디에 저장되나**
+@@ 61bb976d
+EN> In your Claude account
+당신의 Claude 계정
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md는 프로젝트 안에 있습니다. Claude 자체 메모는 홈 폴더의 숨김 폴더에 있습니다
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+프로젝트 안, 작업 바로 옆의 `persi` 폴더
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**새 대화가 시작할 때 갖는 것**
+@@ 14d3e08f
+EN> What it remembers about you
+당신에 대해 기억하는 것
+@@ 9f844df4
+EN> Your rules and Claude's notes
+당신의 규칙과 Claude의 메모
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+프로젝트의 현재 상태, 그리고 최근 세 번의 주고받기
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**새로 시작할 때를 알려 줌**
+@@ 7980a88e
+EN> ❌ No
+❌ 아니요
+@@ df551d07
+EN> ✅ Yes
+✅ 예
+@@ 47eec441
+EN> **Improves itself**
+**스스로 개선함**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ 자신에 대한 변경을 제안하고, 당신이 하나씩 승인합니다
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+한마디로, Claude의 메모리는 **당신**에 관한 것입니다. PersiAlgo는 **프로젝트**에 관한 것입니다. 오늘 어디까지 왔는지, 무엇이 결정됐는지, 다음은 무엇인지.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+그럼 다른 메모리 도구와는 무엇이 다른가요?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+AI 어시스턴트에게 메모리를 주는 방법은 많이 나와 있습니다. 대부분은 네 가지 중 하나에 속합니다.
+@@ 4fc3ace4
+EN> Compare the four kinds
+네 가지 비교하기
+@@ e00ac23f
+EN> Kind
+종류
+@@ eb01bf04
+EN> Examples
+예
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+PersiAlgo와 비교
+@@ bd9e0d28
+EN> **Rules files you write**
+**직접 쓰는 규칙 파일**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, Cursor 규칙
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+어시스턴트가 시작할 때 읽는 지시문 텍스트 파일
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+"always reply in British English" 같은 오래가는 규칙에 아주 좋습니다. 하지만 직접 다시 쓰지 않는 한 작업이 어디까지 왔는지는 추적하지 않습니다. PersiAlgo는 CLAUDE.md에 한 줄을 추가하고, 바뀌는 부분은 `persi`에 둡니다
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**업데이트를 부탁하는 노트 파일**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Cline의 Memory Bank
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+텍스트 파일 몇 개. 새로 고치고 싶을 때 "update memory bank"라고 말합니다
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+PersiAlgo와 가장 가까운 친척: 읽을 수 있는 평범한 파일입니다. 차이점은, PersiAlgo는 부탁하지 않아도 작업하면서 노트를 업데이트하고, 일지를 스스로 쓰며, 언제 새로 시작할지 알려 준다는 것입니다
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**어시스턴트가 스스로 남기는 메모**
+@@ e270aed7
+EN> Claude Code's auto memory
+Claude Code의 자동 메모리
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+무엇을 저장할지 어시스턴트가 정하며, 프로젝트 밖의 숨김 폴더에 둡니다
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+관리할 필요가 전혀 없지만 눈에 보이지 않습니다. PersiAlgo의 노트는 프로젝트 안에 있어서 보고, 고치고, 가지고 다닐 수 있습니다
+@@ 3ed4c7e3
+EN> **Memory databases**
+**메모리 데이터베이스**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+claude-mem 플러그인. 앱을 만드는 개발자용: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+일어난 일을 데이터베이스에 담아 두었다가 나중에 관련 부분을 꺼내 옵니다
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+강력하고 자동이지만, 그냥 열어서 한 줄을 고칠 수는 없고, 일부는 백그라운드에서 추가 소프트웨어를 돌려야 합니다. PersiAlgo는 평범한 텍스트 파일일 뿐 그 이상은 없습니다
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+PersiAlgo의 차별점은 이 조합입니다. 읽을 수 있는 노트이고, 알아서 최신으로 유지되며, 관련 있는 것만 불러오고, 언제 새로 시작할지 알려 주고, 당신의 승인으로 점점 좋아집니다.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**다른 것들과 함께 쓸 수 있나요?** 규칙 파일과 Claude 자체 메모리: 네, PersiAlgo는 그것들과 나란히 쓰도록 만들어졌습니다. 프로젝트 메모는 `persi`에, 당신에 관한 사실은 Claude 자체 메모리에 두라고 Claude에게 알려 주므로, 같은 것이 두 번 저장되지 않습니다. 다른 메모리 플러그인도 쓸 수는 있지만, 그러면 대화마다 시작할 때 두 시스템이 메모를 불러옵니다. Claude가 읽을 양이 늘고, 같은 메모가 두 곳에 생길 수도 있습니다. 하나씩 시도해 보세요.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+안전한가요? 비용은요?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **노트는 당신의 컴퓨터에 남습니다.** 프로젝트 폴더에 있는 평범한 텍스트 파일입니다. 열어 보고, 읽고, 고치세요.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo는 스스로 어디에도 아무것도 보내지 않습니다.** 컴퓨터 밖으로 나갈 수 있는 것은 당신이 공유하기로 고른 개선 아이디어뿐입니다. 먼저 정확한 문구를 보여 주며, 당신이 허락하지 않으면 아무것도 나가지 않습니다.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **무료이며 오픈 소스입니다** (AGPL 라이선스). Claude Code가 필요하며, 이는 Claude 유료 요금제(Pro 이상)에 포함됩니다. 무료 요금제에는 포함되지 않습니다.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **가볍습니다.** 각 대화를 시작할 때 Claude가 읽는 노트는 최대 10,000자, 약 세 페이지입니다. 일지를 쓰는 데는 비용이 들지 않습니다. PersiAlgo가 Claude에게 부탁하지 않고 직접 쓰기 때문입니다.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **되돌리기 쉽습니다.** `persi` 폴더를 지우면 프로젝트는 원래대로 돌아옵니다.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ 맨 위로
+@@ a382319a
+EN> Try it in 5 minutes
+5분 만에 써 보기
+@@ f92a011f
+EN> What you need
+필요한 것
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+Mac 또는 Windows용 **Claude 데스크톱 앱**([다운로드](https://claude.com/download)), 로그인한 상태.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+**Claude 유료 요금제**(Pro 이상). Claude Code는 무료 요금제에 포함되지 않습니다.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+그 앱의 **Code** 탭. 이것이 Claude Code입니다. 컴퓨터의 폴더에 있는 파일로 작업하는 Claude의 한 부분입니다.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Claude Code 전용입니다.** PersiAlgo는 Claude Code 플러그인이라서 Claude 데스크톱 앱의 Code 탭과 터미널의 Claude Code에서 작동합니다. 앱의 Chat이나 claude.ai에서는 작동하지 않습니다. 그곳에서는 Claude Code 플러그인이 실행되지 않기 때문입니다.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. 설치하기 (한 번만)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+Code 탭에서 메시지 상자 옆의 <b>+</b>를 클릭한 다음 **Plugins**를 클릭합니다.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+**Add marketplace**를 고르고 `kuialek/persialgo`를 입력합니다. (marketplace는 플러그인 목록이며, 이 목록에 PersiAlgo가 들어 있습니다.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+**persialgo** 플러그인을 설치합니다.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**나를 위해 설치하세요.** **Install**을 그대로 누르거나 메뉴에서 **Install for me**를 고르면 PersiAlgo가 모든 프로젝트에 있게 됩니다. 나머지 두 선택지, <b>Install for project (shared)</b>와 <b>Install for project (personal)</b>는 PersiAlgo를 한 폴더에만 넣기 때문에, 켜기 막대가 다른 곳에서는 절대 나타나지 않습니다.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+다른 플러그인 **appbuildalgo**는 지금은 건너뛰어도 됩니다([무엇인가요](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+터미널에서 Claude Code를 쓰나요?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. 연습용 프로젝트 만들기
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+프로젝트는 그냥 폴더입니다. 빈 폴더를 하나 만드세요. 예를 들어 문서 폴더에 `trip-planner`를 만듭니다. 그다음 Code 탭에서 새 세션을 시작합니다. 환경 선택기 옆의 프로젝트 폴더 선택 버튼을 클릭하고 그 폴더를 고르세요. (앱의 그곳에서 고르세요. 터미널에 폴더 경로를 입력해도 열리지 않습니다.) 문서 폴더가 아니라 `trip-planner` 자체를 고르세요. [이게 왜 중요한가요](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. PersiAlgo 켜기
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+메시지 상자 위의 막대에 **PersiAlgo isn't on in this project**라고 표시됩니다. **Turn on**을 누르세요.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**아무 일도 일어나지 않으면:** `/persialgo:init`를 입력하고 Enter를 누르세요. (버전 0.2.0에서 있던 문제이며 0.2.1에서 고쳐졌습니다.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude가 **Lite**와 **Obsidian** 중 어느 에디션을 원하는지 묻습니다. Lite라고 답하세요([차이가 뭔가요?](#lite-or-obsidian)). 이어서 짧은 질문을 최대 세 개 합니다. 프로젝트가 무엇인지, 지금 무엇을 하고 있는지, 절대 하면 안 되는 일이 있는지. 각각 한 문장이면 충분합니다.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. 기억하는 모습 보기
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Claude에게 무언가를 말해 보세요. 예를 들어 *"5월에 리스본에서 나흘을 보낼 계획이에요. 예산은 800유로. 박물관은 별로예요."* 잠시 그 이야기를 나눕니다.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+`/clear`를 입력하고 Enter를 누릅니다. 그러면 새 대화가 시작되고, 이전 대화는 Claude의 시야에서 사라집니다.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+이렇게 물어보세요: *"우리 어디까지 했지?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude는 노트를 보고 답합니다. 리스본, 5월, 800유로, 박물관 없음. 이것이 PersiAlgo가 일하는 모습입니다. 🎉
+@@ cda688a9
+EN> What you'll see
+보게 될 것
+@@ 525f61b6
+EN> Where
+위치
+@@ 4d1860c5
+EN> What it says
+표시 내용
+@@ 57e2a7ce
+EN> What it means
+의미
+@@ 6b924ce2
+EN> Above the message box
+메시지 상자 위
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project**와 두 버튼 **Turn on**, **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo가 설치되어 있지만 이 폴더에서는 아직 켜지지 않았습니다
+@@ 4a41dde4
+EN> Above the message box, before your first message
+메시지 상자 위, 첫 메시지 전
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+<b>PersiAlgo · 2 recent conversations here. Load at start:</b>와 **Standard**, **All recent**, **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+이 프로젝트에 다른 대화가 있습니다. Standard는 그 대화들의 짧은 목록을 불러오고(`/clear` 후라면 지운 대화의 끝부분도), All recent는 가장 최근의 주고받기를 불러오며, None은 아무것도 불러오지 않습니다. 무시하면 Standard가 적용됩니다
+@@ c17dfc6f
+EN> Below the message box
+메시지 상자 아래
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+켜져 있습니다. 첫 번째 숫자는 마지막으로 새로 시작한 뒤의 주고받기 횟수이고, 두 번째는 이 대화가 얼마나 찼는지를 나타냅니다
+@@ 05f2b971
+EN> At the end of a reply
+답변의 끝
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+새 대화를 시작하기 좋은 때
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude에게 PersiAlgo 자체를 개선할 아이디어가 있습니다. 예 또는 아니요로 답하세요
+@@ 8106c4f9
+EN> In your project folder
+프로젝트 폴더 안
+@@ f0978acd
+EN> A new **persi** folder
+새로운 **persi** 폴더
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+노트입니다([안에 무엇이 있나요](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+일상적인 사용
+@@ 9e890bfc
+EN> The rhythm
+리듬
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+Code 탭에서 **프로젝트 폴더를 열고** 평소처럼 대화하세요.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Claude가 ↻ Good reset point라고 하면 `/clear`를 입력하세요.** Claude는 작업이 끝났을 때, 주제를 바꿀 때, 대화가 길어졌을 때 그렇게 말합니다(PersiAlgo는 12번 주고받은 뒤나 대화가 절반쯤 찼을 때 Claude에게 알려 줍니다). 중요한 것은 잃지 않습니다.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**언제든 돌아와서,** 내일이든 다음 달이든, *"우리 어디까지 했지?"* 하고 물어보세요.
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+프로젝트마다 폴더를 하나씩 두세요. 각 폴더가 자기 노트를 갖습니다.
+@@ d02a796c
+EN> Open the project's own folder
+프로젝트 자체의 폴더 열기
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo는 세션을 연 폴더에서 일하고, 노트(`persi`)를 바로 그 안에 둡니다. 그러니 항상 프로젝트 자체의 폴더를 여세요. 예: `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+위 폴더 말고
+@@ 01c4efd8
+EN> open this one
+이걸 여세요
+@@ 260abb98
+EN> the notebook lives here
+노트는 여기 삽니다
+@@ dac3f2e1
+EN> not a folder inside it
+안쪽 폴더도 말고
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**위 폴더가 아닙니다** (`~/Documents`). PersiAlgo가 문서 폴더 전체에 노트 하나만 두어 프로젝트들이 뒤섞이고, `trip-planner` 안의 노트는 보지 못합니다.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**안쪽 폴더도 아닙니다** (`~/Documents/trip-planner/photos`). PersiAlgo는 `photos`에서 노트를 찾다가 못 찾으면 거기서 켜자고 제안하는데, 그러면 두 번째 노트가 생깁니다. 켜 둔 게 확실한 폴더에서 **PersiAlgo isn't on in this project**가 보인다면, 아마 잘못된 폴더를 연 것입니다.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+한 프로젝트에서 여러 대화를 동시에 열어 둘 수 있습니다. 대화마다 자기 일지와 카운트를 갖고, 노트는 함께 씁니다. `state.md`는 번갈아 고치며, 다른 대화가 그것을 고치면 Claude에게 알려 줍니다.
+@@ 45e5f3f7
+EN> Commands
+명령어
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+외울 필요는 없습니다. `/clear`와 `/persialgo:scout`를 빼면, *"여기서 PersiAlgo 켜 줘"*나 *"그 아이디어를 PersiAlgo 프로젝트에 보내 줘"*처럼 평소 말로 부탁해도 됩니다.
+@@ 3e580198
+EN> Type this
+입력할 것
+@@ 729788c9
+EN> When to use it
+언제 쓰나
+@@ 52712562
+EN> Who can start it
+누가 시작할 수 있나
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+**Turn on** 버튼 또는 `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+이 폴더에 `persi` 노트를 만들고, 채우기 위해 몇 가지를 묻습니다
+@@ 6e45d337
+EN> Once per project
+프로젝트마다 한 번
+@@ f175f22d
+EN> You, or Claude when you ask
+당신, 또는 당신이 부탁할 때 Claude
+@@ ad0caf6c
+EN> **Not in this project** button
+**Not in this project** 버튼
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+이 폴더에서 켜기 막대를 영구히 숨깁니다
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+노트가 필요 없는 폴더용. 나중에 그곳에서 `/persialgo:init`를 입력할 수도 있습니다
+@@ 905cb326
+EN> You
+당신
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+새 대화를 시작합니다. 노트는 남습니다
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Claude가 ↻ Good reset point라고 할 때, 또는 다른 일로 넘어갈 때
+@@ d3b4512e
+EN> **Only you**
+**당신만**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+잘못된 일을 PersiAlgo 개선 제안으로 바꾸거나, 승인한 제안을 실행합니다
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+**PersiAlgo proposal**에 예라고 한 뒤, 또는 가끔 잘못된 일을 돌아볼 때
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+당신, 또는 당신이 예라고 할 때 Claude
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+개인정보 점검과 당신의 승인을 거친 뒤 개선 아이디어 하나를 GitHub의 PersiAlgo 프로젝트로 보냅니다([자세히](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+모두의 PersiAlgo도 좋아지길 바랄 때
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+AI 도구의 새 소식을 웹에서 찾아보고, PersiAlgo가 그것을 어떻게 활용할지 함께 이야기합니다. 제안만 하고, 아무것도 바꾸지 않습니다
+@@ 01f8ce19
+EN> Now and then, say once a month
+가끔, 이를테면 한 달에 한 번
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**당신만**: 직접 입력하세요
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *만들 것*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+중간중간 점검하면서 기능을 한 단계씩 만듭니다([애드온](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+더 큰 개발 작업, 애드온을 설치했다면
+@@ 6b4b7d6a
+EN> What's in the persi folder
+persi 폴더 안에 있는 것
+@@ 2c3cafa4
+EN> File
+파일
+@@ f8c94a3b
+EN> What it is
+무엇인가
+@@ 0c37e93b
+EN> Can you edit it?
+수정해도 되나요?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+한 페이지: 프로젝트가 무엇인지, 지금 무슨 일이 있는지, 다음은 무엇인지, 열린 질문, 피해야 할 것. 작업이 진행되면서 Claude가 업데이트합니다
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+예. 틀린 게 있으면 고치거나 Claude에게 말하세요
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Claude를 위한 이정표: "X 얘기를 하면 Y를 봐". Claude는 이정표가 맞을 때만 파일을 열기 때문에 매번 전부 읽지 않습니다
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+예. 또는 *"이정표 추가해 줘: 예산 얘기를 하면 budget.md를 봐"*라고 말하세요
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+결정과 그 이유의 일지. 덧붙이기만 합니다
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+원하면 덧붙이세요. 옛 줄은 다시 쓰지 마세요
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+잘못된 일들. 예를 들어 Claude가 잘못 이해했거나 같은 일을 다시 한 경우. PersiAlgo는 여기서 배웁니다
+@@ a74c6d6c
+EN> Add if you like
+원하면 덧붙이세요
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+이곳의 모든 대화 중 가장 최근 세 번의 주고받기, 자동으로 기록됩니다
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+그대로 두세요: PersiAlgo가 씁니다
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+모든 주고받기를 그대로 기록한 일지, 대화와 날짜마다 파일 하나
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+각 대화를 시작할 때 PersiAlgo가 얼마나 불러올지(`limits`, 글자 수 기준 500~30,000)와, 다른 대화에서 무엇을 불러올지(`recentAtStart`: `auto`, `all`, `none`). 한도가 높을수록 모든 대화에서 토큰이 더 듭니다
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+예. 0.2.2 이전에 시작한 프로젝트에는 없습니다. 템플릿에서 복사하거나 Claude에게 부탁하세요
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+선택 사항. 이 파일이 있으면 PersiAlgo는 이 프로젝트의 어떤 것도 공유하자고 제안하지 않습니다
+@@ 83f68034
+EN> Create or delete it
+만들거나 지우세요
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+선택 사항. Obsidian 에디션을 켭니다
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite일까요, Obsidian일까요?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite**(기본값): 평범한 텍스트 파일. 어떤 앱에서도 열리고, GitHub에서도 보기 좋게 표시됩니다.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: 같은 파일에 더해, 노트 앱 [Obsidian](https://obsidian.md)용 이정표 마인드맵(`persi/map.canvas`)이 있습니다. PersiAlgo는 답변할 때마다 이것을 다시 그립니다. 바꾸려면 `persi/OBSIDIAN.md`를 추가하거나 지우세요.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+두 에디션 모두 같은 노트를 쓰므로, 모든 개선이 양쪽에 도움이 됩니다.
+@@ 47a49c81
+EN> Private projects
+비공개 프로젝트
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+PersiAlgo 자체는 당신의 노트를 어디에도 보내지 않습니다.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+프로젝트가 git에 있고 어딘가로 push한다면, `state.md`, `decisions.md`와 노트의 다른 페이지도 함께 갑니다. 프로젝트의 일부이기 때문입니다. 그대로 기록한 일지(`log/`, `thread.md`)는 기본적으로 당신의 컴퓨터에 남습니다.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+어떤 프로젝트에서 공유하자는 질문을 아예 받고 싶지 않나요? 물어볼 때 **Never from this project**라고 답하거나 `persi/PRIVATE.md`를 만드세요.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+애드온: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+앱이나 코드를 만들기 위한 것입니다. 원하는 것을 설명하면 네 명의 도우미가 번갈아 일합니다:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 비평가<br/>계획을 점검하고,<br/>불분명한 것을 묻습니다
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 빌더<br/>만듭니다
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 검증자<br/>테스트합니다
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+실패 (최대 3회)
+@@ 3132c207
+EN> passes
+통과
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 기록자<br/>한 일을 정리합니다
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+위험한 단계 전에는 당신이 `persi/APPROVALS.md`에서 관리하는 목록을 바탕으로 묻습니다. 프로젝트에서 PersiAlgo가 켜져 있어야 합니다. 같은 marketplace에서 **appbuildalgo**를 설치한 다음 `/appbuildalgo:build`를 입력하고 무엇을 만들지 말하세요.
+@@ 493dcd1a
+EN> Turning it off
+끄기
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**한 프로젝트에서:** `persi` 폴더를 지우거나 이름을 바꾸세요. PersiAlgo는 `CLAUDE.md`에 노트를 가리키는 줄도 하나 추가했습니다. 그 줄도 지워도 됩니다.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**모든 곳에서:** **+** → **Plugins** → **Manage plugins**를 클릭하고 persialgo를 찾아 제거하세요. 앱은 무엇이든 제거하기 전에 <b>Remove plugin?</b>이라고 묻습니다. **persialgo** marketplace를 제거하면 한 번에 같은 결과가 됩니다. marketplace를 제거하면 그 플러그인도 제거되기 때문입니다. 터미널에서는: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+뭔가 이상할 때
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Turn on을 눌러도 아무 일도 없었다:** `/persialgo:init`를 입력하고 Enter를 누르세요. PersiAlgo를 0.2.1 이상으로 업데이트하면 버튼이 고쳐집니다.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**메시지 상자 아래에 "PersiAlgo on" 줄이 없다:** PersiAlgo가 켜진 폴더에서만 보입니다. `/clear`를 입력하고 Claude의 다음 답변 뒤에 다시 보세요.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**다른 프로젝트에서 PersiAlgo가 보이지 않는다:** 아마 한 프로젝트에만 설치된 것입니다. 제거한 다음 **Install** 또는 **Install for me**로 다시 설치하세요.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Claude가 뭔가를 잊은 것 같다:** *"persi/state.md에 뭐라고 쓰여 있어?"*라고 물어보세요. Claude가 파일을 열지 않고 답한다면 PersiAlgo는 작동 중이고 페이지가 오래된 것뿐입니다. *"지금 상황으로 state.md를 업데이트해 줘"*라고 말하세요.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**그래도 안 되나요?** Claude에게 *"이 대화에 PersiAlgo가 로드돼 있어?"*라고 물어보세요. PersiAlgo의 노트가 도착했는지 Claude가 볼 수 있습니다.
+@@ 54135155
+EN> Make it yours
+나만의 것으로 만들기
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+세 단계가 있고, 어느 단계에서든 멈춰도 됩니다.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. 쓰면서 다듬기 (설정 없음)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**제안에 답하세요.** 모든 <b>PersiAlgo proposal: … Approve?</b>는 당신에게 잘못된 무언가에서 나옵니다. 예라고 하면 Claude가 `/persialgo:improve`를 실행합니다. 설치된 PersiAlgo는 업데이트할 때마다 교체되므로 스스로를 바꿀 수 없습니다. 대신 Claude가 아이디어를 프로젝트에 보내자고 제안합니다(2단계). 자신만의 사본이 생기면(3단계), 예 한 번으로 그 사본이 바로 바뀝니다.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+자주 다시 찾는 파일을 위해 `CONTEXT-MAP.md`에 **이정표를 추가하세요**.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+가끔 **`/persialgo:scout`를 실행해서** 도움이 될 만한 AI 도구 소식을 들어 보세요.
+@@ 0de54142
+EN> 2. Share ideas back
+2. 아이디어 돌려주기
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+제안을 승인하면 PersiAlgo는 그것을 누구나 읽을 수 있는 공개 아이디어(GitHub "issue")로 프로젝트에 보낼 수 있습니다. 그렇게 모든 사본이 PersiAlgo를 개선하는 데 보탬이 됩니다.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude는 먼저 묻고, 무엇이든 나가기 전에 정확한 문구를 보여 줍니다. 예 한 번은 아이디어 하나에만 해당합니다.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+문구는 문제를 일반적인 말로만 설명합니다. 내장된 점검이 파일 경로, 프로젝트 이름과 사람 이름, 이메일 주소, 링크, 키를 찾아내고, 당신에게 묻기 전에 빼냅니다.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+보내는 사람은 당신입니다. Claude가 미리 채워진 GitHub 페이지 링크를 주고, 당신이 **Submit**을 누르기 전에는 아무것도 보내지지 않습니다. 무료 GitHub 계정이 필요합니다. (GitHub 명령줄 도구를 쓴다면, 당신이 허락한 뒤 Claude가 대신 보낼 수 있습니다.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. 나만의 사본 갖기
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+나만의 사본이 있으면 제안에 예라고 하는 즉시 PersiAlgo가 바뀌고, 무엇을 넣을지 직접 정하며, 내 버전을 다른 사람과 공유할 수 있습니다.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**GitHub만이 아니라 컴퓨터에 사본이 있어야 하는 이유:** 플러그인을 설치하면 앱이 자체 사본을 갖고 업데이트할 때마다 교체하므로, PersiAlgo는 그 사본을 바꿀 수 없습니다. 스스로를 개선하려면 앱이 당신의 폴더에서 바로 불러오는 사본이 필요합니다. GitHub의 fork는 그 사본을 백업하고 공유하는 곳입니다.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**라이선스를 쉬운 말로:** PersiAlgo를 사용하고, 바꾸고, 공유해도 됩니다. 바꾼 버전을 공유한다면 같은 라이선스(AGPL-3.0-or-later)로, 소스와 함께 공유하세요. 바꾼 버전을 네트워크를 통해 다른 사람들을 위해 운영한다면, 예를 들어 온라인 서비스 안에서라면, 그들에게도 소스를 제공하세요.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+무료 GitHub 계정이 **필요합니다**.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**GitHub에 사본 만들기.** [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo)를 열고 **Fork**를 누르세요. 이제 `github.com/YOUR-NAME/persialgo`가 생겼습니다.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Claude에게 설정을 맡기세요.** 아무 폴더에서나 Code 탭을 열고 이렇게 말하세요:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*PersiAlgo를 github.com/YOUR-NAME/persialgo로 fork했어. 내 홈 폴더의 persialgo라는 폴더에 내려받고, Claude 앱이 설치된 것 대신 내 사본을 불러오도록 설정해 줘. 각 단계를 하기 전에 설명해 줘.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude가 사본을 내려받고, 그 플러그인 폴더를 `~/.claude/skills/`에 연결합니다. 앱은 새 세션마다 이곳에서 개인 플러그인을 가져옵니다. 설치된 PersiAlgo도 제거합니다. 그것이 설치되어 있는 동안에는 그쪽이 우선이고 당신의 사본은 무시되기 때문입니다.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**잘 됐는지 확인하세요.** 새 대화를 시작하고 *"어떤 PersiAlgo 사본이 로드돼 있어?"*라고 물어보세요. Claude는 어느 폴더에서 불러왔는지 볼 수 있습니다. 사본의 변경 사항은 다음 새 대화부터 적용됩니다.
+@@ c3153c64
+EN> **From then on:**
+**그 뒤로는:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+제안에 예라고 하면 Claude가 사본을 바꾸고, 되돌릴 수 있는 단계로 저장합니다. 다음 대화에서는 새 버전을 씁니다.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+변경 사항을 GitHub에 남기려면 *"내 PersiAlgo 변경 사항을 내 fork에 push해 줘"*라고 말하세요.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+원래 프로젝트에 변경을 제안하려면 *"그 변경으로 pull request를 열어 줘"*라고 말하세요. 공유할 때와 같은 개인정보 규칙이 적용됩니다.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+원본의 최신 내용을 가져오려면 *"kuialek/persialgo의 최신 변경 사항을 가져오고 무엇이 바뀌었는지 알려 줘"*라고 말하세요.
+@@ b9e3611c
+EN> Sharing your version with others
+내 버전을 다른 사람과 공유하기
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+그들은 `YOUR-NAME/persialgo`를 marketplace로 추가하고, 거기서 **persialgo**를 설치합니다. [설치하기](#1-install-it-once)와 똑같습니다. 터미널에서는 한 줄입니다: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+이미 PersiAlgo가 있다면, 먼저 **persialgo** marketplace를 제거합니다. [끄기](#turning-it-off)와 같습니다(터미널에서는 `/plugin marketplace remove persialgo`). 당신의 marketplace는 원본과 이름이 같고, Claude Code는 이미 쓰이는 이름으로 두 번째 marketplace를 추가하지 않습니다. 제거하면 PersiAlgo가 제거되지만, 그들의 프로젝트에는 `persi` 폴더가 남으므로 메모도 남습니다. 나중에 원본으로 돌아가려면 `kuialek/persialgo`로 같은 일을 하면 됩니다.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+변경할 때마다 새 버전 번호가 필요합니다. 그렇지 않으면 당신의 버전을 설치한 사람들은 그 변경을 받지 못합니다.
+@@ f18d0d18
+EN> For developers
+개발자를 위해
+@@ 972ad8d8
+EN> Layout
+구조
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+작동 방식과, 모든 변경을 판단하는 북극성: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). 매 턴 Claude에게 전달되는 내용: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). 자기 개선이 절대 건드릴 수 없는 규칙: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+클론에서 실행하기
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir`는 한 세션에만 적용되는 터미널 플래그입니다. 데스크톱 앱에서는 대신 플러그인 폴더를 `~/.claude/skills/`에 연결하세요: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. 앱과 터미널 모두에서 새 세션마다 `persialgo@skills-dir`로 로드됩니다. 어느 쪽이든 먼저 marketplace 사본을 제거하세요. 같은 이름의 설치된 플러그인이 우선하고, 다른 사본은 건너뜁니다. 클론에서는 `/persialgo:improve`가 승인된 제안을 CHANGELOG 항목과 패치 버전 올림이 포함된 커밋으로 바꿉니다.
+@@ 39fdec11
+EN> Tests
+테스트
+@@ 6f6926d2
+EN> Releasing
+릴리스
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json`은 버전을 정하고, 설치된 사본을 그 버전에 고정합니다. 변경은 버전이 올라갈 때만 사용자에게 닿습니다. 서드파티 marketplace는 기본적으로 자동 업데이트되지 않으므로, 사용자가 직접 업데이트하고(앱의 Plugins 화면이나 `claude plugin update persialgo@persialgo`), 그다음 `/reload-plugins`를 실행하거나 다시 시작합니다.
+@@ 4ee354d0
+EN> Project memory layout
+프로젝트 메모리 구조
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+<code>persi/</code>의 각 파일이 하는 일과, git이 무시하는 파일
+@@ eefea826
+EN> Troubleshooting (technical)
+문제 해결 (기술)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+v0.2부터 PersiAlgo는 Claude Code 안에서 mod로 실행되며 Node.js가 필요 없습니다. 그래서 "node not found" 오류가 PersiAlgo에서 나올 수는 없습니다.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+터미널 세션에서 `/clear` 다음에 `/context`를 실행하면 다시 불러온 메모리가 얼마나 작은지 볼 수 있고, `claude --debug`는 실패한 PersiAlgo hook을 로그로 남깁니다.
+@@ 8ad8302d
+EN> Translations
+번역
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+기준은 영어 README입니다. [`i18n/`](i18n)의 번역은 그 섹션을 하나하나 따르며, 명령어, 파일 이름, 링크를 영어판과 똑같이 유지합니다. 영어판보다 늦을 수 있습니다. 서로 다르면 영어판이 맞습니다. 당신의 언어에서 오류를 발견했나요? issue나 pull request를 열어 주세요.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+각 번역의 상태와 검토·업데이트 방법: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+기여하기
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+[CONTRIBUTING.md](CONTRIBUTING.md)를 보세요. 기여는 같은 라이선스로 받으며, 각 pull request는 어떤 마찰을 해결하는지 밝힙니다. 새로운 동작은 북극성(중요한 것은 하나도 잃지 않고, 필요 없는 것은 하나도 불러오지 않는다)으로 판단하고, 그것에 어긋나는 것은 허용되지 않으며, issue는 공개 제안 목록입니다.
+@@ 3229609e
+EN> License
+라이선스
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, 버전 3 또는 그 이후의 모든 버전). [LICENSE](LICENSE)를 보세요. 0.2.2까지의 버전은 GPL-3.0-or-later로 공개되었으며, 계속 그 라이선스를 따릅니다.
