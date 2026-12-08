@@ -20,7 +20,7 @@ Public GitHub issues are PersiAlgo's shared PROPOSALS.md: they let every install
    - Never from this project: create `persi/PRIVATE.md` containing one line: `This project is private: PersiAlgo never offers to share anything from it. Delete this file to allow sharing again.` Then keep it local and stop.
 2. **Draft** the issue, short:
    - Title: `Proposal: <the change, in a few words>`
-   - Body: **Change** (which PersiAlgo file or behaviour, and what changes), **Why** (the friction, in general terms, e.g. "Claude re-read the same large file every session"), **Critic questions** (what could break, token cost per turn, reversible?, works for both Lite and Obsidian?). No footer, because the check adds one.
+   - Body: **Change** (which PersiAlgo file or behaviour, and what changes), **Why** (the friction, in general terms, e.g. "Claude re-read the same large file every session"), **North star** (what it keeps, what it stops loading, what it gives up; for a fix or cleanup, that it doesn't work against it), **Critic questions** (what could break, token cost per turn, reversible?, works for both Lite and Obsidian?). No footer, because the check adds one.
 3. **Check it:** call `mcp__persialgo__share_check` (load it with ToolSearch if it isn't listed) with `title` and `body`.
    - If it refuses, tell the user why and stop.
    - If it lists findings, rewrite the draft without them and check again. If the user says a specific flagged item may be public (e.g. a public docs link), pass that exact item in `keep`. Keys and tokens can never be kept.

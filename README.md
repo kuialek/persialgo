@@ -4,6 +4,8 @@
 
 Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
 
+Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+
 It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
 
 > Version 0.2, still being tested. Expect changes.
@@ -22,6 +24,15 @@ It also notices what goes wrong and suggests ways to improve itself. Nothing cha
 **Without PersiAlgo:** you work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
 
 **With PersiAlgo:** while you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says "↻ Good reset point". You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+
+### What it saves you
+- **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+- **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+- **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+- **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+- **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+
+It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
 
 ### How is this different from Claude's own memory?
 
@@ -56,7 +67,7 @@ What sets PersiAlgo apart is the combination: a notebook you can read, kept up t
 ### Is it safe? What does it cost?
 - **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
 - **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
-- **It's free and open source** (GPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+- **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
 - **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
 - **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
 
@@ -68,6 +79,8 @@ What sets PersiAlgo apart is the combination: a notebook you can read, kept up t
 - The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
 - A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
 - The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+
+> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
 
 ### 1. Install it (once)
 1. In the Code tab, click **+** next to the message box, then **Plugins**.
@@ -87,7 +100,7 @@ You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-a
 </details>
 
 ### 2. Make a practice project
-A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.)
+A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
 
 ### 3. Turn PersiAlgo on
 A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
@@ -126,6 +139,11 @@ Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiA
 3. **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
 
 Keep one folder per project. Each one gets its own notebook.
+
+### Open the project's own folder
+PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+- **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+- **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
 
 You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
 
@@ -202,7 +220,7 @@ Your own copy means a yes to a proposal changes your PersiAlgo right away, you d
 
 **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
 
-**The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (GPL-3.0-or-later), with its source.
+**The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
 
 **You'll need** a free GitHub account.
 
@@ -235,7 +253,7 @@ Every change needs a new version number, or people who installed your version wo
 plugins/persialgo/                the core plugin (a Claude Code mod: hooks/register.tsx)
 plugins/appbuildalgo/             the build pipeline add-on
 ```
-How it works: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
 
 ### Run from a clone
 ```bash
@@ -271,7 +289,7 @@ persi/
 - In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
 
 ### Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, and issues are the public proposals list.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
 
 ## License
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.

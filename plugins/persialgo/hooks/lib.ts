@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 kuialek. Part of PersiAlgo, https://github.com/kuialek/persialgo (see LICENSE).
 // Pure helpers for the PersiAlgo mod. Nothing here calls the engine, so tests run them directly.
 // Paths use forward slashes everywhere (Windows paths are converted on the way in).
 
@@ -255,7 +257,7 @@ export function recentText(args: {
   const others = byLatest(convs.filter(c => c.id !== current && c.id !== continues)).slice(0, LIST_MAX)
   const list = others.length
     ? 'Other recent conversations in this project. Each one is in log/<date>-<id8>.md: ' +
-      "open one only if the user's message is about it.\n" +
+      "search one only if the user's message is about it, and read only the part that matches.\n" +
       others.map(listLine).join('\n')
     : ''
   const cont = continues ? convs.find(c => c.id === continues) : undefined
