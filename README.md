@@ -80,6 +80,8 @@ What sets PersiAlgo apart is the combination: a notebook you can read, kept up t
 - A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
 - The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
 
+> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+
 ### 1. Install it (once)
 1. In the Code tab, click **+** next to the message box, then **Plugins**.
 2. Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
@@ -98,7 +100,7 @@ You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-a
 </details>
 
 ### 2. Make a practice project
-A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.)
+A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
 
 ### 3. Turn PersiAlgo on
 A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
@@ -137,6 +139,11 @@ Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiA
 3. **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
 
 Keep one folder per project. Each one gets its own notebook.
+
+### Open the project's own folder
+PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+- **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+- **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
 
 You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
 
