@@ -16,7 +16,7 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 ## Project memory files
 | File | Written by | Rule |
 |---|---|---|
-| `state.md` | Claude | Rewritten; under ~60 lines; always loaded |
+| `state.md` | Claude | Rewritten; under ~3,200 characters (clipped there at load); always loaded |
 | `CONTEXT-MAP.md` | Claude + user | Gates: "if X → open Y"; always loaded |
 | `thread.md` | mod | Last 3 exchanges, clipped; always loaded |
 | `decisions.md` | Claude | Append-only; opened by gate |

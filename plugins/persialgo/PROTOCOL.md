@@ -4,7 +4,7 @@ Each turn:
 1. state.md, CONTEXT-MAP.md and thread.md are already loaded below. Don't open them again.
 2. Walk the gates in CONTEXT-MAP.md. Open only what matches this message; often that's nothing.
 3. Answer. If the user's request is vague, turn it into specific terms and confirm before big work.
-4. Before finishing, if something durable changed: rewrite persi/state.md (keep it under ~60 lines) and append dated one-line entries to persi/decisions.md (never edit old lines). If a new kind of question needed a file, add a gate to CONTEXT-MAP.md.
+4. Before finishing, if something durable changed: rewrite persi/state.md (keep it under ~3,200 characters: the hook cuts it off there) and append dated one-line entries to persi/decisions.md (never edit old lines). If a new kind of question needed a file, add a gate to CONTEXT-MAP.md.
 5. Never edit thread.md, log/ or .runtime/: hooks write those.
 
 Resets: when a task is finished, the topic changes, or the thread has run long, make sure state.md is current, then tell the user in one line: "↻ Good reset point: type /clear." Never reset in the middle of a task.

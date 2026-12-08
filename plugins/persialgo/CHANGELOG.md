@@ -2,6 +2,9 @@
 
 Every engine change gets an entry here and its own git commit.
 
+## 0.2.2 — 2026-12-08
+- The size rule for `state.md` is now in characters: under ~3,200, where the hook cuts it off when it loads the file. PROTOCOL.md and the template said "under ~60 lines", so a file of 29 long lines passed the rule but went over the hook's limit, and the end of it was cut from every conversation.
+
 ## 0.2.1 — 2026-12-07
 - Fix: the "Turn on" button now starts setup. It ran `/persialgo:init` through `$.prompt.submit`, which refuses a plugin's text that begins with "/", so the press hid the band and nothing else happened (#1). It now runs the command with `$.command.run`, inside `guard()`. If setup can't start, the band comes back with a hint to type `/persialgo:init`. Two new tests press the button.
 - `hooks/lib.ts` passes the type check: regex groups and split results are narrowed instead of assumed (8 warnings from `claude plugin validate`). No change in behaviour.
