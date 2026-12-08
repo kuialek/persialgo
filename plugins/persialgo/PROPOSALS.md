@@ -1,12 +1,13 @@
 # Proposals
 
-Ideas for changing PersiAlgo. Status: proposed → approved → done (or declined). Only "approved" items may be applied, one at a time, by /persialgo:improve.
+Ideas for changing PersiAlgo. Status: proposed → approved → done (or declined). Only "approved" items may be applied, one at a time, by /persialgo:improve. Each one is judged by the north star in ARCHITECTURE.md: lose nothing that matters, load nothing that doesn't.
 
 <!-- Format:
 ## P-001 · short title · proposed · YYYY-MM-DD
 - Source: friction log / scout / user
 - Change:
 - Why:
+- North star: what it keeps, what it stops loading, what it gives up (tokens vs re-explaining or redone work)
 - Critic questions:
 - Status notes:
 -->
@@ -53,11 +54,19 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Critic questions: no extra tokens (fewer: no second load); a few host reads per message instead of variables; a reload before the first message still offers the band; per-loop Read tracking for stale Writes (stateRead) still starts over at a reload, leaving Claude Code's own changed-since-read check; reversible with git revert.
 - Status notes: approved in chat 2026-12-08 ("Yes, build it"). 3 new tests fail on 0.2.2, pass here; 42 of 42.
 
+## P-009 · the north star · done · 2026-12-08
+- Source: user (make efficient persistence the purpose every later build holds to)
+- Change: a "North star" section at the top of ARCHITECTURE.md; one sentence in PROTOCOL.md; the improve and scout skills judge every idea by it; a North star line in the proposal format, the GitHub template and the share skill; CONTRIBUTING.md and the README say it.
+- Why: the purpose was spread across friction lines and critic questions ("token cost per turn") that weighed tokens alone; continuity, sync across conversations and the cost of re-explaining had no place in how changes were judged.
+- North star: keeps the purpose in front of every build; about 35 tokens more per conversation start for the PROTOCOL sentence, which gives Claude a tie-breaker where no rule fits.
+- Critic questions: one more line to weigh per proposal; the wording is the user's to refine; reversible with git revert; both editions read PROTOCOL.md and ARCHITECTURE.md.
+- Status notes: asked for in chat 2026-12-08.
+
 ## P-008 · search logs, never read them whole · done · 2026-12-08
 - Source: user (does a pointer to a log mean reading the whole log?)
 - Change: PROTOCOL.md step 1 and the "Recent conversations" list line say to search a log for the date, time or a keyword and read only the matching part, never the whole file.
 - Why: both said "open" a log, while only the context map's log gate said "grep; never read whole files"; a 44 KB daily log read whole is about 11k tokens, and a conversation's log grows with every exchange.
-- Critic questions: about 20 more tokens per conversation start; a search can miss what a whole read would find, so the model may need a second, wider search; reversible with git revert; both editions read PROTOCOL.md.
+- Critic questions: about 40 more tokens per conversation start; a search can miss what a whole read would find, so the model may need a second, wider search; reversible with git revert; both editions read PROTOCOL.md.
 - Status notes: approved in chat 2026-12-08 ("Yes build it").
 
 ## P-005 · limits per project · done · 2026-12-08

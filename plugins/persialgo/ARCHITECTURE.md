@@ -1,6 +1,22 @@
 # PersiAlgo architecture (v0.2)
 
-PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a small, curated memory instead of the whole conversation. The conversation becomes disposable; the files are the memory. The Scout and Improver read this file to know what PersiAlgo is right now, so keep it current.
+PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a small, curated memory instead of the whole conversation. The conversation becomes disposable; the files are the memory. The Scout and Improver read this file to know what PersiAlgo is right now and to hold every change to its north star, so keep it current.
+
+## North star
+**Lose nothing that matters, load nothing that doesn't.**
+
+PersiAlgo exists for efficient persistence: the work stays continuous across conversations, resets and compaction, and every conversation, several at once included, starts where the work stands and on the same page, for as few tokens as possible. Every part of PersiAlgo, and every change to it, serves this.
+
+What it removes:
+- **Re-explaining.** The user doesn't retell the project, and a new conversation doesn't spend its first replies working out where things stand: it starts from `state.md`, the context map and the newest exchanges.
+- **Long-conversation bloat.** Every reply rereads the whole conversation, so a long one costs more per reply and loses focus. Claude says when to reset; the files carry the work over.
+- **Compaction losses.** Claude Code's compaction is a summary it writes by itself when the conversation is full, and details can go missing. A PersiAlgo reset keeps what was written down on purpose, in files the user can read and fix; when compaction happens anyway, the files are loaded again with the next message.
+- **Loading too much.** A few small files at the start, within set limits; anything else only when a gate matches; logs by search, never whole.
+- **Drift between conversations.** Conversations open at once share one `state.md`, take turns writing it, hear when another changed it, and see each other's newest exchanges.
+
+**Weigh both sides.** Tokens saved now are a loss if they cost context that has to be re-explained or redone later; tokens spent are worth it when they save more than they cost. Aim for the best overall result: what matters kept, as little as possible given up.
+
+**The test for every change** (the Improver and the Scout ask it, and so does every pull request): does it keep more of what matters, load less of what doesn't, or keep conversations more in step, and does it give up less than it gains? Count both sides: tokens at each conversation start and each turn, and the re-explaining, rereading or redone work it causes or saves.
 
 ## Two halves
 - **Engine** (this plugin, same for every project): a Claude Code mod (`hooks/register.tsx`, helpers in `hooks/lib.ts`), protocol, skills, safety rules. The mod runs inside Claude Code itself, so it needs no Node.js and works the same in the terminal and the desktop app.

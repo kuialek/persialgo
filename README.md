@@ -4,6 +4,8 @@
 
 Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
 
+Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+
 It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
 
 > Version 0.2, still being tested. Expect changes.
@@ -22,6 +24,15 @@ It also notices what goes wrong and suggests ways to improve itself. Nothing cha
 **Without PersiAlgo:** you work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
 
 **With PersiAlgo:** while you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says "↻ Good reset point". You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+
+### What it saves you
+- **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+- **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+- **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+- **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+- **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+
+It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
 
 ### How is this different from Claude's own memory?
 
@@ -235,7 +246,7 @@ Every change needs a new version number, or people who installed your version wo
 plugins/persialgo/                the core plugin (a Claude Code mod: hooks/register.tsx)
 plugins/appbuildalgo/             the build pipeline add-on
 ```
-How it works: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
 
 ### Run from a clone
 ```bash
@@ -271,7 +282,7 @@ persi/
 - In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
 
 ### Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, and issues are the public proposals list.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request serves the north star (lose nothing that matters, load nothing that doesn't) and names the friction it fixes, and issues are the public proposals list.
 
 ## License
 GPL-3.0-or-later. See [LICENSE](LICENSE).
