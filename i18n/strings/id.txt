@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Bahasa Indonesia (id)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+Diterjemahkan dari README bahasa Inggris dengan bantuan AI. Tombol dan pesan di layar tetap dalam bahasa Inggris, persis seperti yang akan kamu lihat. Versi bahasa Inggris adalah acuannya dan bisa jadi lebih baru.
+@@ meta.check
+**Perlu dicek penutur asli.** Belum ada penutur asli yang memeriksa terjemahan ini. Kalau ada yang terasa janggal, buka issue atau pull request.
+@@ meta.translated_for
+Diterjemahkan untuk PersiAlgo {version}.
+@@ meta.stale
+Bagian yang masih berbahasa Inggris karena perubahan terbaru: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude lupa. PersiAlgo memberinya buku catatan.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Percakapan panjang dengan Claude jadi lambat dan berantakan, dan percakapan baru mulai dari nol. PersiAlgo menyimpan buku catatan singkat untuk setiap proyek, di sebuah folder di komputermu: apa yang sedang kamu kerjakan, apa yang sudah kamu putuskan, apa langkah berikutnya. Setiap percakapan baru dimulai dengan membacanya. Jadi kamu bisa mulai dari awal sesering yang kamu mau, dan tidak perlu menjelaskan semuanya lagi.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+Semua di PersiAlgo mengikuti satu aturan: **jangan kehilangan apa pun yang penting, jangan memuat apa pun yang tidak penting.** Setiap kata yang dibaca Claude memakan waktu dan token, begitu juga setiap menit yang kamu habiskan untuk menjelaskan ulang. PersiAlgo menjaga pekerjaanmu tetap bersambung dari satu percakapan ke percakapan berikutnya, dan selaras saat beberapa terbuka sekaligus, sementara Claude membaca sesedikit mungkin. ([Apa yang dihematnya untukmu](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+PersiAlgo juga memperhatikan apa yang salah dan menyarankan cara memperbaiki dirinya sendiri. Tidak ada yang berubah tanpa persetujuanmu.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+Versi 0.2, masih dalam pengujian. Bersiaplah untuk perubahan.
+@@ 7a150285
+EN> **Where do you want to start?**
+**Mau mulai dari mana?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Cuma penasaran: ini apa?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Aku mau mencobanya (sekitar 5 menit)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [Aku memakainya di proyek-proyekku](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Aku mau versi PersiAlgo-ku sendiri](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Aku developer](#for-developers)
+@@ ca032b58
+EN> What it does
+Apa yang dilakukannya
+@@ b625409a
+EN> Without PersiAlgo
+Tanpa PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+Dengan PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Kamu mengerjakan sesuatu bersama Claude selama satu jam. Percakapannya makin panjang, Claude mulai kehilangan arah, dan setiap balasan makin mahal karena Claude membaca ulang seluruh percakapan setiap kali. Kamu memulai percakapan baru, dan Claude sama sekali tidak tahu apa yang sedang kamu kerjakan.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Selama kamu bekerja, Claude menyimpan ringkasan satu halaman tentang posisi terkini, ditambah buku harian keputusan. Saat sebuah tugas selesai, Claude bilang <b>"↻ Good reset point"</b>. Kamu memulai percakapan baru, dan Claude melanjutkan dari tempat kamu berhenti, karena ia mulai dari buku catatan, bukan dari percakapan lama.
+@@ 1dd6a17c
+EN> How it works
+Cara kerjanya
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Kamu mengobrol dengan Claude
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude terus memperbarui<br/>buku catatan sambil jalan
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Tugas selesai, atau<br/>percakapan sudah panjang?
+@@ 3a230353
+EN> not yet
+belum
+@@ fb360f9c
+EN> yes
+ya
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>kamu ketik /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Percakapan baru membaca<br/>buku catatan dan tiga<br/>pertukaran terakhirmu
+@@ 862975d4
+EN> What it saves you
+Apa yang dihematnya untukmu
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Menjelaskan ulang.** Percakapan baru dimulai dari buku catatan, jadi kamu tidak perlu menceritakan proyek lagi, dan Claude tidak menghabiskan balasan pertamanya untuk mencari tahu posisi terkini.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**Percakapan yang membengkak.** Claude membaca ulang seluruh percakapan sebelum setiap balasan, jadi percakapan panjang makin mahal setiap kali dan makin kacau. PersiAlgo memberi tahu kapan sebaiknya mulai dari awal, dan tidak ada yang penting yang hilang saat kamu melakukannya.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**Yang dibuang saat pemadatan.** Saat percakapan penuh, Claude Code memadatkannya: ia menulis ringkasannya sendiri tentang yang sebelumnya, dan detail yang kamu butuhkan bisa hilang. Dengan PersiAlgo kamu memulai ulang di saat yang tepat, dan apa yang terbawa ditulis dengan sengaja, di tempat yang bisa kamu baca dan perbaiki. Kalau pemadatan tetap terjadi, Claude membaca buku catatan lagi bersama pesanmu berikutnya.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**Membaca terlalu banyak.** Claude mulai dari beberapa file kecil dan membuka hal lain hanya kalau pertanyaanmu membutuhkannya. Ia mencari di buku harian alih-alih membacanya utuh.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Percakapan yang tidak selaras.** Beberapa percakapan yang terbuka di satu proyek berbagi satu buku catatan, bergantian memperbaruinya, dan melihat pekerjaan terbaru satu sama lain, jadi semuanya tetap sepaham.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+PersiAlgo menimbang kedua sisi: beberapa token layak dipakai kalau itu menghindarkanmu dari menjelaskan ulang, dan tidak ada yang dimuat "untuk jaga-jaga".
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Apa bedanya dengan memori Claude sendiri?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude sudah mengingat beberapa hal. PersiAlgo mengerjakan tugas yang berbeda, dan berjalan berdampingan dengan yang lain. Kamu tidak perlu mematikan apa pun.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Memori aplikasi Claude (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Memori Claude Code sendiri
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Dibuat untuk**
+@@ 1233042a
+EN> Chatting in the Claude app
+Mengobrol di aplikasi Claude
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, di semua proyekmu
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, satu proyek dalam satu waktu
+@@ 0edd5e67
+EN> **What it keeps**
+**Apa yang disimpan**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Topik tentang dirimu: peranmu, preferensimu, pekerjaanmu yang sedang berjalan
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+Aturan yang kamu tulis untuk Claude (CLAUDE.md), dan catatan yang disimpan Claude tentang dirimu dan proyekmu
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Posisi proyek ini saat ini, keputusan dan alasannya, apa yang salah, dan buku harian kata demi kata dari setiap pertukaran
+@@ c9f456f0
+EN> **Where it's kept**
+**Di mana disimpan**
+@@ 61bb976d
+EN> In your Claude account
+Di akun Claude-mu
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md ada di proyekmu. Catatan Claude sendiri ada di folder tersembunyi di folder home-mu
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Folder `persi` di dalam proyekmu, tepat di samping pekerjaanmu
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Percakapan baru dimulai dengan**
+@@ 14d3e08f
+EN> What it remembers about you
+Apa yang diingatnya tentang dirimu
+@@ 9f844df4
+EN> Your rules and Claude's notes
+Aturanmu dan catatan Claude
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+Keadaan proyek saat ini, ditambah tiga pertukaran terakhirmu
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Memberi tahu kapan mulai dari awal**
+@@ 7980a88e
+EN> ❌ No
+❌ Tidak
+@@ df551d07
+EN> ✅ Yes
+✅ Ya
+@@ 47eec441
+EN> **Improves itself**
+**Memperbaiki dirinya sendiri**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Menyarankan perubahan pada dirinya sendiri, dan kamu menyetujui satu per satu
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Singkatnya: memori Claude adalah tentang **kamu**. PersiAlgo adalah tentang **proyeknya**: posisinya hari ini, apa yang sudah diputuskan, dan apa yang berikutnya.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+Lalu apa bedanya dengan alat memori lain?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Orang sudah menemukan banyak cara untuk memberi asisten AI sebuah memori. Kebanyakan masuk ke salah satu dari empat jenis.
+@@ 4fc3ace4
+EN> Compare the four kinds
+Bandingkan keempat jenis
+@@ e00ac23f
+EN> Kind
+Jenis
+@@ eb01bf04
+EN> Examples
+Contoh
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+Dibandingkan dengan PersiAlgo
+@@ bd9e0d28
+EN> **Rules files you write**
+**File aturan yang kamu tulis**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, aturan Cursor
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+File teks berisi instruksi yang dibaca asisten di awal
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Bagus untuk aturan jangka panjang seperti "always reply in British English". File ini tidak melacak sampai mana pekerjaanmu, kecuali kamu menulis ulang sendiri. PersiAlgo menambahkan satu baris ke CLAUDE.md dan menyimpan bagian yang berubah di `persi`
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**File buku catatan yang kamu minta untuk diperbarui**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Memory Bank milik Cline
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Segelintir file teks. Kamu bilang "update memory bank" saat ingin menyegarkannya
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+Kerabat terdekat PersiAlgo: file biasa yang bisa kamu baca. Bedanya: PersiAlgo memperbarui buku catatannya sambil jalan tanpa diminta, menulis buku harian sendiri, dan memberi tahu kapan mulai dari awal
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Catatan yang disimpan asisten sendiri**
+@@ e270aed7
+EN> Claude Code's auto memory
+Memori otomatis Claude Code
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Asisten memutuskan apa yang disimpan, di folder tersembunyi di luar proyekmu
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Tanpa perawatan sama sekali, tapi tidak terlihat. Buku catatan PersiAlgo ada di dalam proyek, tempat kamu bisa melihatnya, mengeditnya, dan membawanya
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Database memori**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+Plugin claude-mem. Untuk developer yang membuat aplikasi: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Merekam apa yang terjadi ke dalam database dan mengambil kembali bagian yang relevan nanti
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Kuat dan otomatis, tapi kamu tidak bisa begitu saja membukanya dan memperbaiki satu baris, dan sebagian butuh perangkat lunak tambahan yang berjalan di latar belakang. PersiAlgo hanya file teks biasa, tidak lebih
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+Yang membuat PersiAlgo berbeda adalah kombinasinya: buku catatan yang bisa kamu baca, selalu diperbarui untukmu, hanya memuat yang relevan, memberi tahu kapan mulai dari awal, dan makin baik dengan persetujuanmu.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Bisakah aku memakainya bersama yang lain?** File aturan dan memori Claude sendiri: bisa, PersiAlgo dibuat untuk berdampingan dengan keduanya. PersiAlgo meminta Claude menyimpan catatan proyek di `persi` dan fakta tentang dirimu di memori Claude sendiri, jadi tidak ada yang tersimpan dua kali. Plugin memori lain juga bisa, tapi berarti dua sistem memuat catatan di awal setiap percakapan, artinya Claude membaca lebih banyak dan mungkin catatan yang sama ada di dua tempat. Coba satu per satu.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Apakah aman? Berapa biayanya?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **Buku catatanmu tetap di komputermu.** Isinya file teks biasa di folder proyekmu. Buka, baca, edit sesukamu.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo tidak pernah mengirim apa pun ke mana pun dengan sendirinya.** Satu-satunya yang bisa keluar dari komputermu adalah ide perbaikan yang kamu pilih untuk dibagikan. Kamu melihat teks persisnya dulu, dan tidak ada yang terkirim tanpa persetujuanmu.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Gratis dan open source** (lisensi AGPL). Kamu butuh Claude Code, yang tersedia di paket Claude berbayar (Pro ke atas). Paket gratis tidak menyertakannya.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Ringan.** Di awal setiap percakapan, Claude membaca paling banyak 10.000 karakter buku catatan, sekitar tiga halaman. Menulis buku harian tidak memakan biaya apa pun, karena PersiAlgo menulisnya tanpa meminta Claude.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Mudah dibatalkan.** Hapus folder `persi` dan proyeknya kembali seperti semula.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Kembali ke atas
+@@ a382319a
+EN> Try it in 5 minutes
+Coba dalam 5 menit
+@@ f92a011f
+EN> What you need
+Yang kamu butuhkan
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+**Aplikasi desktop Claude** untuk Mac atau Windows ([unduh](https://claude.com/download)), sudah masuk ke akunmu.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+**Paket Claude berbayar** (Pro atau lebih tinggi). Claude Code tidak termasuk dalam paket gratis.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Tab **Code** di aplikasi itu. Itulah Claude Code: bagian Claude yang bekerja dengan file di sebuah folder di komputermu.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Hanya Claude Code.** PersiAlgo adalah plugin Claude Code, jadi berjalan di tab Code aplikasi desktop Claude dan di Claude Code dalam terminal. Tidak berjalan di Chat aplikasi atau di claude.ai, yang tidak menjalankan plugin Claude Code.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Pasang (sekali saja)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+Di tab Code, klik **+** di samping kotak pesan, lalu **Plugins**.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Pilih **Add marketplace** lalu ketik `kuialek/persialgo`. (Marketplace adalah daftar plugin; yang ini berisi PersiAlgo.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Pasang plugin **persialgo**.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Pasang untuk dirimu sendiri.** Tekan **Install** langsung, atau pilih **Install for me** dari menunya, supaya PersiAlgo ada di semua proyekmu. Dua pilihan lainnya, **Install for project (shared)** dan **Install for project (personal)**, memasang PersiAlgo di satu folder saja, dan bilah untuk menyalakannya tidak pernah muncul di tempat lain.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+Plugin yang satunya, **appbuildalgo**, bisa kamu lewati dulu ([apa itu](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Pakai Claude Code di terminal?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Buat proyek latihan
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+Proyek hanyalah sebuah folder. Buat folder kosong, misalnya `trip-planner` di Documents-mu. Lalu mulai sesi baru di tab Code: klik kontrol folder proyek, di samping pemilih lingkungan, lalu pilih foldermu. (Pilih di sana, di aplikasi. Mengetik path folder di terminal tidak membukanya.) Pilih `trip-planner` itu sendiri, bukan Documents: [kenapa ini penting](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Nyalakan PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Sebuah bilah di atas kotak pesan bertuliskan **PersiAlgo isn't on in this project**. Tekan **Turn on**.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Kalau tidak terjadi apa-apa:** ketik `/persialgo:init` lalu tekan Enter. (Ini terjadi di versi 0.2.0 dan sudah diperbaiki di 0.2.1.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude bertanya apakah kamu mau edisi **Lite** atau **Obsidian**. Jawab Lite ([apa bedanya?](#lite-or-obsidian)). Lalu ia mengajukan paling banyak tiga pertanyaan singkat: proyeknya tentang apa, apa yang sedang kamu kerjakan, dan apa pun yang tidak boleh ia lakukan. Satu kalimat untuk masing-masing sudah cukup.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Lihat ia mengingat
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Ceritakan sesuatu pada Claude, misalnya: *"Aku merencanakan empat hari di Lisbon bulan Mei. Anggaran €800. Aku tidak suka museum."* Ngobrol tentang itu sebentar.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Ketik `/clear` lalu tekan Enter. Ini memulai percakapan baru: percakapan lama hilang dari pandangan Claude.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Tanyakan: *"Tadi kita sampai mana?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude menjawab dari buku catatan: Lisbon, Mei, €800, tanpa museum. Itulah PersiAlgo bekerja. 🎉
+@@ cda688a9
+EN> What you'll see
+Yang akan kamu lihat
+@@ 525f61b6
+EN> Where
+Di mana
+@@ 4d1860c5
+EN> What it says
+Tulisannya
+@@ 57e2a7ce
+EN> What it means
+Artinya
+@@ 6b924ce2
+EN> Above the message box
+Di atas kotak pesan
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** dengan dua tombol, **Turn on** dan **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo sudah terpasang tapi belum menyala di folder ini
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Di atas kotak pesan, sebelum pesan pertamamu
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** dengan **Standard**, **All recent** dan **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+Kamu punya percakapan lain di proyek ini. Standard memuat daftar singkatnya (dan, setelah `/clear`, bagian akhir percakapan yang kamu bersihkan); All recent memuat pertukaran terbarunya; None tidak memuat apa-apa. Kalau diabaikan, Standard yang berlaku
+@@ c17dfc6f
+EN> Below the message box
+Di bawah kotak pesan
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Sudah menyala. Angka pertama menghitung pertukaranmu sejak terakhir kali kamu mulai dari awal; angka kedua menunjukkan seberapa penuh percakapan ini
+@@ 05f2b971
+EN> At the end of a reply
+Di akhir sebuah balasan
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Saat yang tepat untuk memulai percakapan baru
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude punya ide untuk memperbaiki PersiAlgo itu sendiri. Jawab ya atau tidak
+@@ 8106c4f9
+EN> In your project folder
+Di folder proyekmu
+@@ f0978acd
+EN> A new **persi** folder
+Folder **persi** baru
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+Buku catatannya ([isinya apa](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Pemakaian sehari-hari
+@@ 9e890bfc
+EN> The rhythm
+Ritmenya
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Buka folder proyekmu** di tab Code dan mengobrol seperti biasa.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Saat Claude bilang ↻ Good reset point, ketik `/clear`.** Claude mengatakannya saat tugas selesai, saat kamu ganti topik, atau saat percakapan sudah panjang (PersiAlgo mengingatkannya setelah 12 pertukaran, atau saat percakapan sudah setengah penuh). Tidak ada yang penting yang hilang.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Kembali kapan saja,** besok atau bulan depan, dan tanya *"Tadi kita sampai mana?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Pakai satu folder untuk satu proyek. Masing-masing punya buku catatannya sendiri.
+@@ d02a796c
+EN> Open the project's own folder
+Buka folder milik proyek itu sendiri
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo bekerja di folder tempat sesimu dibuka, dan menyimpan buku catatan (`persi`) tepat di dalamnya. Jadi selalu buka folder milik proyek itu sendiri, misalnya `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+bukan folder di atasnya
+@@ 01c4efd8
+EN> open this one
+buka yang ini
+@@ 260abb98
+EN> the notebook lives here
+buku catatan tinggal di sini
+@@ dac3f2e1
+EN> not a folder inside it
+bukan folder di dalamnya
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Bukan folder di atasnya** (`~/Documents`). PersiAlgo akan menyimpan satu buku catatan untuk semua isi Documents, mencampur proyek-proyekmu, dan tidak akan melihat buku catatan di dalam `trip-planner`.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**Bukan folder di dalamnya** (`~/Documents/trip-planner/photos`). PersiAlgo mencari buku catatan di `photos`, tidak menemukannya, lalu menawarkan untuk menyala di sana, yang akan memulai buku catatan kedua. Kalau kamu melihat **PersiAlgo isn't on in this project** di folder yang kamu tahu sudah menyala, kemungkinan kamu membuka folder yang salah.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+Kamu bisa membuka beberapa percakapan di satu proyek sekaligus. Masing-masing punya buku harian dan hitungannya sendiri, dan mereka berbagi buku catatan: bergantian mengubah `state.md`, dan Claude diberi tahu saat percakapan lain mengubahnya.
+@@ 45e5f3f7
+EN> Commands
+Perintah
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Tidak perlu dihafal. Selain `/clear` dan `/persialgo:scout`, kamu juga bisa meminta dengan kata-kata biasa, seperti *"nyalakan PersiAlgo di sini"* atau *"kirim ide itu ke proyek PersiAlgo"*.
+@@ 3e580198
+EN> Type this
+Ketik ini
+@@ 729788c9
+EN> When to use it
+Kapan dipakai
+@@ 52712562
+EN> Who can start it
+Siapa yang bisa memulai
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+Tombol **Turn on**, atau `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Membuat buku catatan `persi` di folder ini dan mengajukan beberapa pertanyaan untuk mengisinya
+@@ 6e45d337
+EN> Once per project
+Sekali per proyek
+@@ f175f22d
+EN> You, or Claude when you ask
+Kamu, atau Claude saat kamu minta
+@@ ad0caf6c
+EN> **Not in this project** button
+Tombol **Not in this project**
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Menyembunyikan bilah penyala di folder ini untuk seterusnya
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Untuk folder yang tidak butuh buku catatan. Kamu masih bisa mengetik `/persialgo:init` di sana nanti
+@@ 905cb326
+EN> You
+Kamu
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Memulai percakapan baru. Buku catatan tetap ada
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Saat Claude bilang ↻ Good reset point, atau saat kamu beralih ke hal lain
+@@ d3b4512e
+EN> **Only you**
+**Hanya kamu**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+Mengubah apa yang salah menjadi saran untuk memperbaiki PersiAlgo, atau menjalankan saran yang sudah kamu setujui
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+Setelah kamu bilang ya pada sebuah **PersiAlgo proposal**, atau sesekali untuk meninjau apa yang salah
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Kamu, atau Claude saat kamu bilang ya
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Mengirim satu ide perbaikan ke proyek PersiAlgo di GitHub, setelah pemeriksaan privasi dan persetujuanmu ([detail](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Saat kamu ingin PersiAlgo milik semua orang ikut membaik
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Mencari di web apa yang baru di alat-alat AI dan membahas bagaimana PersiAlgo bisa memanfaatkannya. Hanya menyarankan; tidak pernah mengubah apa pun
+@@ 01f8ce19
+EN> Now and then, say once a month
+Sesekali, misalnya sebulan sekali
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Hanya kamu**: ketik sendiri
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *apa yang mau dibuat*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Membangun sebuah fitur langkah demi langkah, dengan pemeriksaan di sepanjang jalan ([add-on](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Pekerjaan membangun yang lebih besar, kalau kamu memasang add-on-nya
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Isi folder persi
+@@ 2c3cafa4
+EN> File
+File
+@@ f8c94a3b
+EN> What it is
+Apa itu
+@@ 0c37e93b
+EN> Can you edit it?
+Boleh kamu edit?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Satu halaman: proyeknya tentang apa, apa yang sedang terjadi, apa berikutnya, pertanyaan terbuka, hal yang harus dihindari. Claude memperbaruinya seiring pekerjaan berjalan
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Ya. Kalau ada yang salah, perbaiki, atau beri tahu Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Rambu untuk Claude: "kalau kita membahas X, lihat Y". Claude membuka sebuah file hanya saat rambunya cocok, jadi ia tidak membaca semuanya setiap kali
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Ya. Atau bilang *"tambahkan rambu: kalau kita membahas anggaran, lihat budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+Buku harian keputusan dan alasannya. Hanya ditambah, tidak diubah
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Tambahkan kalau mau; jangan menulis ulang baris lama
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+Hal-hal yang salah, seperti Claude salah paham atau mengulang pekerjaan. PersiAlgo belajar darinya
+@@ a74c6d6c
+EN> Add if you like
+Tambahkan kalau mau
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Tiga pertukaran terbaru dari semua percakapanmu di sini, ditulis otomatis
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Biarkan saja: PersiAlgo yang menulisnya
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Buku harian kata demi kata dari setiap pertukaran, satu file per percakapan per hari
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+Seberapa banyak yang dimuat PersiAlgo di awal setiap percakapan (`limits`, dalam karakter, 500 sampai 30.000), dan apa yang dimuatnya dari percakapanmu yang lain (`recentAtStart`: `auto`, `all` atau `none`). Batas yang lebih tinggi memakan lebih banyak token di setiap percakapan
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Ya. Proyek yang dimulai sebelum 0.2.2 belum punya: salin dari template, atau minta Claude
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Opsional. Kalau ada, PersiAlgo tidak pernah menawarkan untuk membagikan apa pun dari proyek ini
+@@ 83f68034
+EN> Create or delete it
+Buat atau hapus
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Opsional. Menyalakan edisi Obsidian
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite atau Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (bawaan): file teks biasa. Bisa dibuka di aplikasi apa pun, dan GitHub menampilkannya dengan rapi.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: file yang sama, ditambah peta pikiran dari rambu-rambumu (`persi/map.canvas`) untuk aplikasi catatan [Obsidian](https://obsidian.md). PersiAlgo menggambarnya ulang setelah setiap balasan. Untuk beralih, tambahkan atau hapus `persi/OBSIDIAN.md`.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Kedua edisi memakai buku catatan yang sama, jadi setiap perbaikan membantu keduanya.
+@@ 47a49c81
+EN> Private projects
+Proyek pribadi
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+PersiAlgo sendiri tidak pernah mengirim buku catatanmu ke mana pun.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Kalau proyekmu ada di git dan kamu push ke suatu tempat, `state.md`, `decisions.md` dan halaman buku catatan lainnya ikut terbawa, karena itu bagian dari proyek. Buku harian kata demi kata (`log/`, `thread.md`) secara bawaan tetap di komputermu.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Tidak mau pernah ditanya soal berbagi dari sebuah proyek? Jawab **Never from this project** saat ditanya, atau buat `persi/PRIVATE.md`.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Add-on: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Untuk membuat aplikasi atau kode. Kamu jelaskan apa yang kamu mau, lalu empat pembantu bekerja bergiliran:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Kritikus<br/>memeriksa rencana,<br/>menanyakan hal yang belum jelas
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Pembangun<br/>membuatnya
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Pemeriksa<br/>mengujinya
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+gagal (sampai 3 putaran)
+@@ 3132c207
+EN> passes
+lolos
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Pencatat<br/>menuliskan apa yang dikerjakan
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Sebelum langkah berisiko, ia bertanya padamu, memakai daftar yang kamu kendalikan di `persi/APPROVALS.md`. Ia butuh PersiAlgo menyala di proyek. Pasang **appbuildalgo** dari marketplace yang sama, lalu ketik `/appbuildalgo:build` dan sebutkan apa yang ingin dibuat.
+@@ 493dcd1a
+EN> Turning it off
+Mematikannya
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**Di satu proyek:** hapus atau ganti nama folder `persi`. PersiAlgo juga menambahkan satu baris di `CLAUDE.md` yang menunjuk ke buku catatan; baris itu juga boleh kamu hapus.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Di mana pun:** klik **+** → **Plugins** → **Manage plugins**, cari persialgo dan hapus. Aplikasi bertanya **Remove plugin?** sebelum mencopot apa pun. Menghapus marketplace **persialgo** melakukan hal yang sama dalam satu langkah, karena menghapus marketplace juga mencopot plugin-pluginnya. Di terminal: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Kalau ada yang terasa janggal
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Turn on tidak berbuat apa-apa:** ketik `/persialgo:init` lalu tekan Enter. Memperbarui PersiAlgo ke 0.2.1 atau lebih baru memperbaiki tombolnya.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Tidak ada baris "PersiAlgo on" di bawah kotak pesan:** baris itu hanya muncul di folder tempat PersiAlgo menyala. Ketik `/clear` dan lihat lagi setelah balasan Claude berikutnya.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo tidak muncul di proyekku yang lain:** kemungkinan ia hanya dipasang untuk satu proyek. Hapus, lalu pasang lagi dengan **Install** atau **Install for me**.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Claude sepertinya lupa sesuatu:** tanya *"Apa isi persi/state.md?"* Kalau Claude menjawab tanpa membuka filenya, PersiAlgo bekerja dan halamannya cuma belum diperbarui. Bilang *"perbarui state.md dengan posisi kita sekarang"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Masih buntu?** Tanya Claude *"Apakah PersiAlgo dimuat di percakapan ini?"* Ia bisa melihat apakah buku catatan PersiAlgo sudah sampai.
+@@ 54135155
+EN> Make it yours
+Jadikan milikmu
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Ada tiga langkah, dan kamu bisa berhenti di mana saja.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Bentuk sambil jalan (tanpa pengaturan)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Jawab usulan.** Setiap **PersiAlgo proposal: … Approve?** berasal dari sesuatu yang salah bagimu. Kalau kamu bilang ya, Claude menjalankan `/persialgo:improve`. PersiAlgo yang terpasang diganti di setiap pembaruan, jadi ia tidak bisa mengubah dirinya sendiri. Sebagai gantinya, Claude menawarkan untuk mengirim ide itu ke proyek (langkah 2). Begitu kamu punya salinan sendiri (langkah 3), satu ya langsung mengubah salinanmu.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Tambahkan rambu** ke `CONTEXT-MAP.md` untuk file yang sering kamu buka lagi.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Jalankan `/persialgo:scout`** sesekali untuk tahu apa yang baru di alat-alat AI yang bisa membantu.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Bagikan ide kembali
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Saat kamu menyetujui sebuah usulan, PersiAlgo bisa mengirimnya ke proyek sebagai ide publik (sebuah "issue" GitHub) yang bisa dibaca siapa saja. Dengan begitu setiap salinan membantu memperbaiki PersiAlgo.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude bertanya dulu, dan menunjukkan teks persisnya sebelum apa pun terkirim. Setiap ya berlaku untuk satu ide.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+Teksnya menjelaskan masalah dengan istilah umum saja. Pemeriksaan bawaan menangkap path file, nama proyek dan nama orang, alamat email, tautan, dan kunci, lalu menghapusnya sebelum kamu ditanya.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Kamu sendiri yang mengirimnya: Claude memberimu tautan ke halaman GitHub yang sudah terisi, dan tidak ada yang terkirim sampai kamu menekan **Submit**. Kamu butuh akun GitHub gratis. (Kalau kamu memakai alat baris perintah GitHub, Claude bisa mengirimkannya untukmu setelah kamu bilang ya.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Punya salinan sendiri
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Punya salinan sendiri berarti satu ya pada usulan langsung mengubah PersiAlgo-mu, kamu yang menentukan apa yang masuk, dan kamu bisa membagikan versimu ke orang lain.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Kenapa salinan di komputermu, bukan cuma di GitHub:** saat kamu memasang plugin, aplikasi menyimpan salinannya sendiri dan menggantinya di setiap pembaruan, jadi PersiAlgo tidak bisa mengubah salinan itu. Untuk memperbaiki diri, PersiAlgo butuh salinan yang dimuat aplikasi langsung dari folder milikmu. Fork-mu di GitHub adalah tempat salinan itu dicadangkan dan dibagikan.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**Lisensinya dengan bahasa sederhana:** kamu boleh memakai PersiAlgo, mengubahnya, dan membagikannya. Kalau kamu membagikan versi yang sudah diubah, bagikan dengan lisensi yang sama (AGPL-3.0-or-later), beserta kode sumbernya. Kalau kamu menjalankan versi yang sudah diubah untuk orang lain lewat jaringan, misalnya di dalam layanan online, tawarkan juga kode sumbernya kepada mereka.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Kamu butuh** akun GitHub gratis.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Buat salinanmu di GitHub.** Buka [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) lalu tekan **Fork**. Sekarang kamu punya `github.com/YOUR-NAME/persialgo`.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Biarkan Claude menyiapkannya.** Buka tab Code di folder mana saja dan bilang:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Aku sudah fork PersiAlgo ke github.com/YOUR-NAME/persialgo. Unduh ke folder bernama persialgo di folder home-ku, dan atur supaya aplikasi Claude memuat salinanku, bukan yang terpasang. Jelaskan setiap langkah sebelum kamu melakukannya.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude akan mengunduh salinanmu dan menautkan folder pluginnya ke `~/.claude/skills/`, tempat aplikasi mengambil plugin pribadi di setiap sesi baru. Ia juga akan mencopot PersiAlgo yang terpasang: selama yang itu masih terpasang, yang itu didahulukan dan salinanmu diabaikan.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Cek apakah berhasil.** Mulai percakapan baru dan tanya *"Salinan PersiAlgo yang mana yang dimuat?"* Claude bisa melihat folder asal ia dimuat. Perubahan pada salinanmu berlaku mulai percakapan barumu berikutnya.
+@@ c3153c64
+EN> **From then on:**
+**Sejak itu:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Saat kamu bilang ya pada sebuah usulan, Claude mengubah salinanmu dan menyimpannya sebagai langkah yang bisa kamu batalkan. Percakapan berikutnya memakai versi baru.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Untuk menyimpan perubahanmu di GitHub, bilang *"push perubahan PersiAlgo-ku ke fork-ku"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Untuk menawarkan perubahan ke proyek asli, bilang *"buka pull request untuk perubahan itu"*. Aturan privasi yang sama dengan berbagi berlaku.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Untuk mengambil yang terbaru dari proyek asli, bilang *"ambil perubahan terbaru dari kuialek/persialgo dan beri tahu aku apa yang berubah"*.
+@@ b9e3611c
+EN> Sharing your version with others
+Membagikan versimu ke orang lain
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Mereka menambahkan `YOUR-NAME/persialgo` sebagai marketplace dan memasang **persialgo** dari situ, sama seperti di [Pasang](#1-install-it-once). Di terminal, cukup satu baris: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Kalau mereka sudah punya PersiAlgo, mereka menghapus marketplace **persialgo** dulu, seperti di [Mematikannya](#turning-it-off) (atau `/plugin marketplace remove persialgo` di terminal). Marketplace-mu bernama sama dengan yang asli, dan Claude Code tidak mau menambahkan marketplace kedua dengan nama yang sudah dipakai. Menghapusnya mencopot PersiAlgo, tapi proyek-proyek mereka tetap menyimpan folder `persi`, jadi catatan mereka tetap ada. Untuk kembali ke yang asli nanti, mereka melakukan hal yang sama dengan `kuialek/persialgo`.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Setiap perubahan butuh nomor versi baru, kalau tidak orang yang memasang versimu tidak akan mendapatkannya.
+@@ f18d0d18
+EN> For developers
+Untuk developer
+@@ 972ad8d8
+EN> Layout
+Struktur
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Cara kerjanya, dan bintang penunjuk arah yang dipakai untuk menilai setiap perubahan: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Apa yang disampaikan ke Claude di setiap giliran: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Aturan yang tidak akan pernah bisa disentuh oleh perbaikan diri: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Menjalankan dari clone
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` adalah flag terminal untuk satu sesi saja. Di aplikasi desktop, tautkan folder plugin ke `~/.claude/skills/` sebagai gantinya: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Ia dimuat sebagai `persialgo@skills-dir` di setiap sesi baru, baik di aplikasi maupun terminal. Apa pun caranya, copot dulu salinan dari marketplace: plugin terpasang dengan nama yang sama didahulukan, dan salinan lainnya dilewati. Di dalam clone, `/persialgo:improve` mengubah usulan yang disetujui menjadi commit dengan entri CHANGELOG dan kenaikan versi patch.
+@@ 39fdec11
+EN> Tests
+Tes
+@@ 6f6926d2
+EN> Releasing
+Merilis
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` menetapkan sebuah versi, yang mengunci salinan terpasang ke versi itu: perubahan baru sampai ke pengguna saat versinya naik. Marketplace pihak ketiga secara bawaan tidak memperbarui diri otomatis, jadi pengguna memperbaruinya sendiri (di layar Plugins aplikasi, atau `claude plugin update persialgo@persialgo`), lalu menjalankan `/reload-plugins` atau memulai ulang.
+@@ 4ee354d0
+EN> Project memory layout
+Struktur memori proyek
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Fungsi setiap file di <code>persi/</code>, dan mana yang diabaikan git
+@@ eefea826
+EN> Troubleshooting (technical)
+Pemecahan masalah (teknis)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+Sejak v0.2 PersiAlgo berjalan di dalam Claude Code sebagai mod dan tidak butuh Node.js, jadi error "node not found" tidak mungkin berasal darinya.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+Di sesi terminal, `/context` setelah `/clear` menunjukkan seberapa kecil memori yang dimuat ulang, dan `claude --debug` mencatat setiap hook PersiAlgo yang gagal.
+@@ 8ad8302d
+EN> Translations
+Terjemahan
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+README bahasa Inggris adalah acuannya. Terjemahan di [`i18n/`](i18n) mengikuti bagian-bagiannya satu per satu, dan mempertahankan perintah, nama file, dan tautan persis seperti di sana. Terjemahan bisa tertinggal: kalau berbeda, yang benar adalah versi bahasa Inggris. Menemukan kesalahan dalam bahasamu? Buka issue atau pull request.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Status setiap terjemahan, dan cara memeriksa atau memperbaruinya: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Berkontribusi
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md). Kontribusi masuk dengan lisensi yang sama, setiap pull request menyebutkan gesekan yang diperbaikinya, perilaku baru dinilai dengan bintang penunjuk arah (jangan kehilangan apa pun yang penting, jangan memuat apa pun yang tidak penting), dan tidak boleh ada yang bertentangan dengannya, dan issue adalah daftar usulan publik.
+@@ 3229609e
+EN> License
+Lisensi
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, versi 3 atau versi apa pun setelahnya). Lihat [LICENSE](LICENSE). Versi sampai 0.2.2 dirilis di bawah GPL-3.0-or-later, dan tetap di bawahnya.

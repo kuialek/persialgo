@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Tiếng Việt (vi)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+Bản dịch từ README tiếng Anh với sự hỗ trợ của AI. Các nút và thông báo trên màn hình được giữ nguyên tiếng Anh, đúng như bạn sẽ thấy. Bản tiếng Anh là bản gốc và có thể mới hơn.
+@@ meta.check
+**Cần người bản ngữ kiểm tra.** Chưa có người bản ngữ nào kiểm tra bản dịch này. Nếu thấy chỗ nào đọc không ổn, hãy mở một issue hoặc pull request.
+@@ meta.translated_for
+Dịch cho PersiAlgo {version}.
+@@ meta.stale
+Số đoạn vẫn hiện bằng tiếng Anh do thay đổi gần đây: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude hay quên. PersiAlgo đưa cho nó một cuốn sổ.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Những cuộc trò chuyện dài với Claude trở nên chậm và rối, còn cuộc trò chuyện mới thì bắt đầu từ con số không. PersiAlgo giữ một cuốn sổ ngắn cho mỗi dự án, trong một thư mục trên máy tính của bạn: bạn đang làm gì, bạn đã quyết định gì, việc tiếp theo là gì. Mỗi cuộc trò chuyện mới đều bắt đầu bằng việc đọc nó. Nhờ vậy bạn có thể bắt đầu lại bao nhiêu lần tùy thích, và không bao giờ phải giải thích lại mọi thứ.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+Mọi thứ trong PersiAlgo đều theo một quy tắc: **không đánh mất điều gì quan trọng, không nạp điều gì không cần.** Mỗi chữ Claude đọc đều tốn thời gian và token, và mỗi phút bạn dành để giải thích lại cũng vậy. PersiAlgo giữ công việc của bạn liền mạch từ cuộc trò chuyện này sang cuộc trò chuyện kế tiếp, và đồng bộ khi nhiều cuộc cùng mở, trong khi Claude đọc ít nhất có thể. ([Nó giúp bạn tiết kiệm gì](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+Nó cũng nhận ra điều gì trục trặc và đề xuất cách tự cải thiện. Không có gì thay đổi nếu bạn chưa đồng ý.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+Phiên bản 0.2, vẫn đang thử nghiệm. Hãy chờ đợi thay đổi.
+@@ 7a150285
+EN> **Where do you want to start?**
+**Bạn muốn bắt đầu từ đâu?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Chỉ tò mò thôi: đây là gì?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Tôi muốn thử (khoảng 5 phút)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [Tôi đang dùng nó cho dự án của mình](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Tôi muốn có phiên bản PersiAlgo của riêng mình](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Tôi là lập trình viên](#for-developers)
+@@ ca032b58
+EN> What it does
+Nó làm gì
+@@ b625409a
+EN> Without PersiAlgo
+Không có PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+Có PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Bạn làm việc với Claude về một thứ trong một tiếng. Cuộc trò chuyện dài ra, Claude bắt đầu mất mạch, và mỗi câu trả lời tốn kém hơn vì lần nào Claude cũng đọc lại cả cuộc trò chuyện. Bạn mở cuộc trò chuyện mới, và Claude chẳng biết bạn đang làm gì.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Trong lúc bạn làm, Claude giữ một bản tóm tắt một trang về tình hình hiện tại, kèm một cuốn nhật ký quyết định. Khi một việc xong, Claude nói <b>"↻ Good reset point"</b>. Bạn mở cuộc trò chuyện mới, và Claude tiếp tục từ chỗ bạn dừng lại, vì nó bắt đầu từ cuốn sổ chứ không phải từ cuộc trò chuyện cũ.
+@@ 1dd6a17c
+EN> How it works
+Cách hoạt động
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Bạn trò chuyện với Claude
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude cập nhật cuốn sổ<br/>trong lúc làm
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Xong việc, hay cuộc<br/>trò chuyện đã quá dài?
+@@ 3a230353
+EN> not yet
+chưa
+@@ fb360f9c
+EN> yes
+rồi
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>bạn gõ /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Cuộc trò chuyện mới đọc<br/>cuốn sổ và ba lượt trao đổi<br/>gần nhất của bạn
+@@ 862975d4
+EN> What it saves you
+Nó giúp bạn tiết kiệm gì
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Giải thích lại.** Cuộc trò chuyện mới bắt đầu từ cuốn sổ, nên bạn không phải kể lại dự án, và Claude không phải mất mấy câu trả lời đầu để tìm hiểu mọi thứ đang ở đâu.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**Cuộc trò chuyện phình to.** Claude đọc lại cả cuộc trò chuyện trước mỗi câu trả lời, nên cuộc trò chuyện dài mỗi lần một tốn hơn và rối hơn. PersiAlgo báo cho bạn khi nào nên bắt đầu lại, và không mất gì quan trọng khi bạn làm vậy.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**Những gì bị nén mất.** Khi một cuộc trò chuyện đầy, Claude Code sẽ nén nó: tự viết bản tóm tắt những gì đã qua, và các chi tiết bạn cần có thể biến mất. Với PersiAlgo, bạn bắt đầu lại vào đúng lúc, và những gì được mang sang đều được ghi lại có chủ đích, ở nơi bạn có thể đọc và sửa. Nếu việc nén vẫn xảy ra, Claude sẽ đọc lại cuốn sổ cùng tin nhắn tiếp theo của bạn.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**Đọc quá nhiều.** Claude bắt đầu từ vài tệp nhỏ và chỉ mở thứ khác khi câu hỏi của bạn cần đến. Nó tìm kiếm trong nhật ký thay vì đọc hết.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Các cuộc trò chuyện lệch nhau.** Nhiều cuộc trò chuyện mở trong cùng một dự án dùng chung một cuốn sổ, lần lượt cập nhật nó và thấy được công việc mới nhất của nhau, nên tất cả đều nắm cùng một tình hình.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+Nó cân nhắc cả hai phía: đáng bỏ ra vài token nếu chúng giúp bạn khỏi giải thích lại, và không có gì được nạp "cho chắc".
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Nó khác gì bộ nhớ riêng của Claude?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude vốn đã nhớ một số thứ. PersiAlgo làm một việc khác, và chạy song song với những cái kia. Bạn không cần tắt gì cả.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Bộ nhớ của ứng dụng Claude (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Bộ nhớ riêng của Claude Code
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Dành cho**
+@@ 1233042a
+EN> Chatting in the Claude app
+Trò chuyện trong ứng dụng Claude
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, trên mọi dự án của bạn
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, mỗi lần một dự án
+@@ 0edd5e67
+EN> **What it keeps**
+**Lưu gì**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Các chủ đề về bạn: vai trò, sở thích, công việc đang làm
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+Các quy tắc bạn viết cho Claude (CLAUDE.md), và các ghi chú Claude giữ về bạn và dự án của bạn
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Dự án này đang ở đâu ngay lúc này, các quyết định và lý do, điều gì trục trặc, và một nhật ký ghi nguyên văn mọi lượt trao đổi
+@@ c9f456f0
+EN> **Where it's kept**
+**Lưu ở đâu**
+@@ 61bb976d
+EN> In your Claude account
+Trong tài khoản Claude của bạn
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md nằm trong dự án của bạn. Ghi chú riêng của Claude nằm trong một thư mục ẩn ở thư mục chính của bạn
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Một thư mục `persi` bên trong dự án, ngay cạnh công việc của bạn
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Cuộc trò chuyện mới bắt đầu với**
+@@ 14d3e08f
+EN> What it remembers about you
+Những gì nó nhớ về bạn
+@@ 9f844df4
+EN> Your rules and Claude's notes
+Quy tắc của bạn và ghi chú của Claude
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+Trạng thái hiện tại của dự án, cùng ba lượt trao đổi gần nhất của bạn
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Báo khi nào nên bắt đầu lại**
+@@ 7980a88e
+EN> ❌ No
+❌ Không
+@@ df551d07
+EN> ✅ Yes
+✅ Có
+@@ 47eec441
+EN> **Improves itself**
+**Tự cải thiện**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Nó đề xuất thay đổi cho chính nó, và bạn duyệt từng cái
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Tóm lại: bộ nhớ của Claude là về **bạn**. PersiAlgo là về **dự án**: hôm nay nó đang ở đâu, điều gì đã được quyết định và việc tiếp theo là gì.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+Còn nó khác gì các công cụ bộ nhớ khác?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Người ta đã nghĩ ra nhiều cách để cho trợ lý AI có bộ nhớ. Phần lớn thuộc một trong bốn loại.
+@@ 4fc3ace4
+EN> Compare the four kinds
+So sánh bốn loại
+@@ e00ac23f
+EN> Kind
+Loại
+@@ eb01bf04
+EN> Examples
+Ví dụ
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+So với PersiAlgo
+@@ bd9e0d28
+EN> **Rules files you write**
+**Tệp quy tắc do bạn viết**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, quy tắc của Cursor
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+Một tệp văn bản chứa chỉ dẫn mà trợ lý đọc lúc bắt đầu
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Rất hợp cho các quy tắc lâu dài như "always reply in British English". Nó không theo dõi công việc của bạn đang tới đâu, trừ khi bạn tự viết lại. PersiAlgo thêm một dòng vào CLAUDE.md và giữ phần thay đổi trong `persi`
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**Tệp sổ tay bạn nhờ nó cập nhật**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Memory Bank của Cline
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Vài tệp văn bản. Bạn nói "update memory bank" khi muốn làm mới chúng
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+Họ hàng gần nhất của PersiAlgo: các tệp thường mà bạn đọc được. Điểm khác: PersiAlgo tự cập nhật cuốn sổ trong lúc làm mà không cần nhờ, tự ghi nhật ký, và báo cho bạn khi nào nên bắt đầu lại
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Ghi chú trợ lý tự giữ**
+@@ e270aed7
+EN> Claude Code's auto memory
+Bộ nhớ tự động của Claude Code
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Trợ lý tự quyết định lưu gì, trong một thư mục ẩn bên ngoài dự án của bạn
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Không cần chăm sóc gì, nhưng khuất tầm mắt. Cuốn sổ của PersiAlgo nằm trong dự án, nơi bạn có thể xem, sửa và mang theo
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Cơ sở dữ liệu bộ nhớ**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+Plugin claude-mem. Cho lập trình viên làm ứng dụng: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Ghi lại những gì xảy ra vào cơ sở dữ liệu và lấy lại các phần liên quan sau đó
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Mạnh và tự động, nhưng bạn không thể cứ thế mở ra sửa một dòng, và một số cần phần mềm bổ sung chạy nền. PersiAlgo chỉ là các tệp văn bản thường, không hơn
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+Điều làm PersiAlgo khác biệt là sự kết hợp: một cuốn sổ bạn đọc được, được cập nhật thay bạn, chỉ nạp những gì liên quan, báo khi nào nên bắt đầu lại, và tốt dần lên với sự đồng ý của bạn.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Tôi có dùng chung với những cái khác được không?** Tệp quy tắc và bộ nhớ riêng của Claude: được, PersiAlgo được làm để chạy cạnh chúng. Nó bảo Claude giữ ghi chú dự án trong `persi` và các thông tin về bạn trong bộ nhớ riêng của Claude, nên không có gì bị lưu hai lần. Dùng thêm một plugin bộ nhớ khác cũng được, nhưng khi đó hai hệ thống cùng nạp ghi chú lúc bắt đầu mỗi cuộc trò chuyện, nghĩa là Claude phải đọc nhiều hơn và có thể cùng một ghi chú nằm ở hai nơi. Hãy thử từng cái một.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Có an toàn không? Tốn bao nhiêu?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **Cuốn sổ của bạn ở lại trên máy tính của bạn.** Đó là các tệp văn bản thường trong thư mục dự án. Mở ra, đọc, sửa tùy ý.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo không bao giờ tự gửi gì đi đâu cả.** Thứ duy nhất có thể rời khỏi máy bạn là một ý tưởng cải tiến mà bạn chọn chia sẻ. Bạn thấy nguyên văn trước, và không có gì được gửi nếu bạn chưa đồng ý.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Miễn phí và mã nguồn mở** (giấy phép AGPL). Bạn cần Claude Code, có trong các gói trả phí của Claude (Pro trở lên). Gói miễn phí không có.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Nhẹ.** Đầu mỗi cuộc trò chuyện, Claude đọc tối đa 10.000 ký tự của cuốn sổ, khoảng ba trang. Ghi nhật ký không tốn gì, vì PersiAlgo tự viết mà không cần nhờ Claude.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Dễ gỡ bỏ.** Xóa thư mục `persi` là dự án trở lại như cũ.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Về đầu trang
+@@ a382319a
+EN> Try it in 5 minutes
+Thử trong 5 phút
+@@ f92a011f
+EN> What you need
+Bạn cần gì
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+**Ứng dụng Claude cho máy tính** trên Mac hoặc Windows ([tải về](https://claude.com/download)), đã đăng nhập.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+Một **gói Claude trả phí** (Pro trở lên). Claude Code không có trong gói miễn phí.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Thẻ **Code** trong ứng dụng đó. Đó chính là Claude Code: phần của Claude làm việc với các tệp trong một thư mục trên máy bạn.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Chỉ dùng trong Claude Code.** PersiAlgo là plugin của Claude Code, nên nó chạy trong thẻ Code của ứng dụng Claude cho máy tính và trong Claude Code ở terminal. Nó không chạy trong phần Chat của ứng dụng hay trên claude.ai, vì những nơi đó không chạy plugin của Claude Code.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Cài đặt (một lần)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+Trong thẻ Code, bấm **+** cạnh ô nhập tin nhắn, rồi bấm **Plugins**.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Chọn **Add marketplace** và gõ `kuialek/persialgo`. (Marketplace là một danh sách plugin; danh sách này có PersiAlgo.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Cài plugin **persialgo**.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Cài cho chính bạn.** Bấm thẳng **Install**, hoặc chọn **Install for me** trong menu của nó, để PersiAlgo có mặt trong mọi dự án của bạn. Hai lựa chọn còn lại, **Install for project (shared)** và **Install for project (personal)**, chỉ đặt PersiAlgo vào một thư mục, và thanh bật sẽ không bao giờ hiện ở nơi khác.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+Bạn có thể bỏ qua plugin kia, **appbuildalgo**, lúc này ([nó là gì](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Dùng Claude Code trong terminal?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Tạo một dự án tập dượt
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+Dự án chỉ là một thư mục. Tạo một thư mục trống, ví dụ `trip-planner` trong Documents. Rồi bắt đầu một phiên mới trong thẻ Code: bấm vào nút chọn thư mục dự án, cạnh nút chọn môi trường, và chọn thư mục của bạn. (Chọn ở đó, trong ứng dụng. Gõ đường dẫn thư mục vào terminal không mở được nó.) Chọn chính `trip-planner`, không phải Documents: [vì sao điều này quan trọng](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Bật PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Một thanh phía trên ô nhập tin nhắn ghi **PersiAlgo isn't on in this project**. Bấm **Turn on**.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Nếu không có gì xảy ra:** gõ `/persialgo:init` rồi nhấn Enter. (Lỗi này có ở phiên bản 0.2.0 và đã được sửa trong 0.2.1.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude hỏi bạn muốn bản **Lite** hay **Obsidian**. Hãy chọn Lite ([khác nhau thế nào?](#lite-or-obsidian)). Sau đó nó hỏi tối đa ba câu ngắn: dự án là gì, bạn đang làm gì, và điều gì nó không bao giờ được làm. Mỗi câu một dòng là đủ.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Xem nó ghi nhớ
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Kể với Claude điều gì đó, ví dụ: *"Tôi định đi Lisbon bốn ngày vào tháng Năm. Ngân sách €800. Tôi không thích bảo tàng."* Trò chuyện về nó một lúc.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Gõ `/clear` rồi nhấn Enter. Thao tác này bắt đầu một cuộc trò chuyện mới: cuộc cũ biến khỏi tầm nhìn của Claude.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Hỏi: *"Mình đang nói tới đâu rồi nhỉ?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude trả lời từ cuốn sổ: Lisbon, tháng Năm, €800, không bảo tàng. Đó là PersiAlgo đang làm việc. 🎉
+@@ cda688a9
+EN> What you'll see
+Những gì bạn sẽ thấy
+@@ 525f61b6
+EN> Where
+Ở đâu
+@@ 4d1860c5
+EN> What it says
+Nội dung
+@@ 57e2a7ce
+EN> What it means
+Ý nghĩa
+@@ 6b924ce2
+EN> Above the message box
+Phía trên ô nhập tin nhắn
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** với hai nút, **Turn on** và **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo đã được cài nhưng chưa bật trong thư mục này
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Phía trên ô nhập tin nhắn, trước tin nhắn đầu tiên của bạn
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** với **Standard**, **All recent** và **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+Bạn có các cuộc trò chuyện khác trong dự án này. Standard nạp một danh sách ngắn các cuộc đó (và, sau `/clear`, phần cuối của cuộc bạn vừa xóa); All recent nạp các lượt trao đổi mới nhất của chúng; None không nạp gì. Nếu bạn bỏ qua, Standard sẽ được áp dụng
+@@ c17dfc6f
+EN> Below the message box
+Phía dưới ô nhập tin nhắn
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Đang bật. Số thứ nhất đếm số lượt trao đổi kể từ lần cuối bạn bắt đầu lại; số thứ hai cho biết cuộc trò chuyện này đã đầy bao nhiêu
+@@ 05f2b971
+EN> At the end of a reply
+Cuối một câu trả lời
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Thời điểm tốt để bắt đầu cuộc trò chuyện mới
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+Claude có ý tưởng để cải thiện chính PersiAlgo. Trả lời có hoặc không
+@@ 8106c4f9
+EN> In your project folder
+Trong thư mục dự án
+@@ f0978acd
+EN> A new **persi** folder
+Một thư mục **persi** mới
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+Cuốn sổ ([bên trong có gì](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Dùng hằng ngày
+@@ 9e890bfc
+EN> The rhythm
+Nhịp làm việc
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Mở thư mục dự án của bạn** trong thẻ Code và trò chuyện như thường.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Khi Claude nói ↻ Good reset point, hãy gõ `/clear`.** Claude nói vậy khi một việc đã xong, khi bạn đổi chủ đề, hoặc khi cuộc trò chuyện đã dài (PersiAlgo nhắc nó sau 12 lượt trao đổi, hoặc khi cuộc trò chuyện đầy một nửa). Không có gì quan trọng bị mất.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Quay lại bất cứ lúc nào,** ngày mai hay tháng sau, và hỏi *"Mình đang nói tới đâu rồi nhỉ?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Mỗi dự án một thư mục. Mỗi thư mục có cuốn sổ riêng.
+@@ d02a796c
+EN> Open the project's own folder
+Mở đúng thư mục của dự án
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo làm việc trong thư mục mà phiên của bạn được mở, và đặt cuốn sổ (`persi`) ngay bên trong đó. Vì vậy hãy luôn mở đúng thư mục của dự án, ví dụ `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+không phải thư mục bên trên
+@@ 01c4efd8
+EN> open this one
+mở thư mục này
+@@ 260abb98
+EN> the notebook lives here
+cuốn sổ nằm ở đây
+@@ dac3f2e1
+EN> not a folder inside it
+không phải thư mục bên trong
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Không phải thư mục bên trên** (`~/Documents`). PersiAlgo sẽ giữ một cuốn sổ cho mọi thứ trong Documents, trộn lẫn các dự án của bạn, và không thấy cuốn sổ bên trong `trip-planner`.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**Không phải thư mục bên trong** (`~/Documents/trip-planner/photos`). PersiAlgo tìm cuốn sổ trong `photos`, không thấy, rồi đề nghị bật ở đó, như vậy sẽ tạo ra cuốn sổ thứ hai. Nếu bạn thấy **PersiAlgo isn't on in this project** ở một thư mục mà bạn biết là đã bật, có lẽ bạn đã mở nhầm thư mục.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+Bạn có thể mở nhiều cuộc trò chuyện cùng lúc trong một dự án. Mỗi cuộc giữ nhật ký và bộ đếm riêng, và chúng dùng chung cuốn sổ: lần lượt sửa `state.md`, và Claude được báo khi một cuộc trò chuyện khác đã sửa nó.
+@@ 45e5f3f7
+EN> Commands
+Lệnh
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Bạn không cần nhớ chúng. Ngoài `/clear` và `/persialgo:scout`, bạn cũng có thể nói bằng lời thường, như *"bật PersiAlgo ở đây"* hoặc *"gửi ý tưởng đó tới dự án PersiAlgo"*.
+@@ 3e580198
+EN> Type this
+Gõ cái này
+@@ 729788c9
+EN> When to use it
+Khi nào dùng
+@@ 52712562
+EN> Who can start it
+Ai có thể bắt đầu
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+Nút **Turn on**, hoặc `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Tạo cuốn sổ `persi` trong thư mục này và hỏi vài câu để điền vào
+@@ 6e45d337
+EN> Once per project
+Một lần cho mỗi dự án
+@@ f175f22d
+EN> You, or Claude when you ask
+Bạn, hoặc Claude khi bạn nhờ
+@@ ad0caf6c
+EN> **Not in this project** button
+Nút **Not in this project**
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Ẩn vĩnh viễn thanh bật trong thư mục này
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Cho những thư mục không cần cuốn sổ. Sau này bạn vẫn có thể gõ `/persialgo:init` ở đó
+@@ 905cb326
+EN> You
+Bạn
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Bắt đầu cuộc trò chuyện mới. Cuốn sổ vẫn còn
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Khi Claude nói ↻ Good reset point, hoặc khi bạn chuyển sang việc khác
+@@ d3b4512e
+EN> **Only you**
+**Chỉ bạn**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+Biến những điều trục trặc thành đề xuất cải thiện PersiAlgo, hoặc thực hiện một đề xuất bạn đã duyệt
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+Sau khi bạn đồng ý một **PersiAlgo proposal**, hoặc thỉnh thoảng để xem lại điều gì trục trặc
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Bạn, hoặc Claude khi bạn đồng ý
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Gửi một ý tưởng cải tiến tới dự án PersiAlgo trên GitHub, sau khi kiểm tra quyền riêng tư và bạn đồng ý ([chi tiết](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Khi bạn muốn PersiAlgo của mọi người cũng tốt hơn
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Tìm trên web những gì mới trong các công cụ AI và bàn với bạn cách PersiAlgo có thể tận dụng. Nó chỉ gợi ý; không bao giờ thay đổi gì
+@@ 01f8ce19
+EN> Now and then, say once a month
+Thỉnh thoảng, chẳng hạn mỗi tháng một lần
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Chỉ bạn**: tự gõ lấy
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *thứ cần làm*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Làm một tính năng từng bước một, có kiểm tra dọc đường ([tiện ích bổ sung](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Những việc xây dựng lớn hơn, nếu bạn đã cài tiện ích bổ sung
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Trong thư mục persi có gì
+@@ 2c3cafa4
+EN> File
+Tệp
+@@ f8c94a3b
+EN> What it is
+Nó là gì
+@@ 0c37e93b
+EN> Can you edit it?
+Bạn có sửa được không?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Một trang: dự án là gì, chuyện gì đang diễn ra, việc tiếp theo, câu hỏi còn mở, những điều cần tránh. Claude cập nhật nó khi công việc tiến triển
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Có. Nếu có gì sai, hãy sửa, hoặc báo cho Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Biển chỉ đường cho Claude: "khi nói về X, hãy xem Y". Claude chỉ mở một tệp khi biển chỉ đường của nó khớp, nên không phải lần nào cũng đọc hết mọi thứ
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Có. Hoặc nói *"thêm biển chỉ đường: khi nói về ngân sách, hãy xem budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+Nhật ký các quyết định và lý do. Chỉ được thêm vào
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Thêm nếu muốn; đừng viết lại các dòng cũ
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+Những điều trục trặc, chẳng hạn Claude hiểu sai hay làm lại việc. PersiAlgo học từ đó
+@@ a74c6d6c
+EN> Add if you like
+Thêm nếu muốn
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Ba lượt trao đổi mới nhất trong các cuộc trò chuyện của bạn ở đây, được ghi tự động
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Cứ để đó: PersiAlgo tự viết
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Nhật ký ghi nguyên văn mọi lượt trao đổi, mỗi cuộc trò chuyện mỗi ngày một tệp
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+PersiAlgo nạp bao nhiêu lúc bắt đầu mỗi cuộc trò chuyện (`limits`, tính bằng ký tự, từ 500 đến 30.000), và nạp gì từ các cuộc trò chuyện khác của bạn (`recentAtStart`: `auto`, `all` hoặc `none`). Giới hạn càng cao thì mỗi cuộc trò chuyện càng tốn nhiều token
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Có. Các dự án bắt đầu trước 0.2.2 chưa có tệp này: hãy chép từ mẫu, hoặc nhờ Claude
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Tùy chọn. Nếu có tệp này, PersiAlgo không bao giờ đề nghị chia sẻ gì từ dự án này
+@@ 83f68034
+EN> Create or delete it
+Tạo hoặc xóa nó
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Tùy chọn. Bật bản Obsidian
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite hay Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (mặc định): các tệp văn bản thường. Mở được bằng mọi ứng dụng, và GitHub hiển thị chúng đẹp mắt.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: cùng các tệp đó, thêm một sơ đồ tư duy các biển chỉ đường của bạn (`persi/map.canvas`) cho ứng dụng ghi chú [Obsidian](https://obsidian.md). PersiAlgo vẽ lại nó sau mỗi câu trả lời. Để chuyển đổi, hãy thêm hoặc xóa `persi/OBSIDIAN.md`.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Cả hai bản dùng chung một cuốn sổ, nên mỗi cải tiến đều có ích cho cả hai.
+@@ 47a49c81
+EN> Private projects
+Dự án riêng tư
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+Bản thân PersiAlgo không bao giờ gửi cuốn sổ của bạn đi đâu.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Nếu dự án của bạn nằm trong git và bạn push nó lên đâu đó, `state.md`, `decisions.md` và các trang khác của cuốn sổ sẽ đi theo, vì chúng là một phần của dự án. Nhật ký nguyên văn (`log/`, `thread.md`) mặc định ở lại trên máy bạn.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Không bao giờ muốn bị hỏi về việc chia sẻ từ một dự án? Trả lời **Never from this project** khi được hỏi, hoặc tạo `persi/PRIVATE.md`.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Tiện ích bổ sung: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Để làm ứng dụng hoặc viết mã. Bạn mô tả điều mình muốn, và bốn người trợ giúp thay phiên nhau:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Người phản biện<br/>kiểm tra kế hoạch,<br/>hỏi bạn điều chưa rõ
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Người xây dựng<br/>làm ra nó
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Người kiểm thử<br/>thử nó
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+không đạt (tối đa 3 vòng)
+@@ 3132c207
+EN> passes
+đạt
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Người ghi chép<br/>viết lại những gì đã làm
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Trước các bước rủi ro, nó hỏi bạn, dựa vào một danh sách bạn kiểm soát trong `persi/APPROVALS.md`. Nó cần PersiAlgo đã bật trong dự án. Cài **appbuildalgo** từ cùng marketplace, rồi gõ `/appbuildalgo:build` và nói bạn muốn làm gì.
+@@ 493dcd1a
+EN> Turning it off
+Tắt nó đi
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**Trong một dự án:** xóa hoặc đổi tên thư mục `persi`. PersiAlgo cũng đã thêm một dòng vào `CLAUDE.md` trỏ tới cuốn sổ; bạn cũng có thể xóa dòng đó.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Ở mọi nơi:** bấm **+** → **Plugins** → **Manage plugins**, tìm persialgo và gỡ nó. Ứng dụng hỏi **Remove plugin?** trước khi gỡ bất cứ thứ gì. Gỡ marketplace **persialgo** cũng làm điều tương tự trong một bước, vì gỡ một marketplace cũng gỡ các plugin của nó. Trong terminal: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Nếu có gì đó không ổn
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Bấm Turn on không có tác dụng:** gõ `/persialgo:init` rồi nhấn Enter. Cập nhật PersiAlgo lên 0.2.1 trở lên sẽ sửa nút này.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Không thấy dòng "PersiAlgo on" dưới ô nhập tin nhắn:** dòng đó chỉ hiện trong các thư mục đã bật PersiAlgo. Gõ `/clear` và xem lại sau câu trả lời tiếp theo của Claude.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo không hiện trong các dự án khác của tôi:** có lẽ nó chỉ được cài cho một dự án. Gỡ nó ra, rồi cài lại bằng **Install** hoặc **Install for me**.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Claude có vẻ đã quên điều gì đó:** hỏi *"persi/state.md ghi gì?"* Nếu Claude trả lời mà không mở tệp, PersiAlgo vẫn đang chạy và trang đó chỉ là chưa cập nhật. Nói *"cập nhật state.md theo tình hình hiện tại"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Vẫn bế tắc?** Hỏi Claude *"PersiAlgo có được nạp trong cuộc trò chuyện này không?"* Nó có thể thấy cuốn sổ của PersiAlgo đã tới hay chưa.
+@@ 54135155
+EN> Make it yours
+Biến nó thành của bạn
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Có ba bước, và bạn có thể dừng ở bất kỳ bước nào.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Định hình nó trong lúc dùng (không cần thiết lập)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Trả lời các đề xuất.** Mỗi **PersiAlgo proposal: … Approve?** đều xuất phát từ điều gì đó đã trục trặc với bạn. Nếu bạn đồng ý, Claude chạy `/persialgo:improve`. Bản PersiAlgo đã cài sẽ bị thay thế mỗi lần cập nhật, nên nó không tự thay đổi được. Thay vào đó, Claude đề nghị gửi ý tưởng tới dự án (bước 2). Khi bạn đã có bản sao riêng (bước 3), một lần đồng ý sẽ thay đổi trực tiếp bản sao của bạn.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Thêm biển chỉ đường** vào `CONTEXT-MAP.md` cho những tệp bạn hay quay lại.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Thỉnh thoảng chạy `/persialgo:scout`** để nghe những gì mới trong các công cụ AI có thể giúp ích.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Chia sẻ ý tưởng ngược lại
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Khi bạn duyệt một đề xuất, PersiAlgo có thể gửi nó tới dự án dưới dạng một ý tưởng công khai (một "issue" trên GitHub) mà ai cũng đọc được. Nhờ vậy mọi bản sao đều góp phần cải thiện PersiAlgo.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude hỏi trước, và cho bạn xem nguyên văn trước khi gửi bất cứ thứ gì. Mỗi lần đồng ý chỉ áp dụng cho một ý tưởng.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+Nội dung chỉ mô tả vấn đề một cách chung chung. Một bước kiểm tra có sẵn sẽ phát hiện đường dẫn tệp, tên dự án và tên người, địa chỉ email, liên kết và khóa, rồi loại bỏ chúng trước khi hỏi bạn.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Bạn là người gửi: Claude đưa bạn đường dẫn tới một trang GitHub đã điền sẵn, và không có gì được gửi cho tới khi bạn bấm **Submit**. Bạn cần một tài khoản GitHub miễn phí. (Nếu bạn dùng công cụ dòng lệnh của GitHub, Claude có thể gửi giúp bạn sau khi bạn đồng ý.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Có bản sao riêng
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Có bản sao riêng nghĩa là một lần đồng ý với đề xuất sẽ thay đổi PersiAlgo của bạn ngay lập tức, bạn quyết định cái gì được đưa vào, và bạn có thể chia sẻ phiên bản của mình với người khác.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Vì sao cần bản sao trên máy, không chỉ trên GitHub:** khi bạn cài một plugin, ứng dụng giữ bản sao riêng của nó và thay thế mỗi lần cập nhật, nên PersiAlgo không thể thay đổi bản sao đó. Để tự cải thiện, PersiAlgo cần một bản sao mà ứng dụng nạp thẳng từ một thư mục của bạn. Bản fork của bạn trên GitHub là nơi bản sao đó được sao lưu và chia sẻ.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**Giấy phép nói đơn giản:** bạn được dùng PersiAlgo, sửa nó và chia sẻ nó. Nếu bạn chia sẻ một phiên bản đã sửa, hãy chia sẻ theo cùng giấy phép (AGPL-3.0-or-later), kèm mã nguồn. Nếu bạn chạy một phiên bản đã sửa cho người khác qua mạng, ví dụ bên trong một dịch vụ trực tuyến, hãy cung cấp mã nguồn cho họ nữa.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Bạn sẽ cần** một tài khoản GitHub miễn phí.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Tạo bản sao của bạn trên GitHub.** Mở [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) và bấm **Fork**. Giờ bạn đã có `github.com/YOUR-NAME/persialgo`.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Để Claude thiết lập.** Mở thẻ Code ở bất kỳ thư mục nào và nói:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Tôi đã fork PersiAlgo về github.com/YOUR-NAME/persialgo. Hãy tải nó về một thư mục tên persialgo trong thư mục chính của tôi, và thiết lập để ứng dụng Claude nạp bản sao của tôi thay cho bản đã cài. Giải thích từng bước trước khi làm.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude sẽ tải bản sao của bạn và liên kết thư mục plugin của nó vào `~/.claude/skills/`, nơi ứng dụng lấy các plugin cá nhân ở mỗi phiên mới. Nó cũng sẽ gỡ bản PersiAlgo đã cài: khi bản đó còn được cài, nó được ưu tiên và bản sao của bạn bị bỏ qua.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Kiểm tra xem đã được chưa.** Bắt đầu cuộc trò chuyện mới và hỏi *"Bản PersiAlgo nào đang được nạp?"* Claude có thể thấy thư mục mà nó được nạp từ đó. Thay đổi trong bản sao của bạn có hiệu lực từ cuộc trò chuyện mới tiếp theo.
+@@ c3153c64
+EN> **From then on:**
+**Từ đó trở đi:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Khi bạn đồng ý một đề xuất, Claude thay đổi bản sao của bạn và lưu lại thành một bước có thể hoàn tác. Cuộc trò chuyện tiếp theo dùng phiên bản mới.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Để giữ thay đổi trên GitHub, hãy nói *"push các thay đổi PersiAlgo của tôi lên fork của tôi"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Để đề xuất một thay đổi cho dự án gốc, hãy nói *"mở một pull request cho thay đổi đó"*. Các quy tắc quyền riêng tư như khi chia sẻ vẫn áp dụng.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Để lấy bản mới nhất từ bản gốc, hãy nói *"lấy các thay đổi mới nhất từ kuialek/persialgo và cho tôi biết có gì thay đổi"*.
+@@ b9e3611c
+EN> Sharing your version with others
+Chia sẻ phiên bản của bạn với người khác
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Họ thêm `YOUR-NAME/persialgo` làm marketplace và cài **persialgo** từ đó, y như ở [Cài đặt](#1-install-it-once). Trong terminal chỉ cần một dòng: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Nếu họ đã có PersiAlgo, trước tiên họ gỡ marketplace **persialgo**, như ở [Tắt nó đi](#turning-it-off) (hoặc `/plugin marketplace remove persialgo` trong terminal). Marketplace của bạn trùng tên với bản gốc, và Claude Code không thêm marketplace thứ hai dưới một cái tên đã có. Gỡ nó sẽ gỡ PersiAlgo, nhưng các dự án của họ vẫn giữ thư mục `persi`, nên ghi chú vẫn còn. Để quay lại bản gốc sau này, họ làm tương tự với `kuialek/persialgo`.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Mỗi thay đổi cần một số phiên bản mới, nếu không những người đã cài phiên bản của bạn sẽ không nhận được.
+@@ f18d0d18
+EN> For developers
+Dành cho lập trình viên
+@@ 972ad8d8
+EN> Layout
+Bố cục
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Cách hoạt động, và ngôi sao Bắc Đẩu dùng để đánh giá mọi thay đổi: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Những gì được nói với Claude ở mỗi lượt: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Những quy tắc mà việc tự cải thiện không bao giờ được động tới: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Chạy từ bản clone
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` là cờ terminal chỉ dùng cho một phiên. Trong ứng dụng máy tính, thay vào đó hãy liên kết thư mục plugin vào `~/.claude/skills/`: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Nó được nạp dưới tên `persialgo@skills-dir` ở mỗi phiên mới, cả trong ứng dụng lẫn terminal. Cách nào cũng vậy, hãy gỡ bản sao từ marketplace trước: plugin đã cài có cùng tên sẽ được ưu tiên, và bản kia bị bỏ qua. Trong một bản clone, `/persialgo:improve` biến các đề xuất đã duyệt thành commit, kèm một mục CHANGELOG và tăng số phiên bản vá.
+@@ 39fdec11
+EN> Tests
+Kiểm thử
+@@ 6f6926d2
+EN> Releasing
+Phát hành
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` đặt một phiên bản và ghim các bản đã cài vào phiên bản đó: một thay đổi chỉ đến được người dùng khi số phiên bản tăng lên. Marketplace của bên thứ ba mặc định không tự cập nhật, nên người dùng tự cập nhật (trong màn hình Plugins của ứng dụng, hoặc `claude plugin update persialgo@persialgo`), rồi chạy `/reload-plugins` hoặc khởi động lại.
+@@ 4ee354d0
+EN> Project memory layout
+Bố cục bộ nhớ dự án
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Mỗi tệp trong <code>persi/</code> làm gì, và tệp nào bị git bỏ qua
+@@ eefea826
+EN> Troubleshooting (technical)
+Khắc phục sự cố (kỹ thuật)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+Từ v0.2, PersiAlgo chạy bên trong Claude Code dưới dạng mod và không cần Node.js, nên lỗi "node not found" không thể đến từ nó.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+Trong một phiên terminal, `/context` sau `/clear` cho thấy bộ nhớ được nạp lại nhỏ thế nào, và `claude --debug` ghi lại mọi hook của PersiAlgo bị lỗi.
+@@ 8ad8302d
+EN> Translations
+Bản dịch
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+README tiếng Anh là bản gốc. Các bản dịch trong [`i18n/`](i18n) đi theo từng phần của nó, và giữ nguyên lệnh, tên tệp và liên kết y như ở đó. Chúng có thể chậm hơn: khi có chỗ khác nhau, bản tiếng Anh là đúng. Bạn thấy lỗi trong ngôn ngữ của mình? Hãy mở một issue hoặc pull request.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Tình trạng của từng bản dịch, và cách kiểm tra hoặc cập nhật: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Đóng góp
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+Xem [CONTRIBUTING.md](CONTRIBUTING.md). Đóng góp được nhận theo cùng giấy phép, mỗi pull request nêu rõ điểm vướng nó giải quyết, hành vi mới được đánh giá theo ngôi sao Bắc Đẩu (không đánh mất điều gì quan trọng, không nạp điều gì không cần), không gì được đi ngược lại nó, và các issue là danh sách đề xuất công khai.
+@@ 3229609e
+EN> License
+Giấy phép
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (Giấy phép Công cộng GNU Affero, phiên bản 3 hoặc bất kỳ phiên bản nào sau đó). Xem [LICENSE](LICENSE). Các phiên bản đến 0.2.2 được phát hành theo GPL-3.0-or-later, và vẫn theo giấy phép đó.

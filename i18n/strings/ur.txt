@@ -1,0 +1,872 @@
+# PersiAlgo README translation: اردو (ur)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+low-confidence
+@@ meta.note
+یہ انگریزی README سے AI کی مدد سے ترجمہ کیا گیا ہے۔ بٹن اور اسکرین پر نظر آنے والے پیغامات ویسے ہی انگریزی میں رکھے گئے ہیں جیسے آپ انہیں دیکھیں گے۔ انگریزی نسخہ ہی معیار ہے، اور وہ زیادہ نیا ہو سکتا ہے۔
+@@ meta.check
+**کم اعتماد: اہلِ زبان سے جانچ ضروری ہے۔** دوسری زبانوں کے مقابلے میں AI کو اس زبان پر کم یقین تھا، اس لیے زیادہ غلطیوں کی توقع رکھیں۔ کسی بھی اہم بات کے لیے، جب تک کوئی اہلِ زبان اسے جانچ نہ لے، انگریزی ورژن پر ہی بھروسا کریں۔
+@@ meta.translated_for
+یہ ترجمہ PersiAlgo {version} کے لیے کیا گیا۔
+@@ meta.stale
+حالیہ تبدیلیوں کی وجہ سے ابھی تک انگریزی میں موجود حصے: {count}۔
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude بھول جاتا ہے۔ PersiAlgo اسے ایک نوٹ بک دیتا ہے۔
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+‏Claude کے ساتھ لمبی گفتگو سست اور الجھی ہوئی ہو جاتی ہے، اور نئی گفتگو صفر سے شروع ہوتی ہے۔ ‏PersiAlgo ہر پروجیکٹ کے لیے آپ کے کمپیوٹر کے ایک فولڈر میں ایک مختصر نوٹ بک رکھتا ہے: آپ کس چیز پر کام کر رہے ہیں، آپ نے کیا طے کیا، آگے کیا ہے۔ ہر نئی گفتگو اسے پڑھ کر شروع ہوتی ہے۔ اس لیے آپ جتنی بار چاہیں نئے سرے سے شروع کر سکتے ہیں، اور آپ کو کبھی سب کچھ دوبارہ سمجھانا نہیں پڑتا۔
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+‏PersiAlgo میں ہر چیز ایک اصول پر چلتی ہے: **جو اہم ہے اس میں سے کچھ نہ کھوئیں، جو غیر اہم ہے اس میں سے کچھ لوڈ نہ کریں۔** ‏Claude جو بھی لفظ پڑھتا ہے اس پر وقت اور ٹوکن خرچ ہوتے ہیں، اور ہر اس منٹ پر بھی جو آپ دوبارہ سمجھانے میں لگاتے ہیں۔ یہ آپ کے کام کو ایک گفتگو سے اگلی تک جوڑے رکھتا ہے، اور جب کئی گفتگوئیں ایک ساتھ کھلی ہوں تو انہیں ہم آہنگ رکھتا ہے، جبکہ Claude کم سے کم پڑھتا ہے۔ ([یہ آپ کا کیا بچاتا ہے](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+یہ یہ بھی دیکھتا ہے کہ کیا غلط ہوا، اور خود کو بہتر بنانے کے طریقے تجویز کرتا ہے۔ آپ کی ہاں کے بغیر کچھ نہیں بدلتا۔
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+ورژن 0.2، ابھی آزمائش میں ہے۔ تبدیلیوں کی توقع رکھیں۔
+@@ 7a150285
+EN> **Where do you want to start?**
+**آپ کہاں سے شروع کرنا چاہتے ہیں؟**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [بس تجسس ہے: یہ کیا ہے؟](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [میں اسے آزمانا چاہتا ہوں (تقریباً 5 منٹ)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [میں اسے اپنے پروجیکٹس میں استعمال کر رہا ہوں](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [مجھے PersiAlgo کا اپنا ورژن چاہیے](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [میں ڈویلپر ہوں](#for-developers)
+@@ ca032b58
+EN> What it does
+یہ کیا کرتا ہے
+@@ b625409a
+EN> Without PersiAlgo
+‏PersiAlgo کے بغیر
+@@ e9026524
+EN> With PersiAlgo
+‏PersiAlgo کے ساتھ
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+آپ Claude کے ساتھ کسی چیز پر ایک گھنٹہ کام کرتے ہیں۔ گفتگو لمبی ہو جاتی ہے، Claude سلسلہ کھونے لگتا ہے، اور ہر جواب مہنگا ہوتا جاتا ہے کیونکہ Claude ہر بار پوری گفتگو دوبارہ پڑھتا ہے۔ آپ نئی گفتگو شروع کرتے ہیں، اور Claude کو کچھ پتا نہیں ہوتا کہ آپ کیا کر رہے تھے۔
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+جب آپ کام کرتے ہیں، Claude ایک صفحے کا خلاصہ رکھتا ہے کہ معاملات کہاں ہیں، ساتھ میں فیصلوں کی ڈائری۔ جب کوئی کام مکمل ہو جائے تو Claude کہتا ہے <b>"↻ Good reset point"</b>۔ آپ نئی گفتگو شروع کرتے ہیں، اور Claude وہیں سے آگے بڑھتا ہے جہاں آپ رکے تھے، کیونکہ وہ پرانی گفتگو کے بجائے نوٹ بک سے شروع کرتا ہے۔
+@@ 1dd6a17c
+EN> How it works
+یہ کیسے کام کرتا ہے
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 آپ Claude سے بات کرتے ہیں
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 کام کے ساتھ ساتھ Claude<br/>نوٹ بک تازہ رکھتا ہے
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+کام مکمل ہو گیا، یا<br/>گفتگو لمبی ہو گئی؟
+@@ 3a230353
+EN> not yet
+ابھی نہیں
+@@ fb360f9c
+EN> yes
+ہاں
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>آپ ‎/clear ٹائپ کرتے ہیں
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ نئی گفتگو نوٹ بک<br/>اور آپ کے آخری تین<br/>تبادلے پڑھتی ہے
+@@ 862975d4
+EN> What it saves you
+یہ آپ کا کیا بچاتا ہے
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**دوبارہ سمجھانا۔** نئی گفتگو نوٹ بک سے شروع ہوتی ہے، اس لیے آپ کو پروجیکٹ دوبارہ نہیں سنانا پڑتا، اور Claude اپنے پہلے جواب یہ جاننے میں ضائع نہیں کرتا کہ معاملات کہاں ہیں۔
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**پھولی ہوئی گفتگو۔** ہر جواب سے پہلے Claude پوری گفتگو دوبارہ پڑھتا ہے، اس لیے لمبی گفتگو ہر بار مہنگی پڑتی ہے اور الجھ جاتی ہے۔ یہ آپ کو بتاتا ہے کہ کب نئے سرے سے شروع کرنا ہے، اور ایسا کرنے پر کوئی اہم چیز نہیں کھوتی۔
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**جو کمپیکٹ کرنا پھینک دیتا ہے۔** جب گفتگو بھر جاتی ہے تو Claude Code اسے کمپیکٹ کرتا ہے: پچھلی باتوں کا اپنا خلاصہ لکھتا ہے، اور جن تفصیلات کی آپ کو ضرورت تھی وہ غائب ہو سکتی ہیں۔ ‏PersiAlgo کے ساتھ آپ اس کے بجائے صحیح وقت پر نئے سرے سے شروع کرتے ہیں، اور جو آگے جاتا ہے وہ جان بوجھ کر لکھا گیا ہوتا ہے، ایسی جگہ جہاں آپ اسے پڑھ اور درست کر سکیں۔ اگر پھر بھی کمپیکٹ ہو جائے تو Claude آپ کے اگلے پیغام کے ساتھ نوٹ بک دوبارہ پڑھ لیتا ہے۔
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**ضرورت سے زیادہ پڑھنا۔** ‏Claude چند چھوٹی فائلوں سے شروع کرتا ہے اور کوئی اور چیز صرف تب کھولتا ہے جب آپ کے سوال کو اس کی ضرورت ہو۔ وہ ڈائری کو پوری پڑھنے کے بجائے اس میں تلاش کرتا ہے۔
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**بے ربط گفتگوئیں۔** ایک پروجیکٹ پر کھلی کئی گفتگوئیں ایک ہی نوٹ بک شیئر کرتی ہیں، باری باری اسے تازہ کرتی ہیں اور ایک دوسرے کا تازہ کام دیکھتی ہیں، اس لیے سب ایک ہی صفحے پر رہتی ہیں۔
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+یہ دونوں پہلو تولتا ہے: چند ٹوکن خرچ کرنا مناسب ہے اگر وہ آپ کو دوبارہ سمجھانے سے بچائیں، اور کچھ بھی "احتیاطاً" لوڈ نہیں کیا جاتا۔
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+یہ Claude کی اپنی میموری سے کیسے مختلف ہے؟
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+‏Claude پہلے ہی کچھ باتیں یاد رکھتا ہے۔ ‏PersiAlgo ایک الگ کام کرتا ہے، اور باقیوں کے ساتھ ساتھ چلتا ہے۔ آپ کو کچھ بھی بند کرنے کی ضرورت نہیں۔
+@@ c93a7080
+EN> Claude app memory (Chat)
+‏Claude ایپ میموری (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+‏Claude Code کی اپنی میموری
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**کس کے لیے بنی**
+@@ 1233042a
+EN> Chatting in the Claude app
+‏Claude ایپ میں چیٹ کرنا
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+‏Claude Code، آپ کے تمام پروجیکٹس میں
+@@ cfd8325d
+EN> Claude Code, one project at a time
+‏Claude Code، ایک وقت میں ایک پروجیکٹ
+@@ 0edd5e67
+EN> **What it keeps**
+**کیا رکھتی ہے**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+آپ کے بارے میں موضوعات: آپ کا کردار، آپ کی پسند، آپ کا جاری کام
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+وہ اصول جو آپ Claude کے لیے لکھتے ہیں (CLAUDE.md)، اور وہ نوٹس جو Claude آپ اور آپ کے پروجیکٹس کے بارے میں رکھتا ہے
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+یہ پروجیکٹ ابھی کہاں ہے، فیصلے اور ان کی وجہ، کیا غلط ہوا، اور ہر تبادلے کی لفظ بہ لفظ ڈائری
+@@ c9f456f0
+EN> **Where it's kept**
+**کہاں رکھی جاتی ہے**
+@@ 61bb976d
+EN> In your Claude account
+آپ کے Claude اکاؤنٹ میں
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+‏CLAUDE.md آپ کے پروجیکٹ میں ہوتی ہے۔ ‏Claude کے اپنے نوٹس آپ کے ہوم فولڈر کے ایک چھپے ہوئے فولڈر میں ہوتے ہیں
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+آپ کے پروجیکٹ کے اندر، آپ کے کام کے ساتھ ایک `persi` فولڈر
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**نئی گفتگو اس سے شروع ہوتی ہے**
+@@ 14d3e08f
+EN> What it remembers about you
+جو اسے آپ کے بارے میں یاد ہے
+@@ 9f844df4
+EN> Your rules and Claude's notes
+آپ کے اصول اور Claude کے نوٹس
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+پروجیکٹ کی موجودہ حالت، اور آپ کے آخری تین تبادلے
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**بتاتا ہے کہ کب نئے سرے سے شروع کریں**
+@@ 7980a88e
+EN> ❌ No
+❌ نہیں
+@@ df551d07
+EN> ✅ Yes
+✅ ہاں
+@@ 47eec441
+EN> **Improves itself**
+**خود کو بہتر بناتا ہے**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ یہ اپنے آپ میں تبدیلیاں تجویز کرتا ہے، اور آپ ہر ایک کو منظور کرتے ہیں
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+مختصراً: Claude کی میموری **آپ** کے بارے میں ہے۔ ‏PersiAlgo **پروجیکٹ** کے بارے میں ہے: وہ آج کہاں ہے، کیا طے ہوا اور آگے کیا ہے۔
+@@ 1171f527
+EN> And how is it different from other memory tools?
+اور یہ دوسرے میموری ٹولز سے کیسے مختلف ہے؟
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+لوگوں نے AI اسسٹنٹس کو میموری دینے کے بہت سے طریقے نکالے ہیں۔ زیادہ تر چار قسموں میں سے کسی ایک میں آتے ہیں۔
+@@ 4fc3ace4
+EN> Compare the four kinds
+چاروں قسموں کا موازنہ کریں
+@@ e00ac23f
+EN> Kind
+قسم
+@@ eb01bf04
+EN> Examples
+مثالیں
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+‏PersiAlgo کے مقابلے میں
+@@ bd9e0d28
+EN> **Rules files you write**
+**اصولوں کی فائلیں جو آپ لکھتے ہیں**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+‏CLAUDE.md، AGENTS.md، Cursor کے اصول
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+ہدایات کی ایک ٹیکسٹ فائل جو اسسٹنٹ شروع میں پڑھتا ہے
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+"always reply in British English" جیسے مستقل اصولوں کے لیے بہترین۔ یہ نہیں رکھتی کہ آپ کا کام کہاں تک پہنچا، جب تک آپ خود اسے دوبارہ نہ لکھیں۔ ‏PersiAlgo ‏CLAUDE.md میں ایک لائن جوڑتا ہے اور بدلنے والا حصہ `persi` میں رکھتا ہے
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**نوٹ بک فائلیں جنہیں اپ ڈیٹ کرنے کو آپ کہتے ہیں**
+@@ 028b8c36
+EN> Cline's Memory Bank
+‏Cline کا Memory Bank
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+چند ٹیکسٹ فائلیں۔ جب آپ انہیں تازہ کرنا چاہیں تو آپ کہتے ہیں "update memory bank"
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+‏PersiAlgo کا سب سے قریبی رشتہ دار: سادہ فائلیں جنہیں آپ پڑھ سکتے ہیں۔ فرق یہ ہے: یہ بغیر کہے کام کے ساتھ ساتھ اپنی نوٹ بک تازہ کرتا ہے، ڈائری خود لکھتا ہے، اور بتاتا ہے کہ کب نئے سرے سے شروع کریں
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**نوٹس جو اسسٹنٹ خود رکھتا ہے**
+@@ e270aed7
+EN> Claude Code's auto memory
+‏Claude Code کی آٹو میموری
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+اسسٹنٹ خود طے کرتا ہے کہ کیا محفوظ کرنا ہے، آپ کے پروجیکٹ سے باہر ایک چھپے ہوئے فولڈر میں
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+کوئی دیکھ بھال نہیں، لیکن نظر سے اوجھل۔ ‏PersiAlgo کی نوٹ بک پروجیکٹ میں ہوتی ہے، جہاں آپ اسے دیکھ سکتے ہیں، بدل سکتے ہیں اور ساتھ لے جا سکتے ہیں
+@@ 3ed4c7e3
+EN> **Memory databases**
+**میموری ڈیٹا بیس**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+‏claude-mem پلگ اِن۔ ایپس بنانے والے ڈویلپرز کے لیے: Mem0، Zep، Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+جو ہوتا ہے اسے ڈیٹا بیس میں محفوظ کرتا ہے اور بعد میں متعلقہ حصے واپس لاتا ہے
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+طاقتور اور خودکار، لیکن آپ اسے یونہی کھول کر کوئی لائن درست نہیں کر سکتے، اور کچھ کو پس منظر میں چلنے والا اضافی سافٹ ویئر چاہیے۔ ‏PersiAlgo صرف سادہ ٹیکسٹ فائلیں ہیں، اور کچھ نہیں
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+جو چیز PersiAlgo کو منفرد بناتی ہے وہ یہ امتزاج ہے: ایک نوٹ بک جسے آپ پڑھ سکیں، جو آپ کے لیے تازہ رکھی جائے، صرف متعلقہ چیز لوڈ کرے، بتائے کہ کب نئے سرے سے شروع کریں، اور آپ کی منظوری سے بہتر ہوتی جائے۔
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**کیا میں اسے دوسروں کے ساتھ استعمال کر سکتا ہوں؟** اصولوں کی فائلیں اور Claude کی اپنی میموری: ہاں، PersiAlgo انہی کے ساتھ چلنے کے لیے بنا ہے۔ یہ Claude سے کہتا ہے کہ پروجیکٹ کے نوٹس `persi` میں اور آپ کے بارے میں حقائق Claude کی اپنی میموری میں رکھے، اس لیے کچھ بھی دو بار محفوظ نہیں ہوتا۔ کوئی دوسرا میموری پلگ اِن بھی ممکن ہے، لیکن پھر ہر گفتگو کے شروع میں دو نظام نوٹس لوڈ کرتے ہیں، یعنی Claude کے لیے زیادہ پڑھنا اور شاید ایک ہی نوٹ دو جگہ۔ ایک وقت میں ایک آزمائیں۔
+@@ b22737d2
+EN> Is it safe? What does it cost?
+کیا یہ محفوظ ہے؟ اس کی قیمت کیا ہے؟
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **آپ کی نوٹ بک آپ کے کمپیوٹر پر رہتی ہے۔** یہ آپ کے پروجیکٹ فولڈر میں سادہ ٹیکسٹ فائلیں ہیں۔ انہیں کھولیں، پڑھیں، بدلیں۔
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **یہ کبھی بھی خود سے کچھ کہیں نہیں بھیجتا۔** آپ کے کمپیوٹر سے باہر صرف وہی بہتری کا خیال جا سکتا ہے جسے شیئر کرنا آپ خود چنیں۔ آپ پہلے بالکل وہی متن دیکھتے ہیں، اور آپ کی ہاں کے بغیر کچھ نہیں جاتا۔
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **یہ مفت اور اوپن سورس ہے** (AGPL لائسنس)۔ آپ کو Claude Code چاہیے، جو Claude کے بامعاوضہ پلانز (Pro اور اوپر) کے ساتھ آتا ہے۔ مفت پلان میں یہ شامل نہیں۔
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **یہ ہلکا ہے۔** ہر گفتگو کے شروع میں Claude نوٹ بک کے زیادہ سے زیادہ 10,000 حروف پڑھتا ہے، تقریباً تین صفحے۔ ڈائری لکھنے پر کچھ خرچ نہیں ہوتا، کیونکہ PersiAlgo اسے Claude سے کہے بغیر لکھتا ہے۔
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **اسے ہٹانا آسان ہے۔** `persi` فولڈر حذف کریں اور پروجیکٹ پہلے جیسا ہو جاتا ہے۔
+@@ d6fc9021
+EN> ↑ Back to top
+↑ اوپر واپس جائیں
+@@ a382319a
+EN> Try it in 5 minutes
+5 منٹ میں آزمائیں
+@@ f92a011f
+EN> What you need
+آپ کو کیا چاہیے
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+‏Mac یا Windows کے لیے **Claude ڈیسک ٹاپ ایپ** ([ڈاؤن لوڈ](https://claude.com/download))، سائن اِن کے ساتھ۔
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+ایک **بامعاوضہ Claude پلان** (Pro یا اس سے اوپر)۔ ‏Claude Code مفت پلان کا حصہ نہیں۔
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+اس ایپ کا **Code** ٹیب۔ یہی Claude Code ہے: ‏Claude کا وہ حصہ جو آپ کے کمپیوٹر کے کسی فولڈر کی فائلوں کے ساتھ کام کرتا ہے۔
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**صرف Claude Code میں۔** یہ ایک Claude Code پلگ اِن ہے، اس لیے یہ Claude ڈیسک ٹاپ ایپ کے Code ٹیب میں اور ٹرمینل والے Claude Code میں چلتا ہے۔ یہ ایپ کے Chat میں یا claude.ai پر نہیں چلتا، کیونکہ وہاں Claude Code پلگ اِنز نہیں چلتے۔
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. اسے انسٹال کریں (ایک بار)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+‏Code ٹیب میں، میسج باکس کے ساتھ والے **+** پر کلک کریں، پھر **Plugins** پر۔
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+‏**Add marketplace** منتخب کریں اور `kuialek/persialgo` ٹائپ کریں۔ (marketplace پلگ اِنز کی ایک فہرست ہے؛ اس میں PersiAlgo ہے۔)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+‏**persialgo** پلگ اِن انسٹال کریں۔
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**اسے اپنے لیے انسٹال کریں۔** سیدھا **Install** دبائیں، یا اس کے مینو سے **Install for me** منتخب کریں، تاکہ PersiAlgo آپ کے تمام پروجیکٹس میں موجود ہو۔ باقی دو انتخاب، **Install for project (shared)** اور **Install for project (personal)**، اسے صرف ایک فولڈر میں رکھتے ہیں، اور آن کرنے والی پٹی کہیں اور کبھی نظر نہیں آتی۔
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+دوسرا پلگ اِن، **appbuildalgo**، ابھی چھوڑ سکتے ہیں ([یہ کیا ہے](#add-on-appbuildalgo))۔
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+ٹرمینل میں Claude Code استعمال کرتے ہیں؟
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. ایک مشق کا پروجیکٹ بنائیں
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+پروجیکٹ بس ایک فولڈر ہے۔ ایک خالی فولڈر بنائیں، مثلاً اپنے Documents میں `trip-planner`۔ پھر Code ٹیب میں نیا سیشن شروع کریں: انوائرنمنٹ سلیکٹر کے ساتھ والے پروجیکٹ فولڈر کنٹرول پر کلک کریں اور اپنا فولڈر منتخب کریں۔ (ایپ میں وہیں منتخب کریں۔ ٹرمینل میں فولڈر کا پاتھ ٹائپ کرنے سے وہ نہیں کھلتا۔) خود `trip-planner` منتخب کریں، Documents نہیں: [یہ کیوں اہم ہے](#open-the-projects-own-folder)۔
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. PersiAlgo آن کریں
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+میسج باکس کے اوپر ایک پٹی پر لکھا ہوتا ہے **PersiAlgo isn't on in this project**۔ ‏**Turn on** دبائیں۔
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**اگر کچھ نہ ہو:** `/persialgo:init` ٹائپ کریں اور Enter دبائیں۔ (یہ ورژن 0.2.0 میں ہوتا تھا اور 0.2.1 میں ٹھیک کر دیا گیا ہے۔)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+‏Claude پوچھتا ہے کہ آپ کو **Lite** ایڈیشن چاہیے یا **Obsidian**۔ ‏Lite کہیں ([فرق کیا ہے؟](#lite-or-obsidian))۔ پھر وہ زیادہ سے زیادہ تین مختصر سوال پوچھتا ہے: پروجیکٹ کیا ہے، آپ ابھی کیا کر رہے ہیں، اور کوئی ایسی چیز جو اسے کبھی نہیں کرنی چاہیے۔ ہر ایک کے لیے ایک جملہ کافی ہے۔
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. اسے یاد رکھتے دیکھیں
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+‏Claude کو کچھ بتائیں، مثلاً: *"میں مئی میں لزبن میں چار دن کا منصوبہ بنا رہا ہوں۔ بجٹ €800۔ مجھے عجائب گھر پسند نہیں۔"* اس پر تھوڑی دیر بات کریں۔
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+‏`/clear` ٹائپ کریں اور Enter دبائیں۔ اس سے نئی گفتگو شروع ہوتی ہے: پرانی گفتگو Claude کی نظر سے ہٹ جاتی ہے۔
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+پوچھیں: *"ہم کہاں تھے؟"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+‏Claude نوٹ بک سے جواب دیتا ہے: لزبن، مئی، €800، کوئی عجائب گھر نہیں۔ یہی PersiAlgo کا کام ہے۔ 🎉
+@@ cda688a9
+EN> What you'll see
+آپ کو کیا نظر آئے گا
+@@ 525f61b6
+EN> Where
+کہاں
+@@ 4d1860c5
+EN> What it says
+کیا لکھا ہوتا ہے
+@@ 57e2a7ce
+EN> What it means
+اس کا مطلب
+@@ 6b924ce2
+EN> Above the message box
+میسج باکس کے اوپر
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+‏**PersiAlgo isn't on in this project** دو بٹنوں کے ساتھ، **Turn on** اور **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+‏PersiAlgo انسٹال ہے لیکن اس فولڈر میں ابھی آن نہیں
+@@ 4a41dde4
+EN> Above the message box, before your first message
+میسج باکس کے اوپر، آپ کے پہلے پیغام سے پہلے
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+‏**PersiAlgo · 2 recent conversations here. Load at start:**، ساتھ میں **Standard**، **All recent** اور **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+اس پروجیکٹ میں آپ کی دوسری گفتگوئیں بھی ہیں۔ ‏Standard ان کی ایک مختصر فہرست لوڈ کرتا ہے (اور `/clear` کے بعد، جو گفتگو آپ نے صاف کی اس کا آخری حصہ)؛ All recent ان کے تازہ ترین تبادلے لوڈ کرتا ہے؛ None کچھ لوڈ نہیں کرتا۔ نظرانداز کریں تو Standard لاگو ہوتا ہے
+@@ c17dfc6f
+EN> Below the message box
+میسج باکس کے نیچے
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+یہ آن ہے۔ پہلا نمبر گنتا ہے کہ آخری بار نئے سرے سے شروع کرنے کے بعد آپ کے کتنے تبادلے ہوئے؛ دوسرا بتاتا ہے کہ یہ گفتگو کتنی بھر چکی ہے
+@@ 05f2b971
+EN> At the end of a reply
+جواب کے آخر میں
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+نئی گفتگو شروع کرنے کا اچھا وقت
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+‏Claude کے پاس خود PersiAlgo کو بہتر بنانے کا ایک خیال ہے۔ ہاں یا نہیں کہیں
+@@ 8106c4f9
+EN> In your project folder
+آپ کے پروجیکٹ فولڈر میں
+@@ f0978acd
+EN> A new **persi** folder
+ایک نیا **persi** فولڈر
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+نوٹ بک ([اس میں کیا ہے](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+روزمرہ استعمال
+@@ 9e890bfc
+EN> The rhythm
+روانی
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+‏Code ٹیب میں **اپنے پروجیکٹ کا فولڈر کھولیں** اور معمول کے مطابق بات کریں۔
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**جب Claude کہے ↻ Good reset point تو `/clear` ٹائپ کریں۔** ‏Claude یہ تب کہتا ہے جب کوئی کام مکمل ہو، جب آپ موضوع بدلیں، یا جب گفتگو لمبی ہو جائے (PersiAlgo اسے 12 تبادلوں کے بعد، یا گفتگو آدھی بھرنے پر یاد دلاتا ہے)۔ کوئی اہم چیز نہیں کھوتی۔
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**کسی بھی وقت واپس آئیں،** کل یا اگلے مہینے، اور پوچھیں *"ہم کہاں تھے؟"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+ہر پروجیکٹ کے لیے ایک فولڈر رکھیں۔ ہر ایک کو اپنی نوٹ بک ملتی ہے۔
+@@ d02a796c
+EN> Open the project's own folder
+پروجیکٹ کا اپنا فولڈر کھولیں
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+‏PersiAlgo اسی فولڈر میں کام کرتا ہے جس کے ساتھ آپ کا سیشن کھولا گیا تھا، اور نوٹ بک (`persi`) سیدھی اسی کے اندر رکھتا ہے۔ اس لیے ہمیشہ پروجیکٹ کا اپنا فولڈر کھولیں، مثلاً `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+اوپر والا فولڈر نہیں
+@@ 01c4efd8
+EN> open this one
+یہ والا کھولیں
+@@ 260abb98
+EN> the notebook lives here
+نوٹ بک یہاں رہتی ہے
+@@ dac3f2e1
+EN> not a folder inside it
+اندر والا فولڈر بھی نہیں
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**اوپر والا فولڈر نہیں** (`~/Documents`)۔ ‏PersiAlgo ‏Documents کی ہر چیز کے لیے ایک ہی نوٹ بک رکھے گا، آپ کے پروجیکٹس کو ملا دے گا، اور `trip-planner` کے اندر والی نوٹ بک نہیں دیکھے گا۔
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**اندر والا فولڈر بھی نہیں** (`~/Documents/trip-planner/photos`)۔ یہ `photos` میں نوٹ بک ڈھونڈتا ہے، نہیں پاتا، اور وہیں آن ہونے کی پیشکش کرتا ہے، جس سے دوسری نوٹ بک شروع ہو جائے گی۔ اگر کسی ایسے فولڈر میں جہاں آپ جانتے ہیں کہ یہ آن ہے آپ کو **PersiAlgo isn't on in this project** نظر آئے، تو شاید آپ نے غلط فولڈر کھولا ہے۔
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+ایک پروجیکٹ میں آپ ایک ساتھ کئی گفتگوئیں کھلی رکھ سکتے ہیں۔ ہر ایک اپنی ڈائری اور گنتی رکھتی ہے، اور نوٹ بک سب کی مشترک ہوتی ہے: وہ باری باری `state.md` بدلتی ہیں، اور جب کوئی دوسری گفتگو اسے بدلتی ہے تو Claude کو بتایا جاتا ہے۔
+@@ 45e5f3f7
+EN> Commands
+کمانڈز
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+انہیں یاد کرنے کی ضرورت نہیں۔ ‏`/clear` اور `/persialgo:scout` کے علاوہ، آپ سادہ الفاظ میں بھی کہہ سکتے ہیں، جیسے *"یہاں PersiAlgo آن کرو"* یا *"یہ خیال PersiAlgo پروجیکٹ کو بھیج دو"*۔
+@@ 3e580198
+EN> Type this
+یہ ٹائپ کریں
+@@ 729788c9
+EN> When to use it
+کب استعمال کریں
+@@ 52712562
+EN> Who can start it
+کون شروع کر سکتا ہے
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+‏**Turn on** بٹن، یا `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+اس فولڈر میں `persi` نوٹ بک بناتا ہے اور اسے بھرنے کے لیے چند سوال پوچھتا ہے
+@@ 6e45d337
+EN> Once per project
+ہر پروجیکٹ میں ایک بار
+@@ f175f22d
+EN> You, or Claude when you ask
+آپ، یا آپ کے کہنے پر Claude
+@@ ad0caf6c
+EN> **Not in this project** button
+‏**Not in this project** بٹن
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+اس فولڈر میں آن کرنے والی پٹی ہمیشہ کے لیے چھپا دیتا ہے
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+ان فولڈرز کے لیے جنہیں نوٹ بک نہیں چاہیے۔ آپ بعد میں بھی وہاں `/persialgo:init` ٹائپ کر سکتے ہیں
+@@ 905cb326
+EN> You
+آپ
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+نئی گفتگو شروع کرتا ہے۔ نوٹ بک باقی رہتی ہے
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+جب Claude کہے ↻ Good reset point، یا جب آپ کسی نئی چیز پر جائیں
+@@ d3b4512e
+EN> **Only you**
+**صرف آپ**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+جو غلط ہوا اسے PersiAlgo بہتر بنانے کی تجاویز میں بدلتا ہے، یا آپ کی منظور کردہ تجویز پر عمل کرتا ہے
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+کسی **PersiAlgo proposal** کو ہاں کہنے کے بعد، یا کبھی کبھار یہ دیکھنے کے لیے کہ کیا غلط ہوا
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+آپ، یا آپ کی ہاں کے بعد Claude
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+رازداری کی جانچ اور آپ کی ہاں کے بعد، بہتری کا ایک خیال GitHub پر PersiAlgo پروجیکٹ کو بھیجتا ہے ([تفصیل](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+جب آپ چاہیں کہ سب کا PersiAlgo بھی بہتر ہو
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+ویب پر AI ٹولز میں نئی چیزیں ڈھونڈتا ہے اور بات کرتا ہے کہ PersiAlgo انہیں کیسے استعمال کر سکتا ہے۔ یہ صرف تجویز دیتا ہے؛ کبھی کچھ نہیں بدلتا
+@@ 01f8ce19
+EN> Now and then, say once a month
+کبھی کبھار، مثلاً مہینے میں ایک بار
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**صرف آپ**: اسے خود ٹائپ کریں
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *کیا بنانا ہے*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+راستے میں جانچ کے ساتھ، ایک فیچر قدم بہ قدم بناتا ہے ([ایڈ آن](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+بڑے تعمیری کام، اگر آپ نے ایڈ آن انسٹال کیا ہو
+@@ 6b4b7d6a
+EN> What's in the persi folder
+‏persi فولڈر میں کیا ہے
+@@ 2c3cafa4
+EN> File
+فائل
+@@ f8c94a3b
+EN> What it is
+یہ کیا ہے
+@@ 0c37e93b
+EN> Can you edit it?
+کیا آپ اسے بدل سکتے ہیں؟
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+ایک صفحہ: پروجیکٹ کیا ہے، ابھی کیا ہو رہا ہے، آگے کیا ہے، کھلے سوال، کن چیزوں سے بچنا ہے۔ کام آگے بڑھنے کے ساتھ Claude اسے تازہ کرتا ہے
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+ہاں۔ اگر کچھ غلط ہے تو درست کریں، یا Claude کو بتائیں
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+‏Claude کے لیے راہنما نشانات: "جب ہم X کی بات کریں تو Y دیکھو"۔ ‏Claude کوئی فائل صرف تب کھولتا ہے جب اس کا نشان مل جائے، اس لیے ہر بار سب کچھ نہیں پڑھتا
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+ہاں۔ یا کہیں *"ایک نشان جوڑو: جب ہم بجٹ کی بات کریں تو budget.md دیکھو"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+فیصلوں اور ان کی وجوہات کی ڈائری۔ اس میں صرف اضافہ کیا جاتا ہے
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+چاہیں تو اضافہ کریں؛ پرانی لائنیں دوبارہ نہ لکھیں
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+وہ چیزیں جو غلط ہوئیں، جیسے Claude کا غلط سمجھنا یا کام دوبارہ کرنا۔ ‏PersiAlgo اس سے سیکھتا ہے
+@@ a74c6d6c
+EN> Add if you like
+چاہیں تو اضافہ کریں
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+یہاں کی آپ کی تمام گفتگوؤں میں سے تازہ ترین تین تبادلے، خودکار طور پر لکھے جاتے ہیں
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+اسے رہنے دیں: اسے PersiAlgo لکھتا ہے
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+ہر تبادلے کی لفظ بہ لفظ ڈائری، ہر گفتگو اور ہر دن کے لیے ایک فائل
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+ہر گفتگو کے شروع میں PersiAlgo کتنا لوڈ کرتا ہے (`limits`، حروف میں، 500 سے 30,000)، اور آپ کی دوسری گفتگوؤں میں سے کیا لوڈ کرتا ہے (`recentAtStart`: ‏`auto`، `all` یا `none`)۔ زیادہ حدیں ہر گفتگو میں زیادہ ٹوکن خرچ کرتی ہیں
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+ہاں۔ 0.2.2 سے پہلے شروع ہونے والے پروجیکٹس میں یہ نہیں: اسے ٹیمپلیٹ سے کاپی کریں، یا Claude سے کہیں
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+اختیاری۔ اگر یہ موجود ہو تو PersiAlgo اس پروجیکٹ سے کچھ بھی شیئر کرنے کی کبھی پیشکش نہیں کرتا
+@@ 83f68034
+EN> Create or delete it
+اسے بنائیں یا حذف کریں
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+اختیاری۔ ‏Obsidian ایڈیشن آن کرتا ہے
+@@ b2bf65a1
+EN> Lite or Obsidian?
+‏Lite یا Obsidian؟
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+‏**Lite** (ڈیفالٹ): سادہ ٹیکسٹ فائلیں۔ یہ کسی بھی ایپ میں کھلتی ہیں، اور GitHub انہیں خوبصورتی سے دکھاتا ہے۔
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+‏**Obsidian**: وہی فائلیں، ساتھ میں [Obsidian](https://obsidian.md) نوٹس ایپ کے لیے آپ کے راہنما نشانات کا ایک مائنڈ میپ (`persi/map.canvas`)۔ ‏PersiAlgo ہر جواب کے بعد اسے دوبارہ بناتا ہے۔ بدلنے کے لیے `persi/OBSIDIAN.md` جوڑیں یا حذف کریں۔
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+دونوں ایڈیشن ایک ہی نوٹ بک استعمال کرتے ہیں، اس لیے ہر بہتری دونوں کے کام آتی ہے۔
+@@ 47a49c81
+EN> Private projects
+نجی پروجیکٹس
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+خود PersiAlgo آپ کی نوٹ بک کبھی کہیں نہیں بھیجتا۔
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+اگر آپ کا پروجیکٹ git میں ہے اور آپ اسے کہیں push کرتے ہیں، تو `state.md`، `decisions.md` اور نوٹ بک کے باقی صفحات ساتھ جاتے ہیں، کیونکہ وہ پروجیکٹ کا حصہ ہیں۔ لفظ بہ لفظ ڈائری (`log/`، `thread.md`) بطور ڈیفالٹ آپ کے کمپیوٹر پر رہتی ہے۔
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+کبھی نہیں چاہتے کہ کسی پروجیکٹ سے شیئر کرنے کے بارے میں پوچھا جائے؟ پوچھے جانے پر **Never from this project** جواب دیں، یا `persi/PRIVATE.md` بنائیں۔
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+ایڈ آن: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+ایپس یا کوڈ بنانے کے لیے۔ آپ بتاتے ہیں کہ آپ کو کیا چاہیے، اور چار مددگار باری باری کام کرتے ہیں:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 نقاد<br/>منصوبہ جانچتا ہے،<br/>جو واضح نہ ہو وہ آپ سے پوچھتا ہے
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 معمار<br/>اسے بناتا ہے
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 جانچنے والا<br/>اسے آزماتا ہے
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+ناکام (3 دور تک)
+@@ 3132c207
+EN> passes
+کامیاب
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 دستاویز نگار<br/>لکھتا ہے کہ کیا کیا گیا
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+خطرناک قدموں سے پہلے یہ آپ سے پوچھتا ہے، ایک فہرست کی بنیاد پر جو آپ `persi/APPROVALS.md` میں کنٹرول کرتے ہیں۔ اس کے لیے پروجیکٹ میں PersiAlgo آن ہونا ضروری ہے۔ اسی marketplace سے **appbuildalgo** انسٹال کریں، پھر `/appbuildalgo:build` ٹائپ کریں اور بتائیں کہ آپ کیا بنوانا چاہتے ہیں۔
+@@ 493dcd1a
+EN> Turning it off
+اسے بند کرنا
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**ایک پروجیکٹ میں:** `persi` فولڈر حذف کریں یا اس کا نام بدلیں۔ ‏PersiAlgo نے `CLAUDE.md` میں نوٹ بک کی طرف اشارہ کرنے والی ایک لائن بھی جوڑی تھی؛ آپ وہ لائن بھی حذف کر سکتے ہیں۔
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**ہر جگہ:** **+** ← **Plugins** ← **Manage plugins** پر کلک کریں، persialgo ڈھونڈیں اور ہٹا دیں۔ کچھ بھی اَن انسٹال کرنے سے پہلے ایپ پوچھتی ہے **Remove plugin?**۔ ‏**persialgo** marketplace ہٹانے سے ایک ہی قدم میں یہی ہوتا ہے، کیونکہ marketplace ہٹانے سے اس کے پلگ اِنز بھی اَن انسٹال ہو جاتے ہیں۔ ٹرمینل میں: `claude plugin uninstall persialgo@persialgo`۔
+@@ 6f632867
+EN> If something seems off
+اگر کچھ ٹھیک نہ لگے
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**‏Turn on نے کچھ نہیں کیا:** `/persialgo:init` ٹائپ کریں اور Enter دبائیں۔ ‏PersiAlgo کو 0.2.1 یا بعد کے ورژن پر اپ ڈیٹ کرنے سے بٹن ٹھیک ہو جاتا ہے۔
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**میسج باکس کے نیچے "PersiAlgo on" والی لائن نہیں:** یہ صرف ان فولڈرز میں نظر آتی ہے جہاں PersiAlgo آن ہے۔ ‏`/clear` ٹائپ کریں اور Claude کے اگلے جواب کے بعد پھر دیکھیں۔
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**میرے دوسرے پروجیکٹس میں PersiAlgo نظر نہیں آتا:** شاید یہ صرف ایک پروجیکٹ کے لیے انسٹال ہوا تھا۔ اسے ہٹائیں، پھر **Install** یا **Install for me** سے دوبارہ انسٹال کریں۔
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**لگتا ہے Claude کچھ بھول گیا:** پوچھیں *"persi/state.md میں کیا لکھا ہے؟"* اگر Claude فائل کھولے بغیر جواب دے، تو PersiAlgo کام کر رہا ہے اور صفحہ بس پرانا ہے۔ کہیں *"state.md کو اپ ڈیٹ کرو کہ ہم کہاں ہیں"*۔
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**اب بھی پھنسے ہیں؟** ‏Claude سے پوچھیں *"کیا اس گفتگو میں PersiAlgo لوڈ ہے؟"* وہ دیکھ سکتا ہے کہ PersiAlgo کی نوٹ بک پہنچی یا نہیں۔
+@@ 54135155
+EN> Make it yours
+اسے اپنا بنائیں
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+تین قدم ہیں، اور آپ کسی پر بھی رک سکتے ہیں۔
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. چلتے چلتے اسے ڈھالیں (کوئی سیٹ اپ نہیں)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**تجاویز کا جواب دیں۔** ہر **PersiAlgo proposal: … Approve?** کسی ایسی چیز سے آتی ہے جو آپ کے لیے غلط ہوئی۔ اگر آپ ہاں کہیں تو Claude ‏`/persialgo:improve` چلاتا ہے۔ انسٹال شدہ PersiAlgo ہر اپ ڈیٹ پر بدل دیا جاتا ہے، اس لیے وہ خود کو نہیں بدل سکتا۔ اس کے بجائے Claude خیال کو پروجیکٹ کو بھیجنے کی پیشکش کرتا ہے (قدم 2)۔ جب آپ کے پاس اپنی کاپی ہو (قدم 3)، تو ایک ہاں سیدھی آپ کی کاپی بدل دیتی ہے۔
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+جن فائلوں پر آپ بار بار لوٹتے ہیں ان کے لیے `CONTEXT-MAP.md` میں **راہنما نشانات جوڑیں**۔
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+کبھی کبھار **`/persialgo:scout` چلائیں** تاکہ سن سکیں کہ AI ٹولز میں ایسا نیا کیا ہے جو مدد کر سکے۔
+@@ 0de54142
+EN> 2. Share ideas back
+2. خیالات واپس شیئر کریں
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+جب آپ کوئی تجویز منظور کرتے ہیں، PersiAlgo اسے ایک عوامی خیال (GitHub کا "issue") کے طور پر پروجیکٹ کو بھیج سکتا ہے جسے کوئی بھی پڑھ سکتا ہے۔ یوں ہر کاپی PersiAlgo کو بہتر بنانے میں مدد کرتی ہے۔
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+‏Claude پہلے پوچھتا ہے، اور کچھ بھی جانے سے پہلے بالکل وہی متن دکھاتا ہے۔ ہر ہاں ایک خیال کے لیے ہوتی ہے۔
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+متن مسئلے کو صرف عمومی الفاظ میں بیان کرتا ہے۔ ایک اندرونی جانچ فائل پاتھ، پروجیکٹس اور لوگوں کے نام، ای میل پتے، لنکس اور کیز پکڑتی ہے، اور آپ سے پوچھنے سے پہلے انہیں نکال دیا جاتا ہے۔
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+بھیجتے آپ خود ہیں: Claude آپ کو پہلے سے بھرے ہوئے GitHub صفحے کا لنک دیتا ہے، اور جب تک آپ **Submit** نہ دبائیں کچھ نہیں بھیجا جاتا۔ آپ کو مفت GitHub اکاؤنٹ چاہیے۔ (اگر آپ GitHub کا کمانڈ لائن ٹول استعمال کرتے ہیں تو آپ کی ہاں کے بعد Claude آپ کی طرف سے بھیج سکتا ہے۔)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. اپنی کاپی حاصل کریں
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+اپنی کاپی کا مطلب ہے کہ کسی تجویز پر ہاں کہتے ہی آپ کا PersiAlgo فوراً بدل جاتا ہے، آپ طے کرتے ہیں کہ اس میں کیا شامل ہو، اور آپ اپنا ورژن دوسروں کے ساتھ شیئر کر سکتے ہیں۔
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**کاپی آپ کے کمپیوٹر پر کیوں، صرف GitHub پر کیوں نہیں:** جب آپ کوئی پلگ اِن انسٹال کرتے ہیں تو ایپ اپنی کاپی رکھتی ہے اور ہر اپ ڈیٹ پر اسے بدل دیتی ہے، اس لیے PersiAlgo اس کاپی کو نہیں بدل سکتا۔ خود کو بہتر بنانے کے لیے اسے ایسی کاپی چاہیے جسے ایپ سیدھا آپ کے کسی فولڈر سے لوڈ کرے۔ ‏GitHub پر آپ کا fork وہ جگہ ہے جہاں اس کاپی کا بیک اپ ہوتا ہے اور وہ شیئر ہوتی ہے۔
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**لائسنس سادہ الفاظ میں:** آپ PersiAlgo استعمال کر سکتے ہیں، بدل سکتے ہیں اور شیئر کر سکتے ہیں۔ اگر آپ بدلا ہوا ورژن شیئر کریں تو اسی لائسنس (AGPL-3.0-or-later) کے تحت، اس کے سورس کے ساتھ شیئر کریں۔ اگر آپ بدلا ہوا ورژن دوسروں کے لیے کسی نیٹ ورک پر چلائیں، مثلاً کسی آن لائن سروس کے اندر، تو انہیں بھی اس کا سورس پیش کریں۔
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**آپ کو چاہیے** ایک مفت GitHub اکاؤنٹ۔
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**‏GitHub پر اپنی کاپی بنائیں۔** [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) کھولیں اور **Fork** دبائیں۔ اب آپ کے پاس `github.com/YOUR-NAME/persialgo` ہے۔
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**‏Claude کو سیٹ اپ کرنے دیں۔** کسی بھی فولڈر میں Code ٹیب کھولیں اور کہیں:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*میں نے PersiAlgo کو github.com/YOUR-NAME/persialgo پر fork کیا ہے۔ اسے میرے ہوم فولڈر میں persialgo نام کے فولڈر میں ڈاؤن لوڈ کرو، اور ایسا سیٹ کرو کہ Claude ایپ انسٹال شدہ کے بجائے میری کاپی لوڈ کرے۔ ہر قدم اٹھانے سے پہلے اسے سمجھاؤ۔*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+‏Claude آپ کی کاپی ڈاؤن لوڈ کرے گا اور اس کے پلگ اِن فولڈر کو `~/.claude/skills/` میں لنک کرے گا، جہاں سے ایپ ہر نئے سیشن میں ذاتی پلگ اِنز اٹھاتی ہے۔ وہ انسٹال شدہ PersiAlgo بھی اَن انسٹال کرے گا: جب تک وہ انسٹال ہے، اسے ترجیح ملتی ہے اور آپ کی کاپی نظرانداز ہوتی ہے۔
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**جانچیں کہ یہ کام کر گیا۔** نئی گفتگو شروع کریں اور پوچھیں *"PersiAlgo کی کون سی کاپی لوڈ ہے؟"* ‏Claude دیکھ سکتا ہے کہ یہ کس فولڈر سے لوڈ ہوا۔ آپ کی کاپی میں تبدیلیاں آپ کی اگلی نئی گفتگو سے لاگو ہوتی ہیں۔
+@@ c3153c64
+EN> **From then on:**
+**اس کے بعد سے:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+جب آپ کسی تجویز کو ہاں کہتے ہیں، Claude آپ کی کاپی بدلتا ہے اور اسے ایک ایسے قدم کے طور پر محفوظ کرتا ہے جسے آپ واپس لے سکیں۔ آپ کی اگلی گفتگو نیا ورژن استعمال کرتی ہے۔
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+اپنی تبدیلیاں GitHub پر رکھنے کے لیے کہیں *"میری PersiAlgo تبدیلیاں میرے fork پر push کرو"*۔
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+اصل پروجیکٹ کو کوئی تبدیلی پیش کرنے کے لیے کہیں *"اس تبدیلی کے لیے ایک pull request کھولو"*۔ شیئر کرنے والے ہی رازداری کے اصول لاگو ہوتے ہیں۔
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+اصل پروجیکٹ سے تازہ ترین لانے کے لیے کہیں *"kuialek/persialgo سے تازہ ترین تبدیلیاں لاؤ اور بتاؤ کیا بدلا"*۔
+@@ b9e3611c
+EN> Sharing your version with others
+اپنا ورژن دوسروں کے ساتھ شیئر کرنا
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+وہ `YOUR-NAME/persialgo` کو marketplace کے طور پر جوڑتے ہیں اور اس سے **persialgo** انسٹال کرتے ہیں، بالکل [اسے انسٹال کریں](#1-install-it-once) کی طرح۔ ٹرمینل میں یہ ایک لائن ہے: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`۔
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+اگر ان کے پاس پہلے سے PersiAlgo ہے تو وہ پہلے **persialgo** marketplace ہٹاتے ہیں، جیسے [اسے بند کرنا](#turning-it-off) میں (یا ٹرمینل میں `/plugin marketplace remove persialgo`)۔ آپ کے marketplace کا نام اصل جیسا ہی ہے، اور Claude Code پہلے سے لیے گئے نام سے دوسرا marketplace نہیں جوڑتا۔ اسے ہٹانے سے PersiAlgo اَن انسٹال ہو جاتا ہے، لیکن ان کے پروجیکٹس اپنے `persi` فولڈر رکھتے ہیں، اس لیے ان کے نوٹس باقی رہتے ہیں۔ بعد میں اصل پر واپس جانے کے لیے وہ `kuialek/persialgo` کے ساتھ یہی کرتے ہیں۔
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+ہر تبدیلی کے لیے نیا ورژن نمبر چاہیے، ورنہ جنہوں نے آپ کا ورژن انسٹال کیا ہے انہیں وہ نہیں ملے گی۔
+@@ f18d0d18
+EN> For developers
+ڈویلپرز کے لیے
+@@ 972ad8d8
+EN> Layout
+ڈھانچہ
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+یہ کیسے کام کرتا ہے، اور وہ قطبی ستارہ جس سے ہر تبدیلی پرکھی جاتی ہے: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md)۔ ہر باری میں Claude کو کیا بتایا جاتا ہے: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md)۔ وہ اصول جنہیں خود بہتری کبھی نہیں چھو سکتی: [SAFETY.md](plugins/persialgo/SAFETY.md)۔
+@@ d0ecb2d5
+EN> Run from a clone
+کلون سے چلائیں
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+‏`--plugin-dir` صرف ایک سیشن کے لیے ٹرمینل فلیگ ہے۔ ڈیسک ٹاپ ایپ میں، اس کے بجائے پلگ اِن فولڈر کو `~/.claude/skills/` میں لنک کریں: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`۔ یہ ہر نئے سیشن میں `persialgo@skills-dir` کے طور پر لوڈ ہوتا ہے، ایپ اور ٹرمینل دونوں میں۔ دونوں صورتوں میں پہلے marketplace والی کاپی اَن انسٹال کریں: اسی نام کا انسٹال شدہ پلگ اِن ترجیح لیتا ہے، اور دوسری کاپی چھوڑ دی جاتی ہے۔ کلون میں، `/persialgo:improve` منظور شدہ تجاویز کو CHANGELOG اندراج اور پیچ ورژن میں اضافے کے ساتھ commits میں بدلتا ہے۔
+@@ 39fdec11
+EN> Tests
+ٹیسٹ
+@@ 6f6926d2
+EN> Releasing
+ریلیز کرنا
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+‏`plugin.json` ایک ورژن طے کرتی ہے، جو انسٹال شدہ کاپیوں کو اس سے باندھ دیتا ہے: کوئی تبدیلی صارفین تک تبھی پہنچتی ہے جب ورژن بڑھے۔ تھرڈ پارٹی marketplaces بطور ڈیفالٹ خود اپ ڈیٹ نہیں ہوتے، اس لیے صارفین اسے خود اپ ڈیٹ کرتے ہیں (ایپ کی Plugins اسکرین میں، یا `claude plugin update persialgo@persialgo`)، پھر `/reload-plugins` چلاتے ہیں یا ری اسٹارٹ کرتے ہیں۔
+@@ 4ee354d0
+EN> Project memory layout
+پروجیکٹ میموری کا ڈھانچہ
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+‏<code>persi/</code> کی ہر فائل کیا کرتی ہے، اور git کن کو نظرانداز کرتا ہے
+@@ eefea826
+EN> Troubleshooting (technical)
+مسائل کا حل (تکنیکی)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+‏v0.2 سے PersiAlgo، Claude Code کے اندر mod کے طور پر چلتا ہے اور اسے Node.js کی ضرورت نہیں، اس لیے "node not found" کی خرابی اس سے نہیں آ سکتی۔
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+ٹرمینل سیشن میں، `/clear` کے بعد `/context` دکھاتا ہے کہ دوبارہ لوڈ شدہ میموری کتنی چھوٹی ہے، اور `claude --debug` کسی بھی ناکام PersiAlgo hook کا اندراج کرتا ہے۔
+@@ 8ad8302d
+EN> Translations
+تراجم
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+انگریزی README ہی معیار ہے۔ [`i18n/`](i18n) کے تراجم اس کے حصوں کی ایک ایک کر کے پیروی کرتے ہیں، اور کمانڈز، فائلوں کے نام اور لنکس بالکل ویسے ہی رکھتے ہیں جیسے وہاں ہیں۔ یہ پیچھے رہ سکتے ہیں: جب دونوں میں فرق ہو تو انگریزی درست مانی جاتی ہے۔ اپنی زبان میں کوئی غلطی دیکھی؟ ایک issue یا pull request کھولیں۔
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+ہر ترجمے کی صورتِ حال، اور اسے جانچنے یا اپ ڈیٹ کرنے کا طریقہ: [i18n/README.md](i18n/README.md)۔
+@@ 2d82a4b2
+EN> Contributing
+تعاون
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+‏[CONTRIBUTING.md](CONTRIBUTING.md) دیکھیں۔ تعاون اسی لائسنس کے تحت آتا ہے، ہر pull request بتاتا ہے کہ وہ کون سی دقت دور کرتا ہے، نئے رویے کو قطبی ستارے (جو اہم ہے اس میں سے کچھ نہ کھوئیں، جو غیر اہم ہے اس میں سے کچھ لوڈ نہ کریں) سے پرکھا جاتا ہے، اور کوئی چیز اس کے خلاف نہیں جا سکتی، اور issues ہی تجاویز کی عوامی فہرست ہیں۔
+@@ 3229609e
+EN> License
+لائسنس
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+‏AGPL-3.0-or-later (GNU Affero General Public License، ورژن 3 یا کوئی بھی بعد کا ورژن)۔ [LICENSE](LICENSE) دیکھیں۔ 0.2.2 تک کے ورژن GPL-3.0-or-later کے تحت جاری ہوئے تھے، اور اسی کے تحت رہتے ہیں۔

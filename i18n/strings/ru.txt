@@ -1,0 +1,872 @@
+# PersiAlgo README translation: Русский (ru)
+# Each passage is "@@ <id>", the English after "EN> ", and the translation on the next line.
+# Keep commands, file names, links and <br/> exactly as in the English. Leave a translation line
+# empty to show the English. Build with: python3 i18n/tools/readme_i18n.py build
+
+@@ meta.version
+0.2.3
+@@ meta.review
+unchecked
+@@ meta.note
+Переведено с английского README с помощью ИИ. Кнопки и сообщения на экране оставлены на английском, как вы их увидите. Основной считается английская версия, и она может быть новее.
+@@ meta.check
+**Нужна проверка носителем языка.** Этот перевод ещё не проверял ни один носитель языка. Если что-то звучит неправильно, откройте issue или pull request.
+@@ meta.translated_for
+Переведено для PersiAlgo {version}.
+@@ meta.stale
+Фрагменты, которые из-за недавних изменений пока на английском: {count}.
+@@ 72b26b9b
+EN> Claude forgets. PersiAlgo gives it a notebook.
+Claude забывает. PersiAlgo даёт ему блокнот.
+@@ 479550aa
+EN> Long conversations with Claude get slow and muddled, and a new conversation starts from zero. PersiAlgo keeps a short notebook for each project, in a folder on your computer: what you're working on, what you decided, what's next. Every new conversation starts by reading it. So you can start fresh as often as you like, and you never have to explain everything again.
+Длинные разговоры с Claude становятся медленными и запутанными, а новый разговор начинается с нуля. PersiAlgo ведёт короткий блокнот для каждого проекта в папке на вашем компьютере: над чем вы работаете, что решили, что дальше. Каждый новый разговор начинается с того, что его читает. Поэтому можно начинать заново сколько угодно и больше никогда не объяснять всё с начала.
+@@ e8212a44
+EN> Everything in PersiAlgo follows one rule: **lose nothing that matters, load nothing that doesn't.** Every word Claude reads costs time and tokens, and so does every minute you spend explaining things again. PersiAlgo keeps your work continuous from one conversation to the next, and in step when several are open at once, while Claude reads as little as it can. ([What it saves you](#what-it-saves-you))
+Всё в PersiAlgo подчиняется одному правилу: **не терять ничего важного, не загружать ничего лишнего.** Каждое слово, которое читает Claude, стоит времени и токенов, как и каждая минута, которую вы тратите на повторные объяснения. PersiAlgo сохраняет непрерывность вашей работы от одного разговора к следующему и согласованность, когда открыто несколько разговоров сразу, а Claude при этом читает как можно меньше. ([Что он вам экономит](#what-it-saves-you))
+@@ 9dde303a
+EN> It also notices what goes wrong and suggests ways to improve itself. Nothing changes without your yes.
+Он также замечает, что пошло не так, и предлагает, как улучшить себя. Без вашего согласия ничего не меняется.
+@@ 2f2fec23
+EN> Version 0.2, still being tested. Expect changes.
+Версия 0.2, всё ещё в тестировании. Ожидайте изменений.
+@@ 7a150285
+EN> **Where do you want to start?**
+**С чего хотите начать?**
+@@ a52d665f
+EN> 👀 [Just curious: what is this?](#what-it-does)
+👀 [Просто интересно: что это?](#what-it-does)
+@@ 89582657
+EN> ⏱️ [I want to try it (about 5 minutes)](#try-it-in-5-minutes)
+⏱️ [Хочу попробовать (около 5 минут)](#try-it-in-5-minutes)
+@@ a56901a5
+EN> 🗂️ [I'm using it on my projects](#everyday-use)
+🗂️ [Я использую его в своих проектах](#everyday-use)
+@@ 6a9692ec
+EN> 🍴 [I want my own version of PersiAlgo](#make-it-yours)
+🍴 [Хочу свою версию PersiAlgo](#make-it-yours)
+@@ c9c10374
+EN> 🛠️ [I'm a developer](#for-developers)
+🛠️ [Я разработчик](#for-developers)
+@@ ca032b58
+EN> What it does
+Что он делает
+@@ b625409a
+EN> Without PersiAlgo
+Без PersiAlgo
+@@ e9026524
+EN> With PersiAlgo
+С PersiAlgo
+@@ 821f5f5e
+EN> You work with Claude on something for an hour. The conversation gets long, Claude starts losing track, and every reply costs more because Claude rereads the whole conversation each time. You start a new conversation, and Claude has no idea what you were doing.
+Вы час работаете с Claude над чем-то. Разговор становится длинным, Claude начинает терять нить, и каждый ответ стоит дороже, потому что Claude каждый раз перечитывает весь разговор. Вы начинаете новый разговор, и Claude понятия не имеет, чем вы занимались.
+@@ 58dcb9fd
+EN> While you work, Claude keeps a one-page summary of where things stand, plus a diary of decisions. When a task is done, Claude says <b>"↻ Good reset point"</b>. You start a fresh conversation, and Claude picks up where you left off, because it starts from the notebook instead of the old conversation.
+Пока вы работаете, Claude ведёт сводку о положении дел на одну страницу и дневник решений. Когда задача выполнена, Claude говорит <b>"↻ Good reset point"</b>. Вы начинаете новый разговор, и Claude продолжает с того места, где вы остановились, потому что начинает с блокнота, а не со старого разговора.
+@@ 1dd6a17c
+EN> How it works
+Как это работает
+@@ feec6c0a
+EN> 💬 You chat with Claude
+💬 Вы общаетесь с Claude
+@@ 81f825d2
+EN> 📓 Claude keeps the notebook<br/>up to date as you go
+📓 Claude по ходу дела<br/>обновляет блокнот
+@@ 14dffdc4
+EN> Task done, or the<br/>conversation running long?
+Задача готова, или<br/>разговор затянулся?
+@@ 3a230353
+EN> not yet
+ещё нет
+@@ fb360f9c
+EN> yes
+да
+@@ 14ae8c6c
+EN> ↻ Good reset point:<br/>you type /clear
+↻ Good reset point:<br/>вы вводите /clear
+@@ 326088e1
+EN> ✨ A fresh conversation reads<br/>the notebook and your last<br/>three exchanges
+✨ Новый разговор читает<br/>блокнот и ваши три<br/>последних обмена
+@@ 862975d4
+EN> What it saves you
+Что он вам экономит
+@@ a819912c
+EN> **Explaining again.** A new conversation starts from the notebook, so you don't retell the project, and Claude doesn't spend its first replies working out where things stand.
+**Повторные объяснения.** Новый разговор начинается с блокнота, так что вам не нужно заново пересказывать проект, а Claude не тратит первые ответы на выяснение, как обстоят дела.
+@@ c292fe70
+EN> **Bloated conversations.** Claude rereads the whole conversation before every reply, so a long one costs more each time and gets muddled. PersiAlgo tells you when to start fresh, and nothing important is lost when you do.
+**Раздутые разговоры.** Claude перечитывает весь разговор перед каждым ответом, поэтому длинный разговор каждый раз стоит дороже и запутывается. PersiAlgo подсказывает, когда начать заново, и ничего важного при этом не теряется.
+@@ 5765280f
+EN> **What compacting throws away.** When a conversation fills up, Claude Code compacts it: it writes its own summary of what came before, and details you needed can go missing. With PersiAlgo you start fresh at a good moment instead, and what carries over was written down on purpose, where you can read it and fix it. If compacting happens anyway, Claude reads the notebook again with your next message.
+**То, что выбрасывает сжатие.** Когда разговор заполняется, Claude Code сжимает его: пишет собственную сводку предыдущего, и нужные вам детали могут пропасть. С PersiAlgo вы вместо этого начинаете заново в удачный момент, а то, что переходит дальше, записано намеренно, там, где вы можете это прочитать и исправить. Если сжатие всё же произойдёт, Claude перечитает блокнот вместе с вашим следующим сообщением.
+@@ 9bfcd7cd
+EN> **Reading too much.** Claude starts from a few small files and opens anything else only when your question needs it. It searches the diary instead of reading it whole.
+**Лишнее чтение.** Claude начинает с нескольких маленьких файлов и открывает что-то ещё, только когда этого требует ваш вопрос. Он ищет по дневнику, а не читает его целиком.
+@@ 0ce1ce96
+EN> **Conversations out of step.** Several conversations open on one project share one notebook, take turns updating it and see each other's latest work, so they all stay on the same page.
+**Рассинхронизация разговоров.** Несколько разговоров, открытых в одном проекте, делят один блокнот, обновляют его по очереди и видят свежую работу друг друга, так что все они в курсе дел.
+@@ 5a5e2977
+EN> It weighs both sides: a few tokens are worth spending when they save you explaining something again, and nothing is loaded just in case.
+Он взвешивает обе стороны: несколько токенов стоит потратить, если они избавят вас от повторных объяснений, а «на всякий случай» ничего не загружается.
+@@ b6aa3869
+EN> How is this different from Claude's own memory?
+Чем это отличается от собственной памяти Claude?
+@@ 35c49439
+EN> Claude already remembers some things. PersiAlgo does a different job, and it works alongside the others. You don't need to turn anything off.
+Claude уже кое-что помнит. PersiAlgo выполняет другую работу и работает рядом с остальными. Ничего отключать не нужно.
+@@ c93a7080
+EN> Claude app memory (Chat)
+Память приложения Claude (Chat)
+@@ c47ad1cc
+EN> Claude Code's own memory
+Собственная память Claude Code
+@@ e6706003
+EN> PersiAlgo
+PersiAlgo
+@@ e5ce7a6f
+EN> **Made for**
+**Для чего**
+@@ 1233042a
+EN> Chatting in the Claude app
+Общение в приложении Claude
+@@ 94ccfb75
+EN> Claude Code, across all your projects
+Claude Code, во всех ваших проектах
+@@ cfd8325d
+EN> Claude Code, one project at a time
+Claude Code, по одному проекту
+@@ 0edd5e67
+EN> **What it keeps**
+**Что хранит**
+@@ 1aa445b1
+EN> Topics about you: your role, your preferences, your ongoing work
+Темы о вас: вашу роль, ваши предпочтения, вашу текущую работу
+@@ 67c8bccb
+EN> Rules you write for Claude (CLAUDE.md), and notes Claude keeps about you and your projects
+Правила, которые вы пишете для Claude (CLAUDE.md), и заметки, которые Claude ведёт о вас и ваших проектах
+@@ 3f13afb5
+EN> Where this project stands right now, the decisions and why, what went wrong, and a word-for-word diary of every exchange
+Где этот проект прямо сейчас, решения и их причины, что пошло не так, и дословный дневник каждого обмена
+@@ c9f456f0
+EN> **Where it's kept**
+**Где хранится**
+@@ 61bb976d
+EN> In your Claude account
+В вашей учётной записи Claude
+@@ c77aac15
+EN> CLAUDE.md sits in your project. Claude's own notes sit in a hidden folder in your home folder
+CLAUDE.md лежит в вашем проекте. Собственные заметки Claude лежат в скрытой папке в вашей домашней папке
+@@ 9c443acf
+EN> A `persi` folder inside your project, next to your work
+Папка `persi` внутри вашего проекта, рядом с вашей работой
+@@ c610edc0
+EN> **A fresh conversation starts with**
+**Новый разговор начинается с**
+@@ 14d3e08f
+EN> What it remembers about you
+Того, что она помнит о вас
+@@ 9f844df4
+EN> Your rules and Claude's notes
+Ваших правил и заметок Claude
+@@ 3638ebda
+EN> The project's current state, plus your last three exchanges
+Текущего состояния проекта плюс ваших трёх последних обменов
+@@ ed5bac4f
+EN> **Tells you when to start fresh**
+**Подсказывает, когда начать заново**
+@@ 7980a88e
+EN> ❌ No
+❌ Нет
+@@ df551d07
+EN> ✅ Yes
+✅ Да
+@@ 47eec441
+EN> **Improves itself**
+**Улучшает себя**
+@@ caa0ad68
+EN> ✅ It suggests changes to itself, and you approve each one
+✅ Предлагает изменения в себе, а вы одобряете каждое
+@@ 2f99b137
+EN> In short: Claude's memory is about **you**. PersiAlgo is about **the project**: where it stands today, what was decided and what comes next.
+Коротко: память Claude — о **вас**. PersiAlgo — о **проекте**: где он сегодня, что решено и что дальше.
+@@ 1171f527
+EN> And how is it different from other memory tools?
+А чем он отличается от других инструментов памяти?
+@@ 59ddb1c2
+EN> People have come up with many ways to give AI assistants a memory. Most fit one of four kinds.
+Люди придумали много способов дать ИИ-ассистентам память. Большинство относится к одному из четырёх видов.
+@@ 4fc3ace4
+EN> Compare the four kinds
+Сравнить четыре вида
+@@ e00ac23f
+EN> Kind
+Вид
+@@ eb01bf04
+EN> Examples
+Примеры
+@@ 688bcfd8
+EN> Compared with PersiAlgo
+По сравнению с PersiAlgo
+@@ bd9e0d28
+EN> **Rules files you write**
+**Файлы правил, которые пишете вы**
+@@ 8f02a5fa
+EN> CLAUDE.md, AGENTS.md, Cursor rules
+CLAUDE.md, AGENTS.md, правила Cursor
+@@ f6791d6e
+EN> A text file of instructions the assistant reads at the start
+Текстовый файл с инструкциями, который ассистент читает в начале
+@@ 3a8cb2db
+EN> Great for lasting rules like "always reply in British English". It doesn't keep track of where your work stands, unless you rewrite it yourself. PersiAlgo adds one line to CLAUDE.md and keeps the changing part in `persi`
+Отлично подходит для постоянных правил вроде "always reply in British English". Он не отслеживает, на каком этапе ваша работа, если вы не перепишете его сами. PersiAlgo добавляет одну строку в CLAUDE.md, а меняющуюся часть хранит в `persi`
+@@ 6f3354ab
+EN> **Notebook files you ask it to update**
+**Файлы блокнота, которые вы просите обновить**
+@@ 028b8c36
+EN> Cline's Memory Bank
+Memory Bank в Cline
+@@ db13e986
+EN> A handful of text files. You say "update memory bank" when you want them refreshed
+Горстка текстовых файлов. Вы говорите "update memory bank", когда хотите их обновить
+@@ 517ef40b
+EN> PersiAlgo's closest relative: plain files you can read. The difference: PersiAlgo updates its notebook as you go without being asked, keeps the diary by itself, and tells you when to start fresh
+Ближайший родственник PersiAlgo: обычные файлы, которые можно прочитать. Разница: PersiAlgo обновляет свой блокнот по ходу дела без просьб, сам ведёт дневник и подсказывает, когда начать заново
+@@ fd7671c8
+EN> **Notes the assistant keeps by itself**
+**Заметки, которые ассистент ведёт сам**
+@@ e270aed7
+EN> Claude Code's auto memory
+Автоматическая память Claude Code
+@@ 94958caa
+EN> The assistant decides what to save, in a hidden folder outside your project
+Ассистент сам решает, что сохранить, в скрытой папке вне вашего проекта
+@@ 436c21f1
+EN> No upkeep at all, but out of sight. PersiAlgo's notebook sits in the project, where you can see it, edit it and take it with you
+Никакого ухода, но и не на виду. Блокнот PersiAlgo лежит в проекте, где его можно увидеть, отредактировать и взять с собой
+@@ 3ed4c7e3
+EN> **Memory databases**
+**Базы данных памяти**
+@@ 1b3645c1
+EN> The claude-mem plugin. For developers building apps: Mem0, Zep, Letta
+Плагин claude-mem. Для разработчиков, создающих приложения: Mem0, Zep, Letta
+@@ 830a57cf
+EN> Captures what happens into a database and brings back the relevant pieces later
+Записывает происходящее в базу данных и позже достаёт нужные фрагменты
+@@ bed8a126
+EN> Powerful and automatic, but you can't just open it and fix a line, and some need extra software running in the background. PersiAlgo is plain text files and nothing else
+Мощно и автоматически, но их нельзя просто открыть и исправить строку, а некоторым нужно дополнительное ПО, работающее в фоне. PersiAlgo — это обычные текстовые файлы, и больше ничего
+@@ b0a65003
+EN> What sets PersiAlgo apart is the combination: a notebook you can read, kept up to date for you, that loads only what's relevant, tells you when to start fresh, and gets better with your approval.
+PersiAlgo выделяет именно сочетание: блокнот, который можно прочитать, который обновляется за вас, загружает только нужное, подсказывает, когда начать заново, и становится лучше с вашего одобрения.
+@@ 7b6096d7
+EN> **Can I use it with the others?** Rules files and Claude's own memory: yes, PersiAlgo is built to sit alongside them. It tells Claude to keep project notes in `persi` and facts about you in Claude's own memory, so nothing is saved twice. Another memory plugin is possible, but then two systems load notes at the start of every conversation, which means more reading for Claude and possibly the same note in two places. Try one at a time.
+**Можно ли использовать его вместе с другими?** Файлы правил и собственная память Claude: да, PersiAlgo сделан, чтобы работать рядом с ними. Он говорит Claude хранить заметки по проекту в `persi`, а факты о вас — в собственной памяти Claude, так что ничего не сохраняется дважды. Другой плагин памяти тоже возможен, но тогда в начале каждого разговора заметки загружают две системы, а значит, Claude читает больше, и одна и та же заметка может оказаться в двух местах. Пробуйте по одному.
+@@ b22737d2
+EN> Is it safe? What does it cost?
+Это безопасно? Сколько это стоит?
+@@ 88ff2f64
+EN> 🔒 **Your notebook stays on your computer.** It's plain text files in your project folder. Open them, read them, edit them.
+🔒 **Ваш блокнот остаётся на вашем компьютере.** Это обычные текстовые файлы в папке проекта. Открывайте, читайте, редактируйте.
+@@ d845c3c0
+EN> 📵 **PersiAlgo never sends anything anywhere by itself.** The only thing that can leave your computer is an improvement idea you choose to share. You see the exact text first, and nothing goes without your yes.
+📵 **PersiAlgo никогда сам ничего никуда не отправляет.** Покинуть ваш компьютер может только идея улучшения, которой вы решите поделиться. Сначала вы видите точный текст, и без вашего согласия ничего не уходит.
+@@ 60daf2a5
+EN> 🆓 **It's free and open source** (AGPL license). You need Claude Code, which comes with paid Claude plans (Pro and up). The free plan doesn't include it.
+🆓 **Он бесплатный и с открытым исходным кодом** (лицензия AGPL). Вам нужен Claude Code, который входит в платные тарифы Claude (Pro и выше). В бесплатный тариф он не входит.
+@@ e1bf3fc0
+EN> 🪶 **It's light.** At the start of each conversation, Claude reads at most 10,000 characters of notebook, about three pages. Keeping the diary costs nothing, because PersiAlgo writes it without asking Claude to.
+🪶 **Он лёгкий.** В начале каждого разговора Claude читает не больше 10 000 символов блокнота, примерно три страницы. Ведение дневника ничего не стоит, потому что PersiAlgo пишет его, не прося об этом Claude.
+@@ 16f9b8f9
+EN> ↩️ **It's easy to undo.** Delete the `persi` folder and the project is back to normal.
+↩️ **Его легко убрать.** Удалите папку `persi`, и проект станет прежним.
+@@ d6fc9021
+EN> ↑ Back to top
+↑ Наверх
+@@ a382319a
+EN> Try it in 5 minutes
+Попробуйте за 5 минут
+@@ f92a011f
+EN> What you need
+Что понадобится
+@@ c6ffe344
+EN> The **Claude desktop app** for Mac or Windows ([download](https://claude.com/download)), signed in.
+**Настольное приложение Claude** для Mac или Windows ([скачать](https://claude.com/download)), с выполненным входом.
+@@ 55988f35
+EN> A **paid Claude plan** (Pro or higher). Claude Code isn't part of the free plan.
+**Платный тариф Claude** (Pro или выше). Claude Code не входит в бесплатный тариф.
+@@ 6d4917c7
+EN> The **Code** tab in that app. That's Claude Code: the part of Claude that works with the files in a folder on your computer.
+Вкладка **Code** в этом приложении. Это и есть Claude Code: часть Claude, которая работает с файлами в папке на вашем компьютере.
+@@ a923a4d3
+EN> **Claude Code only.** PersiAlgo is a Claude Code plugin, so it works in the Code tab of the Claude desktop app and in Claude Code in a terminal. It doesn't work in the app's Chat or on claude.ai, which don't run Claude Code plugins.
+**Только Claude Code.** PersiAlgo — плагин для Claude Code, поэтому он работает на вкладке Code настольного приложения Claude и в Claude Code в терминале. Он не работает в Chat приложения и на claude.ai, потому что там плагины Claude Code не запускаются.
+@@ 2b5f55dc
+EN> 1. Install it (once)
+1. Установите его (один раз)
+@@ 3c96e93e
+EN> In the Code tab, click **+** next to the message box, then **Plugins**.
+На вкладке Code нажмите **+** рядом с полем сообщения, затем **Plugins**.
+@@ 00eee969
+EN> Choose **Add marketplace** and type `kuialek/persialgo`. (A marketplace is a list of plugins; this one holds PersiAlgo.)
+Выберите **Add marketplace** и введите `kuialek/persialgo`. (Marketplace — это список плагинов; этот содержит PersiAlgo.)
+@@ e0886db7
+EN> Install the **persialgo** plugin.
+Установите плагин **persialgo**.
+@@ fa3ab5b5
+EN> **Install it for yourself.** Press **Install** itself, or choose **Install for me** from its menu, so PersiAlgo is there in all your projects. The other two choices, **Install for project (shared)** and **Install for project (personal)**, put PersiAlgo in one folder only, and the Turn on bar never shows up anywhere else.
+**Установите его для себя.** Нажмите саму кнопку **Install** или выберите **Install for me** в её меню, чтобы PersiAlgo был во всех ваших проектах. Два других варианта, **Install for project (shared)** и **Install for project (personal)**, ставят PersiAlgo только в одну папку, и панель включения больше нигде не появится.
+@@ 68c845c2
+EN> You can skip the other plugin, **appbuildalgo**, for now ([what it is](#add-on-appbuildalgo)).
+Второй плагин, **appbuildalgo**, пока можно пропустить ([что это](#add-on-appbuildalgo)).
+@@ e6c6346d
+EN> Using Claude Code in a terminal instead?
+Пользуетесь Claude Code в терминале?
+@@ ccc6a90d
+EN> 2. Make a practice project
+2. Создайте учебный проект
+@@ 448a3baa
+EN> A project is just a folder. Make an empty folder, for example `trip-planner` in your Documents. Then start a new session in the Code tab: click the project folder control, next to the environment selector, and pick your folder. (Pick it there in the app. Typing a folder's path into a terminal doesn't open it.) Pick `trip-planner` itself, not Documents: [why it matters](#open-the-projects-own-folder).
+Проект — это просто папка. Создайте пустую папку, например `trip-planner` в Документах. Затем начните новый сеанс на вкладке Code: нажмите на выбор папки проекта рядом с выбором среды и выберите свою папку. (Выбирайте именно там, в приложении. Ввод пути к папке в терминале её не открывает.) Выберите саму `trip-planner`, а не Документы: [почему это важно](#open-the-projects-own-folder).
+@@ 011e4189
+EN> 3. Turn PersiAlgo on
+3. Включите PersiAlgo
+@@ e5a1ae80
+EN> A bar above the message box says **PersiAlgo isn't on in this project**. Press **Turn on**.
+Панель над полем сообщения сообщает **PersiAlgo isn't on in this project**. Нажмите **Turn on**.
+@@ 8dd6d0be
+EN> **If nothing happens:** type `/persialgo:init` and press Enter. (This happened in version 0.2.0 and is fixed in 0.2.1.)
+**Если ничего не происходит:** введите `/persialgo:init` и нажмите Enter. (Так бывало в версии 0.2.0, в 0.2.1 это исправлено.)
+@@ be940777
+EN> Claude asks whether you want the **Lite** or **Obsidian** edition. Say Lite ([what's the difference?](#lite-or-obsidian)). Then it asks up to three short questions: what the project is, what you're doing now, and anything it should never do. One sentence each is plenty.
+Claude спросит, какое издание вам нужно: **Lite** или **Obsidian**. Скажите Lite ([в чём разница?](#lite-or-obsidian)). Затем он задаст не больше трёх коротких вопросов: что это за проект, что вы делаете сейчас и чего он никогда не должен делать. На каждый хватит одного предложения.
+@@ 2c0fcddb
+EN> 4. Watch it remember
+4. Посмотрите, как он помнит
+@@ 54b6e367
+EN> Tell Claude something, for example: *"I'm planning four days in Lisbon in May. Budget €800. I don't like museums."* Chat about it for a bit.
+Расскажите Claude что-нибудь, например: *"Планирую четыре дня в Лиссабоне в мае. Бюджет 800 €. Не люблю музеи."* Поговорите об этом немного.
+@@ 7f300e26
+EN> Type `/clear` and press Enter. This starts a fresh conversation: the old one is gone from Claude's view.
+Введите `/clear` и нажмите Enter. Так начнётся новый разговор: старый исчезнет из поля зрения Claude.
+@@ a014d0eb
+EN> Ask: *"Where were we?"*
+Спросите: *"На чём мы остановились?"*
+@@ 67af0e34
+EN> Claude answers from the notebook: Lisbon, May, €800, no museums. That's PersiAlgo working. 🎉
+Claude отвечает по блокноту: Лиссабон, май, 800 €, без музеев. Так работает PersiAlgo. 🎉
+@@ cda688a9
+EN> What you'll see
+Что вы увидите
+@@ 525f61b6
+EN> Where
+Где
+@@ 4d1860c5
+EN> What it says
+Что там написано
+@@ 57e2a7ce
+EN> What it means
+Что это значит
+@@ 6b924ce2
+EN> Above the message box
+Над полем сообщения
+@@ e5303fe5
+EN> **PersiAlgo isn't on in this project** with two buttons, **Turn on** and **Not in this project**
+**PersiAlgo isn't on in this project** с двумя кнопками, **Turn on** и **Not in this project**
+@@ ab833b24
+EN> PersiAlgo is installed but not on in this folder yet
+PersiAlgo установлен, но в этой папке ещё не включён
+@@ 4a41dde4
+EN> Above the message box, before your first message
+Над полем сообщения, до вашего первого сообщения
+@@ 0d1ad8a2
+EN> **PersiAlgo · 2 recent conversations here. Load at start:** with **Standard**, **All recent** and **None**
+**PersiAlgo · 2 recent conversations here. Load at start:** с вариантами **Standard**, **All recent** и **None**
+@@ e35041cb
+EN> You have other conversations in this project. Standard loads a short list of them (and, after `/clear`, the end of the one you cleared); All recent loads their newest exchanges; None loads nothing. Ignore it and Standard applies
+В этом проекте у вас есть другие разговоры. Standard загружает их краткий список (а после `/clear` — конец того, который вы очистили); All recent загружает их самые свежие обмены; None не загружает ничего. Если проигнорировать, действует Standard
+@@ c17dfc6f
+EN> Below the message box
+Под полем сообщения
+@@ fd2db67a
+EN> **PersiAlgo on · 3 since reset · 18% full**
+**PersiAlgo on · 3 since reset · 18% full**
+@@ 1d200bea
+EN> It's on. The first number counts your exchanges since you last started fresh; the second says how full this conversation is
+Он включён. Первое число считает ваши обмены с того момента, как вы в последний раз начали заново; второе показывает, насколько заполнен этот разговор
+@@ 05f2b971
+EN> At the end of a reply
+В конце ответа
+@@ 3accbd7c
+EN> **↻ Good reset point: type /clear.**
+**↻ Good reset point: type /clear.**
+@@ 01264e92
+EN> A good moment to start a fresh conversation
+Удачный момент начать новый разговор
+@@ 8abebe77
+EN> **PersiAlgo proposal: … Approve?**
+**PersiAlgo proposal: … Approve?**
+@@ 35648bd7
+EN> Claude has an idea for improving PersiAlgo itself. Say yes or no
+У Claude есть идея, как улучшить сам PersiAlgo. Ответьте да или нет
+@@ 8106c4f9
+EN> In your project folder
+В папке вашего проекта
+@@ f0978acd
+EN> A new **persi** folder
+Новая папка **persi**
+@@ 430ea734
+EN> The notebook ([what's inside](#whats-in-the-persi-folder))
+Блокнот ([что внутри](#whats-in-the-persi-folder))
+@@ db3b0230
+EN> Everyday use
+Повседневное использование
+@@ 9e890bfc
+EN> The rhythm
+Ритм
+@@ 6c799bb2
+EN> **Open your project's folder** in the Code tab and chat as usual.
+**Откройте папку своего проекта** на вкладке Code и общайтесь как обычно.
+@@ 1f655741
+EN> **When Claude says ↻ Good reset point, type `/clear`.** Claude says it when a task is done, when you change topics, or when the conversation has run long (PersiAlgo reminds it after 12 exchanges, or once the conversation is half full). Nothing important is lost.
+**Когда Claude говорит ↻ Good reset point, введите `/clear`.** Claude говорит это, когда задача выполнена, когда вы меняете тему или когда разговор затянулся (PersiAlgo напоминает ему после 12 обменов или когда разговор заполнен наполовину). Ничего важного не теряется.
+@@ cb05cd8f
+EN> **Come back any time,** tomorrow or next month, and ask *"Where were we?"*
+**Возвращайтесь когда угодно,** завтра или через месяц, и спрашивайте *"На чём мы остановились?"*
+@@ 9b714b80
+EN> Keep one folder per project. Each one gets its own notebook.
+Держите по одной папке на проект. У каждой будет свой блокнот.
+@@ d02a796c
+EN> Open the project's own folder
+Открывайте собственную папку проекта
+@@ fb17eb0b
+EN> PersiAlgo works in the folder your session was opened in, and keeps the notebook (`persi`) right inside it. So always open the project's own folder, for example `~/Documents/trip-planner`:
+PersiAlgo работает в той папке, с которой был открыт сеанс, и хранит блокнот (`persi`) прямо в ней. Поэтому всегда открывайте собственную папку проекта, например `~/Documents/trip-planner`:
+@@ a75deef4
+EN> not the folder above it
+не папку уровнем выше
+@@ 01c4efd8
+EN> open this one
+откройте эту
+@@ 260abb98
+EN> the notebook lives here
+здесь живёт блокнот
+@@ dac3f2e1
+EN> not a folder inside it
+и не папку внутри
+@@ e917ad44
+EN> **Not the folder above it** (`~/Documents`). PersiAlgo would keep one notebook for everything in Documents, mixing your projects, and it wouldn't see the notebook inside `trip-planner`.
+**Не папку уровнем выше** (`~/Documents`). PersiAlgo вёл бы один блокнот на всё в Документах, смешивая ваши проекты, и не видел бы блокнот внутри `trip-planner`.
+@@ 945680fd
+EN> **Not a folder inside it** (`~/Documents/trip-planner/photos`). PersiAlgo looks for the notebook in `photos`, doesn't find it, and offers to turn on there, which would start a second notebook. If you see **PersiAlgo isn't on in this project** in a folder where you know it's on, you've probably opened the wrong folder.
+**И не папку внутри** (`~/Documents/trip-planner/photos`). PersiAlgo ищет блокнот в `photos`, не находит и предлагает включиться там, что создало бы второй блокнот. Если вы видите **PersiAlgo isn't on in this project** в папке, где он точно включён, скорее всего, вы открыли не ту папку.
+@@ 63a10d41
+EN> You can have several conversations open in one project at once. Each keeps its own diary and count, and they share the notebook: they take turns changing `state.md`, and Claude is told when another conversation changed it.
+В одном проекте можно держать открытыми несколько разговоров одновременно. Каждый ведёт свой дневник и счётчик, а блокнот у них общий: они меняют `state.md` по очереди, и Claude узнаёт, когда его изменил другой разговор.
+@@ 45e5f3f7
+EN> Commands
+Команды
+@@ f89f79e0
+EN> You don't have to memorize these. Apart from `/clear` and `/persialgo:scout`, you can also ask in plain words, like *"turn PersiAlgo on here"* or *"send that idea to the PersiAlgo project"*.
+Запоминать их не нужно. Кроме `/clear` и `/persialgo:scout`, можно просто попросить обычными словами, например *"включи здесь PersiAlgo"* или *"отправь эту идею в проект PersiAlgo"*.
+@@ 3e580198
+EN> Type this
+Введите это
+@@ 729788c9
+EN> When to use it
+Когда использовать
+@@ 52712562
+EN> Who can start it
+Кто может запустить
+@@ e239d6a7
+EN> **Turn on** button, or `/persialgo:init`
+Кнопка **Turn on** или `/persialgo:init`
+@@ e5415c0c
+EN> Creates the `persi` notebook in this folder and asks a few questions to fill it in
+Создаёт блокнот `persi` в этой папке и задаёт несколько вопросов, чтобы его заполнить
+@@ 6e45d337
+EN> Once per project
+Один раз на проект
+@@ f175f22d
+EN> You, or Claude when you ask
+Вы или Claude, когда вы попросите
+@@ ad0caf6c
+EN> **Not in this project** button
+Кнопка **Not in this project**
+@@ ae92c74a
+EN> Hides the Turn on bar in this folder for good
+Навсегда скрывает панель включения в этой папке
+@@ 73f3cda9
+EN> For folders that don't need a notebook. You can still type `/persialgo:init` there later
+Для папок, которым не нужен блокнот. Позже там всё равно можно ввести `/persialgo:init`
+@@ 905cb326
+EN> You
+Вы
+@@ e37f7c44
+EN> `/clear`
+`/clear`
+@@ 0b651ae3
+EN> Starts a fresh conversation. The notebook stays
+Начинает новый разговор. Блокнот остаётся
+@@ 096bb739
+EN> When Claude says ↻ Good reset point, or when you switch to something new
+Когда Claude говорит ↻ Good reset point или когда вы переходите к чему-то новому
+@@ d3b4512e
+EN> **Only you**
+**Только вы**
+@@ 86755735
+EN> `/persialgo:improve`
+`/persialgo:improve`
+@@ 0e472b51
+EN> Turns what went wrong into suggestions for improving PersiAlgo, or carries out one you approved
+Превращает то, что пошло не так, в предложения по улучшению PersiAlgo или выполняет одобренное вами предложение
+@@ 94210d1a
+EN> After you say yes to a **PersiAlgo proposal**, or now and then to review what went wrong
+После того как вы сказали да на **PersiAlgo proposal**, или время от времени, чтобы разобрать, что пошло не так
+@@ c9ff99a5
+EN> You, or Claude when you say yes
+Вы или Claude, когда вы говорите да
+@@ ab327255
+EN> `/persialgo:share`
+`/persialgo:share`
+@@ 1215fa47
+EN> Sends one improvement idea to the PersiAlgo project on GitHub, after a privacy check and your yes ([details](#2-share-ideas-back))
+Отправляет одну идею улучшения в проект PersiAlgo на GitHub после проверки конфиденциальности и вашего согласия ([подробнее](#2-share-ideas-back))
+@@ cccc2f07
+EN> When you'd like everyone's PersiAlgo to get better too
+Когда вы хотите, чтобы PersiAlgo у всех тоже становился лучше
+@@ d148c62c
+EN> `/persialgo:scout`
+`/persialgo:scout`
+@@ b6a576e3
+EN> Searches the web for what's new in AI tools and talks through how PersiAlgo could use it. It only suggests; it never changes anything
+Ищет в интернете новинки в инструментах ИИ и обсуждает с вами, как PersiAlgo мог бы их использовать. Только предлагает; никогда ничего не меняет
+@@ 01f8ce19
+EN> Now and then, say once a month
+Время от времени, скажем, раз в месяц
+@@ 524c40cf
+EN> **Only you**: type it yourself
+**Только вы**: введите сами
+@@ f964681d
+EN> `/appbuildalgo:build` *what to build*
+`/appbuildalgo:build` *что построить*
+@@ 8ce580f5
+EN> Builds a feature step by step, with checks along the way ([add-on](#add-on-appbuildalgo))
+Строит функцию шаг за шагом, с проверками по пути ([дополнение](#add-on-appbuildalgo))
+@@ 8fc14a71
+EN> Bigger building jobs, if you installed the add-on
+Более крупные задачи разработки, если вы установили дополнение
+@@ 6b4b7d6a
+EN> What's in the persi folder
+Что лежит в папке persi
+@@ 2c3cafa4
+EN> File
+Файл
+@@ f8c94a3b
+EN> What it is
+Что это
+@@ 0c37e93b
+EN> Can you edit it?
+Можно ли его редактировать?
+@@ 0a37194e
+EN> `state.md`
+`state.md`
+@@ 5829a628
+EN> One page: what the project is, what's happening now, what's next, open questions, things to avoid. Claude updates it as work moves on
+Одна страница: что это за проект, что происходит сейчас, что дальше, открытые вопросы, чего избегать. Claude обновляет её по мере продвижения работы
+@@ d0856d12
+EN> Yes. If something's wrong, fix it, or tell Claude
+Да. Если что-то не так, исправьте или скажите Claude
+@@ 8fd0ec8d
+EN> `CONTEXT-MAP.md`
+`CONTEXT-MAP.md`
+@@ 0297f0b5
+EN> Signposts for Claude: "when we talk about X, look at Y". Claude opens a file only when its signpost matches, so it doesn't read everything every time
+Указатели для Claude: "когда говорим про X, смотри в Y". Claude открывает файл, только когда его указатель совпадает, поэтому не читает всё каждый раз
+@@ aeddeae9
+EN> Yes. Or say *"add a signpost: when we talk about the budget, look at budget.md"*
+Да. Или скажите *"добавь указатель: когда говорим про бюджет, смотри в budget.md"*
+@@ 01e959da
+EN> `decisions.md`
+`decisions.md`
+@@ 5e96556f
+EN> A diary of decisions and why they were made. Only ever added to
+Дневник решений и их причин. В него только дописывают
+@@ 99795bf9
+EN> Add if you like; don't rewrite old lines
+Дописывайте, если хотите; старые строки не переписывайте
+@@ 30a4b1e1
+EN> `friction-log.md`
+`friction-log.md`
+@@ afa5580e
+EN> Things that went wrong, such as Claude misunderstanding or redoing work. PersiAlgo learns from it
+То, что пошло не так, например когда Claude что-то не так понял или переделывал работу. PersiAlgo на этом учится
+@@ a74c6d6c
+EN> Add if you like
+Дописывайте, если хотите
+@@ 548186fb
+EN> `thread.md`
+`thread.md`
+@@ 6b61ef0a
+EN> The newest three exchanges across your conversations here, written automatically
+Три самых свежих обмена из всех ваших разговоров здесь, записываются автоматически
+@@ dbbec9a0
+EN> Leave it: PersiAlgo writes it
+Не трогайте: его пишет PersiAlgo
+@@ 2308a425
+EN> `log/`
+`log/`
+@@ 13aa0348
+EN> A word-for-word diary of every exchange, one file per conversation and day
+Дословный дневник каждого обмена, по файлу на разговор и день
+@@ 44588936
+EN> `settings.json`
+`settings.json`
+@@ 385876bc
+EN> How much PersiAlgo loads at the start of each conversation (`limits`, in characters, 500 to 30,000), and what it loads of your other conversations (`recentAtStart`: `auto`, `all` or `none`). Higher limits cost more tokens in every conversation
+Сколько PersiAlgo загружает в начале каждого разговора (`limits`, в символах, от 500 до 30 000) и что загружает из других ваших разговоров (`recentAtStart`: `auto`, `all` или `none`). Более высокие лимиты стоят больше токенов в каждом разговоре
+@@ 59fcc4ee
+EN> Yes. Projects started before 0.2.2 don't have it: copy it from the template, or ask Claude
+Да. В проектах, начатых до 0.2.2, его нет: скопируйте из шаблона или попросите Claude
+@@ e5be5974
+EN> `PRIVATE.md`
+`PRIVATE.md`
+@@ 7fd91c1a
+EN> Optional. If it exists, PersiAlgo never offers to share anything from this project
+Необязательный. Если он есть, PersiAlgo никогда не предлагает поделиться чем-либо из этого проекта
+@@ 83f68034
+EN> Create or delete it
+Создайте или удалите его
+@@ b80e8393
+EN> `OBSIDIAN.md`
+`OBSIDIAN.md`
+@@ aa4d898c
+EN> Optional. Switches on the Obsidian edition
+Необязательный. Включает издание Obsidian
+@@ b2bf65a1
+EN> Lite or Obsidian?
+Lite или Obsidian?
+@@ 23c096f6
+EN> **Lite** (the default): plain text files. They open in any app, and GitHub shows them nicely.
+**Lite** (по умолчанию): обычные текстовые файлы. Открываются в любом приложении, и GitHub красиво их показывает.
+@@ 524e6e70
+EN> **Obsidian**: the same files, plus a mind map of your signposts (`persi/map.canvas`) for the [Obsidian](https://obsidian.md) note-taking app. PersiAlgo redraws it after every reply. To switch, add or delete `persi/OBSIDIAN.md`.
+**Obsidian**: те же файлы плюс интеллект-карта ваших указателей (`persi/map.canvas`) для приложения заметок [Obsidian](https://obsidian.md). PersiAlgo перерисовывает её после каждого ответа. Чтобы переключиться, добавьте или удалите `persi/OBSIDIAN.md`.
+@@ 669ea079
+EN> Both editions use the same notebook, so every improvement helps both.
+Оба издания используют один и тот же блокнот, так что каждое улучшение помогает обоим.
+@@ 47a49c81
+EN> Private projects
+Приватные проекты
+@@ 02442de2
+EN> PersiAlgo itself never sends your notebook anywhere.
+Сам PersiAlgo никогда никуда не отправляет ваш блокнот.
+@@ dc29ba77
+EN> If your project is in git and you push it somewhere, `state.md`, `decisions.md` and the other notebook pages go with it, because they're part of the project. The word-for-word diary (`log/`, `thread.md`) stays on your computer by default.
+Если ваш проект в git и вы куда-то его пушите, `state.md`, `decisions.md` и другие страницы блокнота уходят вместе с ним, потому что они часть проекта. Дословный дневник (`log/`, `thread.md`) по умолчанию остаётся на вашем компьютере.
+@@ 77a72f8b
+EN> Never want to be asked about sharing from a project? Answer **Never from this project** when asked, or create `persi/PRIVATE.md`.
+Не хотите, чтобы вас вообще спрашивали о том, чтобы поделиться чем-то из проекта? Ответьте **Never from this project**, когда спросят, или создайте `persi/PRIVATE.md`.
+@@ b89368ee
+EN> Add-on: appBuildAlgo
+Дополнение: appBuildAlgo
+@@ ebe62536
+EN> For building apps or code. You describe what you want, and four helpers take turns:
+Для создания приложений или кода. Вы описываете, что хотите, и четыре помощника работают по очереди:
+@@ 71a9fb83
+EN> 🧐 Critic<br/>checks the plan,<br/>asks you anything unclear
+🧐 Критик<br/>проверяет план,<br/>спрашивает о неясном
+@@ 5e9eff2d
+EN> 🔨 Builder<br/>builds it
+🔨 Строитель<br/>строит
+@@ 17919809
+EN> 🧪 Verifier<br/>tests it
+🧪 Проверяющий<br/>тестирует
+@@ 293b01eb
+EN> fails (up to 3 rounds)
+не проходит (до 3 раундов)
+@@ 3132c207
+EN> passes
+проходит
+@@ e7215d7a
+EN> 📝 Documenter<br/>writes up what was done
+📝 Документалист<br/>описывает, что сделано
+@@ bf1ed6bd
+EN> Before risky steps it asks you, using a list you control in `persi/APPROVALS.md`. It needs PersiAlgo turned on in the project. Install **appbuildalgo** from the same marketplace, then type `/appbuildalgo:build` and say what you want built.
+Перед рискованными шагами он спрашивает вас, опираясь на список, которым вы управляете в `persi/APPROVALS.md`. Ему нужен включённый в проекте PersiAlgo. Установите **appbuildalgo** из того же marketplace, затем введите `/appbuildalgo:build` и скажите, что хотите построить.
+@@ 493dcd1a
+EN> Turning it off
+Как выключить
+@@ 6a1f4e43
+EN> **In one project:** delete or rename the `persi` folder. PersiAlgo also added one line to `CLAUDE.md` pointing at the notebook; you can delete that line too.
+**В одном проекте:** удалите или переименуйте папку `persi`. PersiAlgo также добавил в `CLAUDE.md` одну строку, указывающую на блокнот; её тоже можно удалить.
+@@ df4571f2
+EN> **Everywhere:** click **+** → **Plugins** → **Manage plugins**, find persialgo and remove it. The app asks **Remove plugin?** before it uninstalls anything. Removing the **persialgo** marketplace does the same in one step, because removing a marketplace also uninstalls its plugins. In a terminal: `claude plugin uninstall persialgo@persialgo`.
+**Везде:** нажмите **+** → **Plugins** → **Manage plugins**, найдите persialgo и удалите его. Приложение спросит **Remove plugin?**, прежде чем что-либо удалить. Удаление marketplace **persialgo** делает то же самое за один шаг, потому что удаление marketplace удаляет и его плагины. В терминале: `claude plugin uninstall persialgo@persialgo`.
+@@ 6f632867
+EN> If something seems off
+Если что-то кажется не так
+@@ 83334ceb
+EN> **Turn on did nothing:** type `/persialgo:init` and press Enter. Updating PersiAlgo to 0.2.1 or later fixes the button.
+**Turn on ничего не сделала:** введите `/persialgo:init` и нажмите Enter. Обновление PersiAlgo до 0.2.1 или новее исправляет кнопку.
+@@ f7978669
+EN> **No "PersiAlgo on" line under the message box:** it only shows in folders where PersiAlgo is on. Type `/clear` and look again after Claude's next reply.
+**Под полем сообщения нет строки "PersiAlgo on":** она показывается только в папках, где PersiAlgo включён. Введите `/clear` и посмотрите снова после следующего ответа Claude.
+@@ 798adff9
+EN> **PersiAlgo doesn't show up in my other projects:** it was probably installed for one project only. Remove it, then install it again with **Install** or **Install for me**.
+**PersiAlgo не появляется в других моих проектах:** вероятно, его установили только для одного проекта. Удалите его, а затем установите снова через **Install** или **Install for me**.
+@@ e8bc3f25
+EN> **Claude seems to have forgotten something:** ask *"What does persi/state.md say?"* If Claude answers without opening the file, PersiAlgo is working and the page is just out of date. Say *"update state.md with where we are"*.
+**Кажется, Claude что-то забыл:** спросите *"Что написано в persi/state.md?"* Если Claude отвечает, не открывая файл, PersiAlgo работает, а страница просто устарела. Скажите *"обнови state.md тем, где мы сейчас"*.
+@@ 17b4bce9
+EN> **Still stuck:** ask Claude *"Is PersiAlgo loaded in this conversation?"* It can see whether PersiAlgo's notebook arrived.
+**Всё ещё не получается?** Спросите Claude *"Загружен ли PersiAlgo в этом разговоре?"* Он видит, дошёл ли блокнот PersiAlgo.
+@@ 54135155
+EN> Make it yours
+Сделайте его своим
+@@ d32f2865
+EN> There are three steps, and you can stop at any of them.
+Есть три шага, и остановиться можно на любом.
+@@ 50c54a50
+EN> 1. Shape it as you go (no setup)
+1. Формируйте его по ходу (без настройки)
+@@ dee08aad
+EN> **Answer proposals.** Every **PersiAlgo proposal: … Approve?** comes from something that went wrong for you. If you say yes, Claude runs `/persialgo:improve`. The installed PersiAlgo is replaced on every update, so it can't change itself. Instead, Claude offers to send the idea to the project (step 2). Once you have your own copy (step 3), a yes changes your copy directly.
+**Отвечайте на предложения.** Каждое **PersiAlgo proposal: … Approve?** возникает из чего-то, что у вас пошло не так. Если вы скажете да, Claude запустит `/persialgo:improve`. Установленный PersiAlgo заменяется при каждом обновлении, поэтому не может изменить сам себя. Вместо этого Claude предлагает отправить идею в проект (шаг 2). Как только у вас появится своя копия (шаг 3), ваше да будет менять её напрямую.
+@@ dbd4eb8c
+EN> **Add signposts** to `CONTEXT-MAP.md` for the files you keep coming back to.
+**Добавляйте указатели** в `CONTEXT-MAP.md` для файлов, к которым вы постоянно возвращаетесь.
+@@ 6fc00a31
+EN> **Run `/persialgo:scout`** now and then to hear what's new in AI tools that could help.
+**Время от времени запускайте `/persialgo:scout`**, чтобы узнать, что нового в инструментах ИИ могло бы помочь.
+@@ 0de54142
+EN> 2. Share ideas back
+2. Делитесь идеями
+@@ ede80a56
+EN> When you approve a proposal, PersiAlgo can send it to the project as a public idea (a GitHub "issue") that anyone can read. That way every copy helps improve PersiAlgo.
+Когда вы одобряете предложение, PersiAlgo может отправить его в проект как публичную идею («issue» на GitHub), которую может прочитать кто угодно. Так каждая копия помогает улучшать PersiAlgo.
+@@ b81fdfc5
+EN> Claude asks first, and shows you the exact text before anything goes. Each yes covers one idea.
+Claude сначала спрашивает и показывает вам точный текст, прежде чем что-либо отправится. Каждое да относится к одной идее.
+@@ e4ff18e8
+EN> The text describes the problem in general terms only. A built-in check catches file paths, project and people's names, email addresses, links and keys, and they're taken out before you're asked.
+Текст описывает проблему только в общих словах. Встроенная проверка находит пути к файлам, названия проектов и имена людей, адреса электронной почты, ссылки и ключи, и их убирают до того, как вас спросят.
+@@ 59b3082a
+EN> You send it yourself: Claude gives you a link to a filled-in GitHub page, and nothing is sent until you press **Submit**. You need a free GitHub account. (If you use GitHub's command-line tool, Claude can send it for you after your yes.)
+Отправляете вы сами: Claude даёт вам ссылку на заполненную страницу GitHub, и ничего не отправится, пока вы не нажмёте **Submit**. Нужна бесплатная учётная запись GitHub. (Если вы пользуетесь инструментом командной строки GitHub, Claude может отправить это за вас после вашего согласия.)
+@@ 4bb271e1
+EN> 3. Get your own copy
+3. Заведите свою копию
+@@ bbf153bb
+EN> Your own copy means a yes to a proposal changes your PersiAlgo right away, you decide what goes in, and you can share your version with others.
+Своя копия означает, что ваше да на предложение сразу меняет ваш PersiAlgo, вы решаете, что в него попадёт, и можете делиться своей версией с другими.
+@@ 50143a05
+EN> **Why a copy on your computer, not just on GitHub:** when you install a plugin, the app keeps its own copy and replaces it on every update, so PersiAlgo can't change that copy. To improve itself, PersiAlgo needs a copy that the app loads straight from a folder of yours. Your fork on GitHub is where that copy is backed up and shared.
+**Почему копия на компьютере, а не только на GitHub:** когда вы устанавливаете плагин, приложение хранит собственную копию и заменяет её при каждом обновлении, поэтому PersiAlgo не может эту копию изменить. Чтобы улучшать себя, PersiAlgo нужна копия, которую приложение загружает прямо из вашей папки. Ваш форк на GitHub — место, где эта копия хранится и откуда ею делятся.
+@@ a771293e
+EN> **The license in plain words:** you may use PersiAlgo, change it and share it. If you share a changed version, share it under the same license (AGPL-3.0-or-later), with its source. If you run a changed version for other people over a network, for example inside an online service, offer them its source too.
+**Лицензия простыми словами:** вы можете использовать PersiAlgo, изменять его и делиться им. Если делитесь изменённой версией, делитесь ею под той же лицензией (AGPL-3.0-or-later), вместе с исходным кодом. Если запускаете изменённую версию для других людей через сеть, например в онлайн-сервисе, предложите и им её исходный код.
+@@ 3e0a4d9c
+EN> **You'll need** a free GitHub account.
+**Вам понадобится** бесплатная учётная запись GitHub.
+@@ 25e9594e
+EN> **Make your copy on GitHub.** Open [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) and press **Fork**. You now have `github.com/YOUR-NAME/persialgo`.
+**Сделайте свою копию на GitHub.** Откройте [github.com/kuialek/persialgo](https://github.com/kuialek/persialgo) и нажмите **Fork**. Теперь у вас есть `github.com/YOUR-NAME/persialgo`.
+@@ d6922ab0
+EN> **Let Claude set it up.** Open the Code tab in any folder and say:
+**Пусть Claude всё настроит.** Откройте вкладку Code в любой папке и скажите:
+@@ 6e60813d
+EN> *I forked PersiAlgo to github.com/YOUR-NAME/persialgo. Download it to a folder called persialgo in my home folder, and set things up so the Claude app loads my copy instead of the installed one. Explain each step before you do it.*
+*Я сделал форк PersiAlgo в github.com/YOUR-NAME/persialgo. Скачай его в папку persialgo в моей домашней папке и настрой всё так, чтобы приложение Claude загружало мою копию вместо установленной. Объясняй каждый шаг, прежде чем его выполнить.*
+@@ 284c4824
+EN> Claude will download your copy and link its plugin folder into `~/.claude/skills/`, where the app picks up personal plugins in every new session. It will also uninstall the installed PersiAlgo: while that one is installed, it takes priority and your copy is ignored.
+Claude скачает вашу копию и подключит её папку плагина в `~/.claude/skills/`, откуда приложение в каждом новом сеансе берёт личные плагины. Он также удалит установленный PersiAlgo: пока тот установлен, у него приоритет, а ваша копия игнорируется.
+@@ 9cb54574
+EN> **Check it worked.** Start a new conversation and ask *"Which copy of PersiAlgo is loaded?"* Claude can see the folder it's loaded from. Changes to your copy apply from your next new conversation.
+**Проверьте, что всё сработало.** Начните новый разговор и спросите *"Какая копия PersiAlgo загружена?"* Claude видит папку, из которой он загружен. Изменения в вашей копии действуют со следующего нового разговора.
+@@ c3153c64
+EN> **From then on:**
+**С этого момента:**
+@@ 62070170
+EN> When you say yes to a proposal, Claude changes your copy and saves it as a step you can undo. Your next conversation uses the new version.
+Когда вы говорите да на предложение, Claude меняет вашу копию и сохраняет это как шаг, который можно отменить. Ваш следующий разговор использует новую версию.
+@@ cd6abeb6
+EN> To keep your changes on GitHub, say *"push my PersiAlgo changes to my fork"*.
+Чтобы сохранить изменения на GitHub, скажите *"запушь мои изменения PersiAlgo в мой форк"*.
+@@ c7dbf2af
+EN> To offer a change to the original project, say *"open a pull request for that change"*. The same privacy rules as sharing apply.
+Чтобы предложить изменение исходному проекту, скажите *"открой pull request для этого изменения"*. Действуют те же правила конфиденциальности, что и при отправке идей.
+@@ 78271870
+EN> To get the latest from the original, say *"bring in the latest changes from kuialek/persialgo and tell me what changed"*.
+Чтобы получить свежее из оригинала, скажите *"подтяни последние изменения из kuialek/persialgo и расскажи, что поменялось"*.
+@@ b9e3611c
+EN> Sharing your version with others
+Как поделиться своей версией с другими
+@@ 675baa47
+EN> They add `YOUR-NAME/persialgo` as a marketplace and install **persialgo** from it, just like in [Install](#1-install-it-once). In a terminal, that's one line: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+Они добавляют `YOUR-NAME/persialgo` как marketplace и устанавливают из него **persialgo**, точно как в разделе [Установите его](#1-install-it-once). В терминале это одна строка: `/plugin install persialgo --marketplace YOUR-NAME/persialgo`.
+@@ 108f6f3b
+EN> If they already have PersiAlgo, they first remove the **persialgo** marketplace, as in [Turning it off](#turning-it-off) (or `/plugin marketplace remove persialgo` in a terminal). Your marketplace has the same name as the original, and Claude Code won't add a second marketplace under a name that's already taken. Removing it uninstalls PersiAlgo, but their projects keep their `persi` folders, so their notes stay. To go back to the original later, they do the same with `kuialek/persialgo`.
+Если у них уже есть PersiAlgo, сначала они удаляют marketplace **persialgo**, как в разделе [Как выключить](#turning-it-off) (или `/plugin marketplace remove persialgo` в терминале). У вашего marketplace то же имя, что и у оригинала, а Claude Code не добавляет второй marketplace под уже занятым именем. Удаление убирает PersiAlgo, но их проекты сохраняют свои папки `persi`, так что заметки остаются. Чтобы потом вернуться к оригиналу, они делают то же самое с `kuialek/persialgo`.
+@@ d00704a5
+EN> Every change needs a new version number, or people who installed your version won't get it.
+Каждому изменению нужен новый номер версии, иначе те, кто установил вашу версию, его не получат.
+@@ f18d0d18
+EN> For developers
+Для разработчиков
+@@ 972ad8d8
+EN> Layout
+Структура
+@@ ab97002a
+EN> How it works, and the north star every change is judged by: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). What Claude is told every turn: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Rules self-improvement can never touch: [SAFETY.md](plugins/persialgo/SAFETY.md).
+Как это работает и путеводная звезда, по которой оценивают каждое изменение: [ARCHITECTURE.md](plugins/persialgo/ARCHITECTURE.md). Что Claude слышит на каждом ходу: [PROTOCOL.md](plugins/persialgo/PROTOCOL.md). Правила, которых самоулучшение никогда не может касаться: [SAFETY.md](plugins/persialgo/SAFETY.md).
+@@ d0ecb2d5
+EN> Run from a clone
+Запуск из клона
+@@ 405c08d4
+EN> `--plugin-dir` is a terminal flag for one session only. In the desktop app, link the plugin folder into `~/.claude/skills/` instead: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. It loads as `persialgo@skills-dir` in every new session, in the app and the terminal alike. Either way, uninstall the marketplace copy first: an installed plugin with the same name takes priority, and the other copy is skipped. In a clone, `/persialgo:improve` turns approved proposals into commits with a CHANGELOG entry and a patch version bump.
+`--plugin-dir` — флаг терминала только для одного сеанса. В настольном приложении вместо этого подключите папку плагина в `~/.claude/skills/`: `ln -s <clone>/plugins/persialgo ~/.claude/skills/persialgo`. Он загружается как `persialgo@skills-dir` в каждом новом сеансе, и в приложении, и в терминале. В любом случае сначала удалите копию из marketplace: установленный плагин с тем же именем имеет приоритет, а другая копия пропускается. В клоне `/persialgo:improve` превращает одобренные предложения в коммиты с записью в CHANGELOG и повышением патч-версии.
+@@ 39fdec11
+EN> Tests
+Тесты
+@@ 6f6926d2
+EN> Releasing
+Выпуск
+@@ 42b74bd1
+EN> `plugin.json` sets a version, which pins installed copies to it: a change reaches users only when the version goes up. Third-party marketplaces don't auto-update by default, so users update it themselves (in the app's Plugins screen, or `claude plugin update persialgo@persialgo`), then run `/reload-plugins` or restart.
+`plugin.json` задаёт версию, к которой привязываются установленные копии: изменение доходит до пользователей, только когда версия растёт. Сторонние marketplace по умолчанию не обновляются сами, поэтому пользователи обновляют его сами (на экране Plugins в приложении или через `claude plugin update persialgo@persialgo`), а затем запускают `/reload-plugins` или перезапускают.
+@@ 4ee354d0
+EN> Project memory layout
+Структура памяти проекта
+@@ 69bca238
+EN> What each file in <code>persi/</code> does, and which are git-ignored
+Что делает каждый файл в <code>persi/</code> и какие из них игнорирует git
+@@ eefea826
+EN> Troubleshooting (technical)
+Устранение неполадок (техническое)
+@@ a451a999
+EN> Since v0.2 PersiAlgo runs inside Claude Code as a mod and needs no Node.js, so a "node not found" error can't come from it.
+Начиная с v0.2, PersiAlgo работает внутри Claude Code как mod и не требует Node.js, поэтому ошибка "node not found" не может исходить от него.
+@@ 34e9ee0d
+EN> In a terminal session, `/context` after `/clear` shows how small the reloaded memory is, and `claude --debug` logs any PersiAlgo hook that failed.
+В сеансе терминала `/context` после `/clear` показывает, насколько мала перезагруженная память, а `claude --debug` записывает в журнал каждый не сработавший hook PersiAlgo.
+@@ 8ad8302d
+EN> Translations
+Переводы
+@@ ac170e2c
+EN> The English README is the reference. The translations in [`i18n/`](i18n) follow its sections one for one, and keep commands, file names and links exactly as they are here. They may lag behind it: when they disagree, the English is right. Spotted a mistake in your language? Open an issue or a pull request.
+Основным является английский README. Переводы в [`i18n/`](i18n) следуют его разделам один за другим и сохраняют команды, имена файлов и ссылки точно такими, как там. Они могут отставать: если есть расхождение, права английская версия. Нашли ошибку на своём языке? Откройте issue или pull request.
+@@ 624ba1aa
+EN> Where each translation stands, and how to check or update one: [i18n/README.md](i18n/README.md).
+Состояние каждого перевода и как его проверить или обновить: [i18n/README.md](i18n/README.md).
+@@ 2d82a4b2
+EN> Contributing
+Как помочь проекту
+@@ dd883961
+EN> See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions come in under the same license, each pull request names the friction it fixes, new behaviour is judged by the north star (lose nothing that matters, load nothing that doesn't), and nothing may work against it, and issues are the public proposals list.
+См. [CONTRIBUTING.md](CONTRIBUTING.md). Вклад принимается под той же лицензией, каждый pull request называет трение, которое он устраняет, новое поведение оценивается по путеводной звезде (не терять ничего важного, не загружать ничего лишнего), и ничто не может идти вразрез с ней, а issues — это публичный список предложений.
+@@ 3229609e
+EN> License
+Лицензия
+@@ 2bb6f9f9
+EN> AGPL-3.0-or-later (GNU Affero General Public License, version 3 or any later version). See [LICENSE](LICENSE). Versions up to 0.2.2 were released under GPL-3.0-or-later, and stay under it.
+AGPL-3.0-or-later (GNU Affero General Public License, версия 3 или любая более поздняя). См. [LICENSE](LICENSE). Версии до 0.2.2 включительно выпущены под GPL-3.0-or-later и остаются под ней.
