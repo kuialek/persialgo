@@ -11,12 +11,13 @@ PersiAlgo (Persistence Algorithm) makes every Claude Code reply start from a sma
 2. **User message** (`prompt.submit`): the mod keeps the prompt (one typed while a reply runs joins that exchange); after 12 exchanges since a reset, or once the conversation is 50% full, it attaches a one-line reset nudge.
 3. **Claude answers**, opening only files whose gate in `CONTEXT-MAP.md` matches, then updates `state.md`/`decisions.md` if something durable changed.
 4. **Reply ends** (`turn.complete`, main conversation only, and only for turns the user started): the mod appends the exchange to this conversation's own files: its log for the day and `.runtime/conversations/<id>.json` (its reset count and newest exchanges), so a resumed one picks up its count. Then it rebuilds `thread.md` from every conversation's file. Conversations open at once each run in their own Claude Code process and never write the same file, so none can lose another's exchange; `thread.md` is only a view, and the next rebuild restores anything a simultaneous one dropped. The status line shows the count and how full the conversation is. Zero model tokens.
-5. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the mod reloads state after it too.
+5. **`state.md` is shared**: it is the one file every conversation writes. An Edit or Write of it holds a lock (`.runtime/state.lock`) around Claude Code's own changed-since-read check and the write, so conversations take turns and a stale write is refused instead of overwriting another's; a write waits 5 s at most, and a lock older than 30 s is taken over. When another conversation (or an editor) changed it since this one loaded it, the next message carries one line saying so.
+6. **Dynamic reset**: Claude says when it's a good point to `/clear`; the user types it. Compaction is the safety net, since the mod reloads state after it too.
 
 ## Project memory files
 | File | Written by | Rule |
 |---|---|---|
-| `state.md` | Claude | Rewritten; under ~3,200 characters (clipped there at load); always loaded |
+| `state.md` | Claude | Small edits, never rewritten whole; writes take turns across conversations; under ~3,200 characters (clipped there at load); always loaded |
 | `CONTEXT-MAP.md` | Claude + user | Gates: "if X → open Y"; always loaded |
 | `thread.md` | mod | Newest 3 exchanges across conversations, each labeled; rebuilt after every reply |
 | `decisions.md` | Claude | Append-only; opened by gate |

@@ -102,6 +102,16 @@ export function shouldSizeHint(percent: number, lastAt: number | undefined): boo
   return percent >= SIZE_HINT_AT && (lastAt === undefined || percent >= lastAt + SIZE_HINT_STEP)
 }
 
+export const STATE_CHANGED =
+  'PersiAlgo: persi/state.md was changed outside this conversation (by another conversation or an editor) ' +
+  'since you loaded it. Read it again before you change it, and change it with small edits.'
+
+// A write lock on state.md, in persi/.runtime/state.lock: the conversation holding it and since when.
+export type StateLock = { id?: string; at?: number }
+export const LOCK_WAIT_MS = 5_000 // longest a write waits for another conversation's
+export const LOCK_STALE_MS = 30_000 // a lock this old was left by a conversation that stopped
+export const LOCK_POLL_MS = 50
+
 export function sizeHint(percent: number): string {
   return (
     `PersiAlgo: this conversation is ${percent}% full. If this topic or task is done, ` +

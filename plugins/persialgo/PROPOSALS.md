@@ -31,3 +31,10 @@ Ideas for changing PersiAlgo. Status: proposed → approved → done (or decline
 - Why: a new conversation rarely needs other conversations' exchanges, and when it does Claude can open the log; the old load kept the oldest and cut the newest.
 - Critic questions: fewer tokens by default; one more band before the first message (only when other conversations exist); /clear and compaction can't be raised by the test kit, so they need live checks.
 - Status notes: approved in chat 2026-12-08 (R2). The asked-for "Only this one" button was dropped: the default already loads the continued conversation.
+
+## P-004 · state.md shared safely · done · 2026-12-08
+- Source: user (what if 10 conversations write state.md at once?)
+- Change: a lock in tool.call around Edit/Write of persi/state.md (check + write as one step per conversation); a one-line notice when state.md changed elsewhere; PROTOCOL says small edits, never whole rewrites.
+- Why: rewrites from an old copy erase other conversations' changes; Claude Code's own check was racy across processes.
+- Critic questions: a write waiting on a permission prompt holds the lock (others wait 5 s, then go ahead); shell writes aren't covered (matching Bash would turn off its live output); weaker models may still give up after repeated refusals, so small edits matter most.
+- Status notes: approved in chat 2026-12-08 (R3). Lock in tool.run was tried first: it ran after the check, so it couldn't make check + write one step.

@@ -11,6 +11,8 @@
 //    .runtime/conversations/<id>.json (its counter and newest exchanges), rebuilds thread.md from
 //    every conversation, and regenerates persi/map.canvas when persi/OBSIDIAN.md exists.
 //    Several conversations open at once in one project never write the same file but thread.md.
+//  - Edits and writes of persi/state.md take turns across conversations (a lock), and a
+//    conversation hears when another one changed it.
 //  - A "Turn on" band above the prompt box in projects without persi/.
 //  - The setup tool the init skill calls to create persi/ from the template.
 //  - The share check the share skill must pass before a proposal can become a public GitHub issue:
@@ -49,6 +51,12 @@ import {
   parseJson,
   privateWords,
   recentText,
+  resolve,
+  LOCK_POLL_MS,
+  LOCK_STALE_MS,
+  LOCK_WAIT_MS,
+  STATE_CHANGED,
+  type StateLock,
   relative,
   resetHint,
   loadKind,
@@ -405,6 +413,51 @@ async function fresh($: Engine, restart: boolean, continuing: string | null = nu
   } else status($, null)
 }
 
+// ---------- state.md: shared by every conversation ----------
+// Conversations open at once take turns writing it: an Edit or Write of persi/state.md holds a
+// lock while it runs, so another conversation's write waits (a few ms, at most LOCK_WAIT_MS).
+// Each conversation notes the file as it last saw it, and hears when another changed it.
+let stateSeen: string | null = null
+
+const lockFile = (persi: string) => join(persi, '.runtime', 'state.lock')
+
+async function stateMark($: Engine, persi: string): Promise<string | null> {
+  try {
+    const st = await $.fs.stat(join(persi, 'state.md'))
+    return `${st.mtimeMs}:${st.size}`
+  } catch {
+    return null
+  }
+}
+
+// Takes the lock and answers its version, or null when another conversation still held it
+// after LOCK_WAIT_MS: the write then goes ahead without it rather than wait longer.
+async function takeStateLock($: Engine, persi: string): Promise<number | null> {
+  const id = await convKey($)
+  const start = await $.clock.now()
+  for (;;) {
+    const now = await $.clock.now()
+    const got = await $.fs.write(lockFile(persi), JSON.stringify({ id, at: now }), { ifVersion: 0 })
+    if (got.isSet) return got.version
+    const held = parseJson<StateLock>(await readText($, lockFile(persi)), {})
+    let since = held.at
+    if (typeof since !== 'number') {
+      // Being written this moment, or left empty: judge by the file's own time.
+      since = await $.fs.stat(lockFile(persi)).then(st => st.mtimeMs, () => now)
+    }
+    if (now - since > LOCK_STALE_MS) {
+      await $.fs.remove(lockFile(persi), { ifVersion: got.version }).catch(() => undefined)
+      continue
+    }
+    if (now - start >= LOCK_WAIT_MS) return null
+    await $.clock.sleep(LOCK_POLL_MS)
+  }
+}
+
+async function isStateFile($: Engine, persi: string, path: unknown): Promise<boolean> {
+  return typeof path === 'string' && resolve(await projectRoot($), path) === join(persi, 'state.md')
+}
+
 // Until the first message loads persi/, a band offers what to load of the other conversations.
 async function showStartBand($: Engine, persi: string): Promise<void> {
   const id = await convKey($)
@@ -510,7 +563,12 @@ export const register: Register = on => {
       if (needsLoad) {
         extra.push(await loadText($, persi))
         needsLoad = false
+        stateSeen = await stateMark($, persi)
         await update($, startBand, () => 0)
+      } else {
+        const mark = await stateMark($, persi)
+        if (stateSeen !== null && mark !== stateSeen) extra.push(STATE_CHANGED)
+        stateSeen = mark
       }
       // A prompt typed while a reply is running joins that exchange.
       pending = e.turnId && pending ? `${pending}\n\n${e.text}` : e.text
@@ -540,6 +598,36 @@ export const register: Register = on => {
       if (await $.fs.exists(join(persi, 'OBSIDIAN.md'))) await writeCanvas($, persi)
     })
     return result
+  })
+
+  // Edits and writes of persi/state.md take turns across conversations. tool.call wraps both
+  // Claude Code's own check (has the file changed since Claude read it?) and the write, so for
+  // each conversation in turn they happen as one step; around the write alone (tool.run), two
+  // conversations could both pass the check, then overwrite each other. A write waiting for
+  // the person's yes holds the lock; others wait LOCK_WAIT_MS at most. Shell commands aren't
+  // matched (that would turn off Bash's live output); PROTOCOL.md says to use Edit.
+  on('tool.call', { tool: /^(Edit|Write)$/ }, async ($, e, next) => {
+    let persi: string | null = null
+    let held: number | null = null
+    try {
+      persi = await persiDir($)
+      if (persi && (await isStateFile($, persi, (e as { file_path?: unknown }).file_path))) {
+        held = await takeStateLock($, persi)
+      } else persi = null
+    } catch {
+      // Best-effort: never keep a write from running.
+    }
+    try {
+      return await next(e)
+    } finally {
+      if (persi) {
+        const p = persi
+        if (held !== null) await $.fs.remove(lockFile(p), { ifVersion: held }).catch(() => undefined)
+        await guard(async () => {
+          stateSeen = await stateMark($, p)
+        })
+      }
+    }
   })
 
   on('tool.run', { tool: SETUP_TOOL }, async ($, e) => {

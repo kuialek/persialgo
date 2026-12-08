@@ -497,6 +497,98 @@ describe('mod', () => {
     await ui.unmount()
   })
 
+  // An Edit of state.md as Claude Code would run it: the test answers tool.run beneath the mod's
+  // tool.call,
+  // noting who held the lock while it ran.
+  function editTool(on: On, files: Map<string, string>, seen: { holder?: string | null }) {
+    on('tool.run', (_, e) => {
+      const lock = files.get(`${ROOT}/persi/.runtime/state.lock`)
+      seen.holder = lock ? (JSON.parse(lock) as { id?: string }).id ?? null : null
+      const input = e as { file_path?: string; new_string?: string }
+      if (input.file_path) files.set(input.file_path, (files.get(input.file_path) ?? '') + (input.new_string ?? ''))
+      return { result: 'edited' }
+    })
+  }
+  const STATE = `${ROOT}/persi/state.md`
+  const LOCK = `${ROOT}/persi/.runtime/state.lock`
+
+  test("a write to state.md waits for another conversation's lock, then holds its own", async ($, on) => {
+    const files = enabledProject()
+    files.set(LOCK, JSON.stringify({ id: 'other', at: NOW }))
+    const live: Live = { id: 'mine', now: NOW }
+    let sleeps = 0
+    engine(on, files, live)
+    on('clock.sleep', (_, e) => {
+      live.now = (live.now ?? NOW) + e.ms
+      if (++sleeps === 3) files.delete(LOCK) // the other conversation's write ends
+      return { value: undefined }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- added' })
+    expect(sleeps).toBe(3)
+    expect(seen.holder).toBe('mine')
+    expect(files.has(LOCK)).toBe(false)
+    expect(files.get(STATE)).toContain('- added')
+  })
+
+  test('a lock left by a stopped conversation is taken over; a live one is waited for 5 s at most', async ($, on) => {
+    const files = enabledProject()
+    files.set(LOCK, JSON.stringify({ id: 'gone', at: NOW - 60_000 }))
+    const live: Live = { id: 'mine', now: NOW }
+    let sleeps = 0
+    engine(on, files, live)
+    on('clock.sleep', (_, e) => {
+      live.now = (live.now ?? NOW) + e.ms
+      sleeps++
+      files.set(LOCK, JSON.stringify({ id: 'busy', at: live.now })) // a busy conversation keeps it
+      return { value: undefined }
+    })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: 'y' })
+    expect([sleeps, seen.holder]).toEqual([0, 'mine'])
+
+    files.set(LOCK, JSON.stringify({ id: 'busy', at: live.now }))
+    await $.tool.call({ tool: 'Write', file_path: STATE, content: 'z' })
+    expect(sleeps).toBe(100) // 5 s in 50 ms steps, then the write ran anyway
+    expect(seen.holder).toBe('busy')
+    expect(JSON.parse(files.get(LOCK) ?? '{}').id).toBe('busy')
+  })
+
+  test('other files take no lock', async ($, on) => {
+    const files = enabledProject()
+    engine(on, files, { id: 'mine' })
+    const seen: { holder?: string | null } = {}
+    editTool(on, files, seen)
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: 'Edit', file_path: `${ROOT}/persi/decisions.md`, old_string: 'x', new_string: 'y' })
+    expect(seen.holder).toBe(null)
+  })
+
+  test('Claude hears once when another conversation changed state.md, never for its own edit', async ($, on) => {
+    const files = enabledProject()
+    const live: Live = { id: 'mine', now: NOW }
+    engine(on, files, live)
+    editTool(on, files, {})
+    await $.session.start({ cwd: ROOT, surface: 'desktop', isInteractive: true })
+    const ctx = async (text: string) => {
+      const sent = await $.prompt.submit({ text })
+      return 'context' in sent ? (sent.context ?? []).join('\n') : ''
+    }
+    await ctx('first')
+    live.now = NOW + 1000
+    await $.tool.call({ tool: 'Edit', file_path: STATE, old_string: 'x', new_string: '\n- mine' })
+    expect(await ctx('second')).not.toContain('changed outside this conversation')
+
+    live.now = NOW + 2000
+    files.set(STATE, `${files.get(STATE)}\n- from another conversation`) // a write by another process
+    expect(await ctx('third')).toContain('changed outside this conversation')
+    expect(await ctx('fourth')).not.toContain('changed outside this conversation')
+  })
+
   test("0.2.1's shared counter and thread carry over", async ($, on) => {
     const files = enabledProject()
     files.set(`${ROOT}/persi/.runtime/session.json`, JSON.stringify({ count: 4, session: 'new-1', past: { s1: 6 } }))
